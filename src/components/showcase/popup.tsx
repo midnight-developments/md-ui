@@ -33,7 +33,7 @@ function PopupOverlay({
                 />
             )}
             className={cn(
-                "fixed inset-0 isolate z-50 bg-black/65 backdrop-blur-md cursor-pointer",
+                "fixed inset-0 z-50 bg-black/65 backdrop-blur-md cursor-pointer",
                 className
             )}
             {...props}
@@ -66,18 +66,16 @@ function PopupContent({
                         />
                     )}
                     className={cn(
-                        "relative z-50 pointer-events-auto cursor-default outline-none",
+                        "relative pointer-events-auto outline-none",
                         "w-full max-w-[80vw] h-[90vh] max-h-[920px]",
-                        "rounded-2xl bg-card border border-white/10 text-foreground flex flex-col overflow-hidden",
+                        "rounded-2xl bg-card border border-white/10 text-foreground flex flex-col lg:flex-row overflow-hidden",
                         className
                     )}
                     {...props}
                 >
-                    <div className="flex-1 flex flex-col lg:flex-row h-full w-full overflow-hidden">
-                        {children}
-                    </div>
+                    {children}
                     {showCloseButton && (
-                        <PopupClose className="absolute top-4 right-4 sm:top-5 sm:right-5 lg:top-6 lg:right-6 z-50" />
+                        <PopupClose className="absolute top-4 right-4 sm:top-5 sm:right-5 lg:top-6 lg:right-6" />
                     )}
                 </DialogPrimitive.Popup>
             </div>
@@ -112,9 +110,9 @@ function PopupPreview({ className, children, ...props }: React.ComponentProps<"d
         <div
             data-slot="showcase-popup-preview"
             className={cn(
-                "flex-1 min-w-0 flex flex-col items-center justify-start p-6 md:p-8 lg:p-10",
+                "flex-1 min-w-0 flex flex-col p-6 md:p-8 lg:p-10",
                 "border-b lg:border-b-0 lg:border-r border-white/8",
-                "bg-white/[0.01] relative overflow-y-auto min-h-[320px] lg:min-h-0",
+                "bg-white/[0.01] overflow-y-auto min-h-[320px] lg:min-h-0",
                 className
             )}
             {...props}
@@ -131,7 +129,7 @@ function PopupDetails({ className, children, ...props }: React.ComponentProps<"d
         <div
             data-slot="showcase-popup-details"
             className={cn(
-                "flex-1 min-w-0 flex flex-col justify-start p-6 md:p-10 lg:p-12 overflow-y-auto no-scrollbar gap-4 bg-transparent",
+                "flex-1 min-w-0 flex flex-col p-6 md:p-10 lg:p-12 overflow-y-auto no-scrollbar gap-4",
                 className
             )}
             {...props}

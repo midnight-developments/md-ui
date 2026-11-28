@@ -9,13 +9,23 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { Select, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Combobox, ComboboxInput } from '@/components/ui/combobox'
+import {
+    Combobox,
+    ComboboxChip,
+    ComboboxChips,
+    ComboboxChipsInput,
+    ComboboxValue,
+} from '@/components/ui/combobox'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Field, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { Badge } from '@/components/ui/badge'
-import { Ban, InfoIcon, MoreHorizontal, Search, Share2, User, UserMinus } from 'lucide-react'
+import { Ban, Copy, InfoIcon, MoreHorizontal, Search, Share2, User, UserMinus } from 'lucide-react'
+import JavaIcon from '@/assets/icons/java.svg?react'
+import GoIcon from '@/assets/icons/go.svg?react'
+import JavaScriptIcon from '@/assets/icons/javascript.svg?react'
 import { DialogShell } from '@/components/ui/dialog'
-import { PopupItem, PopupItemText, PopupSeparator, PopupShell } from '@/components/ui/shells/popup-shell/popup-shell'
+import { PopupItem, PopupItemText, PopupSeparator, PopupShell } from '@/components/ui/popup-shell'
+import { Indicator, IndicatorActive } from '@/components/ui/indicator'
 
 
 import { ButtonPopup } from '@/components/showcase/popups/button-popup'
@@ -34,7 +44,7 @@ import { IntegrationDialogPopup, IntegrationDialog } from '@/components/showcase
 import { BillingDialogPopup } from '@/components/showcase/popups/billing-dialog-popup'
 import { TabsPopup } from '@/components/showcase/popups/tabs-popup'
 import { CheckboxGroup, Checkbox } from '@/components/ui/checkbox'
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 type PopupId =
     | 'button'
@@ -191,13 +201,50 @@ export default function App() {
                         </Card>
 
                         <Card onClick={() => setActivePopup('combobox')}>
-                            <CardPreview>
-                                <Field className="w-full max-w-[210px] pointer-events-none select-none">
-                                    <FieldLabel>Combobox</FieldLabel>
-                                    <Combobox items={["Option 1"]}>
-                                        <ComboboxInput placeholder="Search options…" readOnly />
-                                    </Combobox>
-                                </Field>
+                            <CardPreview >
+                                <div className="w-full max-w-[240px] pointer-events-none select-none flex flex-col gap-1.5">
+                                    <Field>
+                                        <FieldLabel>Languages</FieldLabel>
+                                        <Combobox
+                                            multiple
+                                            items={["Java", "Go", "JavaScript"]}
+                                            value={["Java", "Go"]}
+                                            onValueChange={() => { }}
+                                        >
+                                            <ComboboxChips data-popup-open="">
+                                                <ComboboxValue>
+                                                    {(values: string[]) => (
+                                                        <>
+                                                            {values.map((value) => (
+                                                                <ComboboxChip key={value}>
+                                                                    {value === "Java" && <JavaIcon className="size-3.5 shrink-0" />}
+                                                                    {value === "Go" && <GoIcon className="size-3.5 shrink-0" />}
+                                                                    {value === "JavaScript" && <JavaScriptIcon className="size-3.5 shrink-0" />}
+                                                                    {value}
+                                                                </ComboboxChip>
+                                                            ))}
+                                                            <ComboboxChipsInput value="ja" onChange={() => { }} readOnly />
+                                                        </>
+                                                    )}
+                                                </ComboboxValue>
+                                            </ComboboxChips>
+                                        </Combobox>
+                                    </Field>
+                                    <PopupShell className="w-full flex flex-col">
+                                        <PopupItem>
+                                            <JavaIcon />
+                                            <PopupItemText>Java</PopupItemText>
+                                            <Indicator shape="square" className="ml-auto size-4.25">
+                                                <IndicatorActive iconClassName="text-white!" />
+                                            </Indicator>
+                                        </PopupItem>
+                                        <PopupItem data-highlighted="">
+                                            <JavaScriptIcon />
+                                            <PopupItemText>JavaScript</PopupItemText>
+                                            <Indicator shape="square" className="ml-auto size-4.25" />
+                                        </PopupItem>
+                                    </PopupShell>
+                                </div>
                             </CardPreview>
                             <CardContent>
                                 <CardTitle>Combobox</CardTitle>
@@ -265,19 +312,19 @@ export default function App() {
                         <Card onClick={() => setActivePopup('radio')}>
                             <CardPreview>
                                 <FieldSet className="w-full max-w-[190px] gap-2.5! pointer-events-none select-none">
-                                    <FieldLegend>Radio Group</FieldLegend>
-                                    <RadioGroup defaultValue="opt-2" className="gap-3">
+                                    <FieldLegend>Visibility</FieldLegend>
+                                    <RadioGroup value="team" onValueChange={() => { }} className="gap-3">
                                         <Field orientation="horizontal">
-                                            <RadioGroupItem value="opt-1" id="prev-opt-1" />
-                                            <FieldLabel htmlFor="prev-opt-1">Option 1</FieldLabel>
+                                            <RadioGroupItem value="public" id="prev-radio-public" />
+                                            <FieldLabel htmlFor="prev-radio-public">Public</FieldLabel>
                                         </Field>
                                         <Field orientation="horizontal">
-                                            <RadioGroupItem value="opt-2" id="prev-opt-2" />
-                                            <FieldLabel htmlFor="prev-opt-2">Option 2</FieldLabel>
+                                            <RadioGroupItem value="team" id="prev-radio-team" />
+                                            <FieldLabel htmlFor="prev-radio-team">Team only</FieldLabel>
                                         </Field>
                                         <Field orientation="horizontal">
-                                            <RadioGroupItem value="opt-3" id="prev-opt-3" />
-                                            <FieldLabel htmlFor="prev-opt-3">Option 3</FieldLabel>
+                                            <RadioGroupItem value="private" id="prev-radio-private" />
+                                            <FieldLabel htmlFor="prev-radio-private">Private</FieldLabel>
                                         </Field>
                                     </RadioGroup>
                                 </FieldSet>
@@ -290,19 +337,19 @@ export default function App() {
                         <Card onClick={() => setActivePopup('checkbox')}>
                             <CardPreview>
                                 <FieldSet className="w-full max-w-[190px] gap-2.5! pointer-events-none select-none">
-                                    <FieldLegend>Checkbox Group</FieldLegend>
-                                    <CheckboxGroup defaultValue={['opt-1', 'opt-2']} className="gap-3.25">
+                                    <FieldLegend>Email alerts</FieldLegend>
+                                    <CheckboxGroup value={['security', 'mentions']} onValueChange={() => { }} className="gap-3.25">
                                         <Field orientation="horizontal">
-                                            <Checkbox value="opt-1" id="prev-opt-1" />
-                                            <FieldLabel htmlFor="prev-opt-1">Option 1</FieldLabel>
+                                            <Checkbox value="security" id="prev-cb-security" />
+                                            <FieldLabel htmlFor="prev-cb-security">Security alerts</FieldLabel>
                                         </Field>
                                         <Field orientation="horizontal">
-                                            <Checkbox value="opt-2" id="prev-opt-2" />
-                                            <FieldLabel htmlFor="prev-opt-2">Option 2</FieldLabel>
+                                            <Checkbox value="mentions" id="prev-cb-mentions" />
+                                            <FieldLabel htmlFor="prev-cb-mentions">Mentions</FieldLabel>
                                         </Field>
                                         <Field orientation="horizontal">
-                                            <Checkbox value="opt-3" id="prev-opt-3" />
-                                            <FieldLabel htmlFor="prev-opt-3">Option 3</FieldLabel>
+                                            <Checkbox value="digest" id="prev-cb-digest" />
+                                            <FieldLabel htmlFor="prev-cb-digest">Weekly digest</FieldLabel>
                                         </Field>
                                     </CheckboxGroup>
                                 </FieldSet>
@@ -341,13 +388,23 @@ export default function App() {
 
                         <Card onClick={() => setActivePopup('tabs')}>
                             <CardPreview>
-                                <div className="pointer-events-none select-none">
-                                    <Tabs defaultValue="tab-1">
+                                <div className="w-full max-w-[260px] pointer-events-none select-none">
+                                    <Tabs defaultValue="npm">
                                         <TabsList>
-                                            <TabsTrigger value="tab-1">Tab 1</TabsTrigger>
-                                            <TabsTrigger value="tab-2">Tab 2</TabsTrigger>
-                                            <TabsTrigger value="tab-3">Tab 3</TabsTrigger>
+                                            <TabsTrigger value="npm">npm</TabsTrigger>
+                                            <TabsTrigger value="pnpm">pnpm</TabsTrigger>
+                                            <TabsTrigger value="yarn">yarn</TabsTrigger>
                                         </TabsList>
+                                        <TabsContent
+                                            value="npm"
+                                            className="flex items-center justify-between gap-2 rounded-lg bg-white/[0.03] inset-ring inset-ring-white/8 px-3 py-2.5 font-mono text-foreground"
+                                        >
+                                            <span className="truncate">
+                                                <span className="text-muted mr-1.5">$</span>
+                                                <span className="text-warning">npm</span> i @base-ui/react
+                                            </span>
+                                            <Copy className="size-4 text-muted shrink-0" />
+                                        </TabsContent>
                                     </Tabs>
                                 </div>
                             </CardPreview>

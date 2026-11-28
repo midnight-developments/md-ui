@@ -11,7 +11,7 @@ import {
     PopupCheckIcon,
     PopupSeparator,
     PopupLabel,
-} from "@/components/ui/shells/popup-shell/popup-shell"
+} from "@/components/ui/popup-shell"
 
 const Select = SelectPrimitive.Root
 

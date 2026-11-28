@@ -12,6 +12,9 @@ import {
 } from "@/components/showcase/popup"
 import {
     Combobox,
+    ComboboxChip,
+    ComboboxChips,
+    ComboboxChipsInput,
     ComboboxCollection,
     ComboboxInput,
     ComboboxContent,
@@ -20,9 +23,11 @@ import {
     ComboboxLabel,
     ComboboxItem,
     ComboboxEmpty,
+    ComboboxValue,
+    useComboboxAnchor,
 } from "@/components/ui/combobox"
 import { Field, FieldGroup, FieldLabel, FieldMessage } from "@/components/ui/field"
-import { Kbd, KbdArrowDown, KbdArrowUp, KbdEnter, KbdGroup } from "@/components/ui/kbd"
+import { Kbd, KbdArrowDown, KbdArrowLeft, KbdArrowRight, KbdArrowUp, KbdEnter, KbdGroup } from "@/components/ui/kbd"
 
 const options = ["Option 1", "Option 2", "Option 3"]
 const groupedOptions = [
@@ -31,6 +36,7 @@ const groupedOptions = [
 ]
 
 export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
+    const chipsAnchor = useComboboxAnchor()
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
@@ -70,6 +76,41 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                                     )}
                                                 </ComboboxCollection>
                                             </ComboboxGroup>
+                                        )}
+                                    </ComboboxList>
+                                    <ComboboxEmpty>No options found</ComboboxEmpty>
+                                </ComboboxContent>
+                            </Combobox>
+                        </Field>
+
+                        <Field>
+                            <FieldLabel htmlFor="chips-combobox">Multi-select Combobox</FieldLabel>
+                            <Combobox
+                                multiple
+                                items={options}
+                                defaultValue={["Option 1", "Option 2"]}
+                            >
+                                <ComboboxChips ref={chipsAnchor}>
+                                    <ComboboxValue>
+                                        {(values: string[]) => (
+                                            <>
+                                                {values.map((value) => (
+                                                    <ComboboxChip key={value}>{value}</ComboboxChip>
+                                                ))}
+                                                <ComboboxChipsInput
+                                                    id="chips-combobox"
+                                                    placeholder={values.length === 0 ? "Search options…" : ""}
+                                                />
+                                            </>
+                                        )}
+                                    </ComboboxValue>
+                                </ComboboxChips>
+                                <ComboboxContent anchor={chipsAnchor}>
+                                    <ComboboxList>
+                                        {(item: string) => (
+                                            <ComboboxItem key={item} value={item}>
+                                                {item}
+                                            </ComboboxItem>
                                         )}
                                     </ComboboxList>
                                     <ComboboxEmpty>No options found</ComboboxEmpty>
@@ -145,6 +186,14 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                             {
                                 keys: <KbdEnter />,
                                 description: "Selects the highlighted option.",
+                            },
+                            {
+                                keys: <KbdGroup separator="or"><KbdArrowLeft /><KbdArrowRight /></KbdGroup>,
+                                description: "Moves focus between selected chips.",
+                            },
+                            {
+                                keys: <Kbd>Backspace</Kbd>,
+                                description: "Removes the focused chip or the last selected chip.",
                             },
                             {
                                 keys: <Kbd>Escape</Kbd>,

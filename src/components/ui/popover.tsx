@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { cn } from "@/lib/utils"
-import { PopupShell } from "@/components/ui/shells/popup-shell/popup-shell"
+import { PopupShell } from "@/components/ui/popup-shell"
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
     return <PopoverPrimitive.Root data-slot="popover" {...props} />

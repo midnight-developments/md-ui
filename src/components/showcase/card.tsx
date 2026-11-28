@@ -6,8 +6,7 @@ export function Card({ className, children, ...props }: React.ComponentProps<"di
         <div
             data-slot="showcase-card"
             className={cn(
-                "group/showcase-card border-shine cursor-pointer flex flex-col rounded-xl overflow-hidden bg-card border-2 border-white/5",
-                "[--shine-border-width:2px] [--shine-size:65%_55%] [--shine-origin:50%_0%] [--shine-color:rgba(255,255,255,0.2)] [--shine-start:20%] [--shine-end:120%] [--shine-opacity:1]",
+                "cursor-pointer flex flex-col rounded-xl overflow-hidden bg-card border-2 border-white/5",
                 className
             )}
             {...props}
@@ -22,7 +21,7 @@ export function CardPreview({ className, children, ...props }: React.ComponentPr
         <div
             data-slot="showcase-card-preview"
             className={cn(
-                "w-full aspect-[5/3] flex items-center justify-center overflow-hidden relative p-2 bg-white/[0.015] border-b border-white/6 pointer-events-none select-none",
+                "aspect-[5/3] flex items-center justify-center overflow-hidden p-2 bg-white/[0.015] border-b border-white/6 pointer-events-none select-none",
                 className
             )}
             {...props}

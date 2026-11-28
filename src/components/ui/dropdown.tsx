@@ -8,10 +8,10 @@ import {
     PopupShell,
     PopupItem,
     PopupItemText,
-    PopupCheckIcon,
     PopupSeparator,
     PopupLabel,
-} from "@/components/ui/shells/popup-shell/popup-shell"
+} from "@/components/ui/popup-shell"
+import { Indicator, IndicatorActive } from "@/components/ui/indicator"
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
     return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />
@@ -105,7 +105,7 @@ function DropdownMenuItem({
             render={<PopupItem variant={variant} className={cn(inset && "pl-7")} />}
             {...props}
         >
-            {children}
+            <PopupItemText>{children}</PopupItemText>
         </MenuPrimitive.Item>
     )
 }
@@ -130,8 +130,8 @@ function DropdownMenuSubTrigger({
             render={<PopupItem className={cn(inset && "pl-7")} />}
             {...props}
         >
-            {children}
-            <ChevronRightIcon aria-hidden="true" />
+            <PopupItemText>{children}</PopupItemText>
+            <ChevronRightIcon aria-hidden="true" className="ml-auto" />
         </MenuPrimitive.SubmenuTrigger>
     )
 }
@@ -147,7 +147,7 @@ function DropdownMenuSubContent({
     return (
         <DropdownMenuContent
             data-slot="dropdown-menu-sub-content"
-            className={cn("w-auto min-w-[96px]", className)}
+            className={cn("w-auto min-w-44", className)}
             align={align}
             alignOffset={alignOffset}
             side={side}
@@ -176,9 +176,9 @@ function DropdownMenuCheckboxItem({
             {...props}
         >
             <PopupItemText>{children}</PopupItemText>
-            <MenuPrimitive.CheckboxItemIndicator>
-                <PopupCheckIcon />
-            </MenuPrimitive.CheckboxItemIndicator>
+            <Indicator shape="square" className="ml-auto size-4.25">
+                <MenuPrimitive.CheckboxItemIndicator render={<IndicatorActive iconClassName="text-white!" />} />
+            </Indicator>
         </MenuPrimitive.CheckboxItem>
     )
 }
@@ -211,9 +211,9 @@ function DropdownMenuRadioItem({
             {...props}
         >
             <PopupItemText>{children}</PopupItemText>
-            <MenuPrimitive.RadioItemIndicator className="ml-auto flex items-center justify-center shrink-0 text-current">
-                <PopupCheckIcon />
-            </MenuPrimitive.RadioItemIndicator>
+            <Indicator shape="circle" className="ml-auto size-4.25">
+                <MenuPrimitive.RadioItemIndicator render={<IndicatorActive iconClassName="text-white!" />} />
+            </Indicator>
         </MenuPrimitive.RadioItem>
     )
 }

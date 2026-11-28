@@ -68,7 +68,7 @@ export function PopupItemText({ className, ...props }: React.ComponentProps<"spa
     return (
         <span
             data-slot="popup-item-text"
-            className={cn("flex flex-1 shrink-0 items-center gap-2 whitespace-nowrap", className)}
+            className={cn("flex flex-1 shrink-0 items-center gap-2 whitespace-nowrap mr-5 not-last:mr-10", className)}
             {...props}
         />
     )
@@ -78,7 +78,7 @@ export function PopupCheckIcon({ className, ...props }: React.ComponentProps<"sv
     return (
         <CheckmarkIcon
             aria-hidden="true"
-            className={cn("size-4.5 -mr-0.5 shrink-0 text-current", className)}
+            className={cn("size-4.5 -mr-0.5 shrink-0", className)}
             {...props}
         />
     )
