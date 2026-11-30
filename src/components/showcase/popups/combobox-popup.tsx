@@ -25,15 +25,119 @@ import {
     ComboboxItem,
     ComboboxEmpty,
     ComboboxValue,
-    useComboboxAnchor,
 } from "@/components/ui/combobox"
 import { Field, FieldGroup, FieldLabel, FieldMessage } from "@/components/ui/field"
 import { Kbd, KbdArrowDown, KbdArrowLeft, KbdArrowRight, KbdArrowUp, KbdEnter, KbdGroup } from "@/components/ui/kbd"
 
-const options = ["Option 1", "Option 2", "Option 3"]
+const options = [
+    { label: "Option 1", value: "option-1" },
+    { label: "Option 2", value: "option-2" },
+    { label: "Option 3", value: "option-3" },
+]
 const groupedOptions = [
-    { value: "Group 1", items: ["Option 1", "Option 2"] },
-    { value: "Group 2", items: ["Option 3", "Option 4"] },
+    {
+        value: "Group 1",
+        items: [
+            { label: "Option 1", value: "option-1" },
+            { label: "Option 2", value: "option-2" },
+        ],
+    },
+    {
+        value: "Group 2",
+        items: [
+            { label: "Option 3", value: "option-3" },
+            { label: "Option 4", value: "option-4" },
+        ],
+    },
+]
+
+const comboboxProps = [
+    {
+        prop: "items",
+        value: "{items}",
+        type: "T[]",
+        description: "Array of options or grouped option objects.",
+    },
+    {
+        prop: "itemToStringValue",
+        value: "{(item) => item.value}",
+        type: "(item: T) => string",
+        description: "Converts an object item to its string value for form submission and comparison.",
+    },
+    {
+        prop: "value",
+        type: "T | T[]",
+        description: "Controlled selected value or array of values when multiple.",
+    },
+    {
+        prop: "defaultValue",
+        type: "T | T[]",
+        description: "Initial selected value when uncontrolled.",
+    },
+    {
+        prop: "onValueChange",
+        type: "(value: T | T[]) => void",
+        description: "Callback fired when the selected value changes.",
+    },
+    {
+        prop: "open",
+        type: "boolean",
+        values: "true | false",
+        description: "Controlled open state of the combobox popup.",
+    },
+    {
+        prop: "onOpenChange",
+        type: "(open: boolean) => void",
+        description: "Callback fired when the open state changes.",
+    },
+    {
+        prop: "multiple",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Enables multi-selection and checkbox indicators.",
+    },
+    {
+        prop: "disabled",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Disables the combobox, trigger, and input.",
+    },
+]
+
+const comboboxInputProps = [
+    {
+        prop: "id",
+        type: "string",
+        description: "Associates the input with a FieldLabel htmlFor.",
+    },
+    {
+        prop: "placeholder",
+        type: "string",
+        description: "Placeholder text shown when the input is empty.",
+    },
+    {
+        prop: "showTrigger",
+        type: "boolean",
+        values: "true | false",
+        default: "true",
+        description: "Shows the chevron trigger inside the input.",
+    },
+    {
+        prop: "disabled",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Disables typing in the input.",
+    },
+    {
+        prop: "aria-invalid",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Announces the invalid state to assistive technologies.",
+    },
 ]
 
 const comboboxContentProps = [
@@ -45,20 +149,64 @@ const comboboxContentProps = [
         description: "Preferred side to render the popup.",
     },
     {
+        prop: "align",
+        type: "string",
+        values: "start | center | end",
+        default: "start",
+        description: "Alignment along the anchor edge.",
+    },
+    {
         prop: "sideOffset",
         type: "number",
         default: "6",
         description: "Distance in pixels between input and popup.",
     },
+    {
+        prop: "alignOffset",
+        type: "number",
+        default: "0",
+        description: "Offset in pixels along the alignment axis.",
+    },
+    {
+        prop: "finalFocus",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Returns focus to the trigger when the popup closes.",
+    },
+]
+
+const comboboxLabelProps = [
+    {
+        prop: "inset",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Adds left padding to align with inset items.",
+    },
 ]
 
 const comboboxItemProps = [
     {
-        prop: "variant",
+        prop: "key",
+        value: "{item.value}",
         type: "string",
-        values: "default | destructive",
-        default: "default",
-        description: "Controls the visual emphasis of the option.",
+        required: true,
+        description: "Unique React key for each filtered option.",
+    },
+    {
+        prop: "value",
+        value: "{item}",
+        type: "T",
+        required: true,
+        description: "Option object matched against Combobox's value.",
+    },
+    {
+        prop: "disabled",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Prevents selecting this option.",
     },
     {
         prop: "inset",
@@ -69,8 +217,54 @@ const comboboxItemProps = [
     },
 ]
 
+const basicItemsNodes = [
+    {
+        code: "const items = [",
+        children: [
+            { code: '{ label: "...", value: "..." },' },
+            { code: '{ label: "...", value: "..." },' },
+            { code: '{ label: "...", value: "..." },' },
+        ],
+        close: "]",
+    },
+    { space: true as const },
+]
+
+const basicComboboxNode = {
+    component: "Combobox",
+    props: comboboxProps,
+    children: [
+        {
+            component: "ComboboxInput",
+            props: comboboxInputProps,
+        },
+        {
+            component: "ComboboxContent",
+            props: comboboxContentProps,
+            children: [
+                {
+                    component: "ComboboxList",
+                    children: [
+                        {
+                            code: "{(item) => (",
+                            children: [
+                                {
+                                    component: "ComboboxItem",
+                                    children: [{ code: "{item.label}" }],
+                                    props: comboboxItemProps,
+                                },
+                            ],
+                            close: ")}",
+                        },
+                    ],
+                },
+                { component: "ComboboxEmpty", text: "..." },
+            ],
+        },
+    ],
+}
+
 export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
-    const chipsAnchor = useComboboxAnchor()
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
@@ -78,13 +272,17 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                     <FieldGroup className="max-w-md">
                         <Field>
                             <FieldLabel htmlFor="standard-combobox">Standard Combobox</FieldLabel>
-                            <Combobox items={options}>
+                            <Combobox
+                                items={options}
+                                defaultValue={options[0]}
+                                itemToStringValue={(item) => item.value}
+                            >
                                 <ComboboxInput id="standard-combobox" placeholder="Search options…" />
                                 <ComboboxContent>
                                     <ComboboxList>
                                         {(item) => (
-                                            <ComboboxItem key={item} value={item}>
-                                                {item}
+                                            <ComboboxItem key={item.value} value={item}>
+                                                {item.label}
                                             </ComboboxItem>
                                         )}
                                     </ComboboxList>
@@ -95,7 +293,11 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
 
                         <Field>
                             <FieldLabel htmlFor="grouped-combobox">Grouped Combobox</FieldLabel>
-                            <Combobox items={groupedOptions}>
+                            <Combobox
+                                items={groupedOptions}
+                                defaultValue={groupedOptions[0].items[0]}
+                                itemToStringValue={(item) => item.value}
+                            >
                                 <ComboboxInput id="grouped-combobox" placeholder="Search options…" />
                                 <ComboboxContent>
                                     <ComboboxList>
@@ -103,9 +305,9 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                             <ComboboxGroup key={group.value} items={group.items}>
                                                 <ComboboxLabel>{group.value}</ComboboxLabel>
                                                 <ComboboxCollection>
-                                                    {(item: string) => (
-                                                        <ComboboxItem key={item} value={item}>
-                                                            {item}
+                                                    {(item) => (
+                                                        <ComboboxItem key={item.value} value={item}>
+                                                            {item.label}
                                                         </ComboboxItem>
                                                     )}
                                                 </ComboboxCollection>
@@ -122,28 +324,27 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                             <Combobox
                                 multiple
                                 items={options}
-                                defaultValue={["Option 1", "Option 2"]}
+                                defaultValue={options.slice(0, 2)}
+                                itemToStringValue={(item) => item.value}
                             >
-                                <ComboboxChips ref={chipsAnchor}>
+                                <ComboboxChips>
                                     <ComboboxValue>
-                                        {(values: string[]) => (
-                                            <>
-                                                {values.map((value) => (
-                                                    <ComboboxChip key={value}>{value}</ComboboxChip>
-                                                ))}
-                                                <ComboboxChipsInput
-                                                    id="chips-combobox"
-                                                    placeholder={values.length === 0 ? "Search options…" : ""}
-                                                />
-                                            </>
-                                        )}
+                                        {(values: typeof options) =>
+                                            values.map((item) => (
+                                                <ComboboxChip key={item.value}>{item.label}</ComboboxChip>
+                                            ))
+                                        }
                                     </ComboboxValue>
+                                    <ComboboxChipsInput
+                                        id="chips-combobox"
+                                        placeholder="Search options…"
+                                    />
                                 </ComboboxChips>
-                                <ComboboxContent anchor={chipsAnchor}>
+                                <ComboboxContent>
                                     <ComboboxList>
-                                        {(item: string) => (
-                                            <ComboboxItem key={item} value={item}>
-                                                {item}
+                                        {(item) => (
+                                            <ComboboxItem key={item.value} value={item}>
+                                                {item.label}
                                             </ComboboxItem>
                                         )}
                                     </ComboboxList>
@@ -154,7 +355,10 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
 
                         <Field data-invalid>
                             <FieldLabel htmlFor="errored-combobox">Errored State</FieldLabel>
-                            <Combobox items={options}>
+                            <Combobox
+                                items={options}
+                                itemToStringValue={(item: (typeof options)[number]) => item.value}
+                            >
                                 <ComboboxInput
                                     id="errored-combobox"
                                     placeholder="Search options…"
@@ -162,9 +366,9 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                 />
                                 <ComboboxContent>
                                     <ComboboxList>
-                                        {(opt: string) => (
-                                            <ComboboxItem key={opt} value={opt}>
-                                                {opt}
+                                        {(item) => (
+                                            <ComboboxItem key={item.value} value={item}>
+                                                {item.label}
                                             </ComboboxItem>
                                         )}
                                     </ComboboxList>
@@ -180,7 +384,11 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
 
                         <Field>
                             <FieldLabel htmlFor="disabled-combobox">Disabled State</FieldLabel>
-                            <Combobox items={options} disabled>
+                            <Combobox
+                                items={options}
+                                disabled
+                                itemToStringValue={(item: (typeof options)[number]) => item.value}
+                            >
                                 <ComboboxInput
                                     id="disabled-combobox"
                                     placeholder="Disabled combobox…"
@@ -188,9 +396,9 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                 />
                                 <ComboboxContent>
                                     <ComboboxList>
-                                        {(opt: string) => (
-                                            <ComboboxItem key={opt} value={opt}>
-                                                {opt}
+                                        {(item) => (
+                                            <ComboboxItem key={item.value} value={item}>
+                                                {item.label}
                                             </ComboboxItem>
                                         )}
                                     </ComboboxList>
@@ -211,43 +419,101 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                         variants={[
                             {
                                 value: "basic",
-                                label: "Basic / Grouped",
+                                label: "Basic",
                                 nodes: [
+                                    ...basicItemsNodes,
+                                    basicComboboxNode,
+                                ],
+                            },
+                            {
+                                value: "field",
+                                label: "With Field",
+                                nodes: [
+                                    ...basicItemsNodes,
                                     {
-                                        component: "Combobox",
+                                        component: "Field",
                                         props: [
                                             {
-                                                prop: "items",
-                                                type: "T[]",
-                                                description: "Array of options or grouped option objects.",
-                                            },
-                                            {
-                                                prop: "disabled",
+                                                prop: "data-invalid",
                                                 type: "boolean",
                                                 values: "true | false",
                                                 default: "false",
-                                                description: "Disables the combobox and its input.",
+                                                description: "Applies the destructive ring to the combobox input.",
                                             },
                                         ],
                                         children: [
                                             {
-                                                component: "ComboboxInput",
+                                                component: "FieldLabel",
+                                                text: "...",
                                                 props: [
                                                     {
-                                                        prop: "showTrigger",
-                                                        type: "boolean",
-                                                        values: "true | false",
-                                                        default: "true",
-                                                        description: "Shows the chevron trigger inside the input.",
+                                                        prop: "htmlFor",
+                                                        type: "string",
+                                                        description: "Associates the label with the ComboboxInput id.",
                                                     },
+                                                ],
+                                            },
+                                            basicComboboxNode,
+                                            {
+                                                component: "FieldMessage",
+                                                props: [
                                                     {
-                                                        prop: "disabled",
+                                                        prop: "invalid",
                                                         type: "boolean",
                                                         values: "true | false",
                                                         default: "false",
-                                                        description: "Disables typing in the input.",
+                                                        description: "Renders error when truthy, otherwise renders description.",
+                                                    },
+                                                    {
+                                                        prop: "description",
+                                                        type: "React.ReactNode",
+                                                        description: "Helper text shown when not invalid.",
+                                                    },
+                                                    {
+                                                        prop: "error",
+                                                        type: "React.ReactNode",
+                                                        description: "Error message shown when invalid is true.",
                                                     },
                                                 ],
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                            {
+                                value: "grouped",
+                                label: "Grouped",
+                                nodes: [
+                                    {
+                                        code: "const groups = [",
+                                        children: [
+                                            {
+                                                code: "{",
+                                                children: [
+                                                    { code: 'value: "...",' },
+                                                    {
+                                                        code: "items: [",
+                                                        children: [
+                                                            { code: '{ label: "...", value: "..." },' },
+                                                        ],
+                                                        close: "],",
+                                                    },
+                                                ],
+                                                close: "},",
+                                            },
+                                        ],
+                                        close: "]",
+                                    },
+                                    { space: true },
+                                    {
+                                        component: "Combobox",
+                                        props: comboboxProps.map((p) =>
+                                            p.prop === "items" ? { ...p, value: "{groups}" } : p
+                                        ),
+                                        children: [
+                                            {
+                                                component: "ComboboxInput",
+                                                props: comboboxInputProps,
                                             },
                                             {
                                                 component: "ComboboxContent",
@@ -257,15 +523,52 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                                         component: "ComboboxList",
                                                         children: [
                                                             {
-                                                                component: "ComboboxGroup",
+                                                                code: "{(group) => (",
                                                                 children: [
-                                                                    { component: "ComboboxLabel", text: "..." },
                                                                     {
-                                                                        component: "ComboboxItem",
-                                                                        text: "...",
-                                                                        props: comboboxItemProps,
+                                                                        component: "ComboboxGroup",
+                                                                        props: [
+                                                                            {
+                                                                                prop: "key",
+                                                                                value: "{group.value}",
+                                                                                type: "string",
+                                                                                required: true,
+                                                                                description: "Unique React key for each group.",
+                                                                            },
+                                                                            {
+                                                                                prop: "items",
+                                                                                value: "{group.items}",
+                                                                                type: "T[]",
+                                                                                required: true,
+                                                                                description: "Items belonging to this group.",
+                                                                            },
+                                                                        ],
+                                                                        children: [
+                                                                            {
+                                                                                component: "ComboboxLabel",
+                                                                                props: comboboxLabelProps,
+                                                                                children: [{ code: "{group.value}" }],
+                                                                            },
+                                                                            {
+                                                                                component: "ComboboxCollection",
+                                                                                children: [
+                                                                                    {
+                                                                                        code: "{(item) => (",
+                                                                                        children: [
+                                                                                            {
+                                                                                                component: "ComboboxItem",
+                                                                                                children: [{ code: "{item.label}" }],
+                                                                                                props: comboboxItemProps,
+                                                                                            },
+                                                                                        ],
+                                                                                        close: ")}",
+                                                                                    },
+                                                                                ],
+                                                                            },
+                                                                        ],
                                                                     },
                                                                 ],
+                                                                close: ")}",
                                                             },
                                                         ],
                                                     },
@@ -280,40 +583,80 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                 value: "chips",
                                 label: "Chips",
                                 nodes: [
+                                    ...basicItemsNodes,
                                     {
                                         component: "Combobox",
-                                        props: [
-                                            {
-                                                prop: "multiple",
-                                                type: "boolean",
-                                                values: "true | false",
-                                                default: "true",
-                                                description: "Enables multi-selection and square checkbox indicators.",
-                                            },
-                                            {
-                                                prop: "items",
-                                                type: "T[]",
-                                                description: "Array of options.",
-                                            },
-                                        ],
+                                        props: comboboxProps,
                                         children: [
                                             {
                                                 component: "ComboboxChips",
                                                 children: [
                                                     {
-                                                        component: "ComboboxChip",
-                                                        text: "...",
-                                                        props: [
+                                                        component: "ComboboxValue",
+                                                        children: [
                                                             {
-                                                                prop: "showRemove",
-                                                                type: "boolean",
-                                                                values: "true | false",
-                                                                default: "true",
-                                                                description: "Shows the remove button inside the chip.",
+                                                                code: "{(values) =>",
+                                                                children: [
+                                                                    {
+                                                                        code: "values.map((item) => (",
+                                                                        children: [
+                                                                            {
+                                                                                component: "ComboboxChip",
+                                                                                children: [{ code: "{item.label}" }],
+                                                                                props: [
+                                                                                    {
+                                                                                        prop: "key",
+                                                                                        value: "{item.value}",
+                                                                                        type: "string",
+                                                                                        required: true,
+                                                                                        description: "Unique React key for each selected chip.",
+                                                                                    },
+                                                                                    {
+                                                                                        prop: "showRemove",
+                                                                                        type: "boolean",
+                                                                                        values: "true | false",
+                                                                                        default: "true",
+                                                                                        description: "Shows the remove button inside the chip.",
+                                                                                    },
+                                                                                ],
+                                                                            },
+                                                                        ],
+                                                                        close: "))",
+                                                                    },
+                                                                ],
+                                                                close: "}",
                                                             },
                                                         ],
                                                     },
-                                                    { component: "ComboboxChipsInput" },
+                                                    {
+                                                        component: "ComboboxChipsInput",
+                                                        props: [
+                                                            {
+                                                                prop: "id",
+                                                                type: "string",
+                                                                description: "Associates the input with a FieldLabel htmlFor.",
+                                                            },
+                                                            {
+                                                                prop: "placeholder",
+                                                                type: "string",
+                                                                description: "Placeholder text shown inside the chips box.",
+                                                            },
+                                                            {
+                                                                prop: "disabled",
+                                                                type: "boolean",
+                                                                values: "true | false",
+                                                                default: "false",
+                                                                description: "Disables typing in the chips input.",
+                                                            },
+                                                            {
+                                                                prop: "aria-invalid",
+                                                                type: "boolean",
+                                                                values: "true | false",
+                                                                default: "false",
+                                                                description: "Announces the invalid state to assistive technologies.",
+                                                            },
+                                                        ],
+                                                    },
                                                 ],
                                             },
                                             {
@@ -324,12 +667,19 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                                         component: "ComboboxList",
                                                         children: [
                                                             {
-                                                                component: "ComboboxItem",
-                                                                text: "...",
-                                                                props: comboboxItemProps,
+                                                                code: "{(item) => (",
+                                                                children: [
+                                                                    {
+                                                                        component: "ComboboxItem",
+                                                                        children: [{ code: "{item.label}" }],
+                                                                        props: comboboxItemProps,
+                                                                    },
+                                                                ],
+                                                                close: ")}",
                                                             },
                                                         ],
                                                     },
+                                                    { component: "ComboboxEmpty", text: "..." },
                                                 ],
                                             },
                                         ],
