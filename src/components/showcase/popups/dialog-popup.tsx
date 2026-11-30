@@ -108,13 +108,11 @@ export function DialogPopup({ open, onOpenChange }: PopupProps) {
                                     {
                                         prop: "open",
                                         type: "boolean",
-                                        values: "true | false",
                                         description: "Controlled open state of the dialog.",
                                     },
                                     {
                                         prop: "defaultOpen",
                                         type: "boolean",
-                                        values: "true | false",
                                         default: "false",
                                         description: "Initial open state when uncontrolled.",
                                     },

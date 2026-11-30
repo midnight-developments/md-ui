@@ -99,15 +99,13 @@ export function TabsPopup({ open, onOpenChange }: PopupProps) {
                                         props: [
                                             {
                                                 prop: "variant",
-                                                type: "string",
-                                                values: "default | line",
+                                                type: '"default" | "line"',
                                                 default: "default",
                                                 description: "Switches between pill and underline indicator styles.",
                                             },
                                             {
                                                 prop: "activateOnFocus",
                                                 type: "boolean",
-                                                values: "true | false",
                                                 default: "true",
                                                 description: "Activates tabs automatically when focused via arrow keys.",
                                             },
@@ -120,7 +118,6 @@ export function TabsPopup({ open, onOpenChange }: PopupProps) {
                                                     {
                                                         prop: "disabled",
                                                         type: "boolean",
-                                                        values: "true | false",
                                                         default: "false",
                                                         description: "Prevents interaction with the tab trigger.",
                                                     },
@@ -133,7 +130,6 @@ export function TabsPopup({ open, onOpenChange }: PopupProps) {
                                                     {
                                                         prop: "disabled",
                                                         type: "boolean",
-                                                        values: "true | false",
                                                         default: "false",
                                                         description: "Prevents interaction with the tab trigger.",
                                                     },

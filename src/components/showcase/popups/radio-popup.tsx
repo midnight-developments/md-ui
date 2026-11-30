@@ -131,13 +131,69 @@ export function RadioPopup({ open, onOpenChange }: PopupProps) {
                                             {
                                                 prop: "disabled",
                                                 type: "boolean",
-                                                values: "true | false",
                                                 default: "false",
                                                 description: "Disables interaction for all options in the group.",
                                             },
                                         ],
                                         children: [
                                             { component: "RadioGroupItem" },
+                                        ],
+                                    },
+                                ],
+                            },
+                            {
+                                value: "field",
+                                label: "With Field",
+                                nodes: [
+                                    {
+                                        component: "FieldSet",
+                                        children: [
+                                            { component: "FieldLegend", text: "..." },
+                                            {
+                                                component: "RadioGroup",
+                                                children: [
+                                                    {
+                                                        component: "Field",
+                                                        props: [
+                                                            {
+                                                                prop: "orientation",
+                                                                type: '"vertical" | "horizontal" | "responsive"',
+                                                                default: "vertical",
+                                                                description: "Aligns the radio item and label side by side.",
+                                                            },
+                                                        ],
+                                                        children: [
+                                                            {
+                                                                component: "RadioGroupItem",
+                                                                props: [
+                                                                    {
+                                                                        prop: "id",
+                                                                        type: "string",
+                                                                        description: "Associates the radio item with FieldLabel htmlFor.",
+                                                                    },
+                                                                    {
+                                                                        prop: "value",
+                                                                        type: "string",
+                                                                        required: true,
+                                                                        description: "Unique value for this radio option.",
+                                                                    },
+                                                                ],
+                                                            },
+                                                            {
+                                                                component: "FieldLabel",
+                                                                text: "...",
+                                                                props: [
+                                                                    {
+                                                                        prop: "htmlFor",
+                                                                        type: "string",
+                                                                        description: "Matches RadioGroupItem id for accessibility.",
+                                                                    },
+                                                                ],
+                                                            },
+                                                        ],
+                                                    },
+                                                ],
+                                            },
                                         ],
                                     },
                                 ],
@@ -151,8 +207,7 @@ export function RadioPopup({ open, onOpenChange }: PopupProps) {
                                         props: [
                                             {
                                                 prop: "columns",
-                                                type: "number",
-                                                values: "1 | 2 | 3 | 4",
+                                                type: "1 | 2 | 3 | 4",
                                                 default: "2",
                                                 description: "Number of grid columns.",
                                             },
@@ -180,21 +235,18 @@ export function RadioPopup({ open, onOpenChange }: PopupProps) {
                                                     {
                                                         prop: "showIndicator",
                                                         type: "boolean",
-                                                        values: "true | false",
                                                         default: "true",
                                                         description: "Shows the circle indicator inside the card.",
                                                     },
                                                     {
                                                         prop: "indicatorPosition",
-                                                        type: "string",
-                                                        values: "top-right | right-center | left-center",
+                                                        type: '"top-right" | "right-center" | "left-center"',
                                                         default: "right-center",
                                                         description: "Places the indicator inside the card.",
                                                     },
                                                     {
                                                         prop: "disabled",
                                                         type: "boolean",
-                                                        values: "true | false",
                                                         default: "false",
                                                         description: "Disables selecting this card option.",
                                                     },

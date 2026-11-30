@@ -95,15 +95,13 @@ export function BadgePopup({ open, onOpenChange }: PopupProps) {
                                 props: [
                                     {
                                         prop: "variant",
-                                        type: "string",
-                                        values: "accent | slate | success | warning | destructive | flat",
+                                        type: '"accent" | "slate" | "success" | "warning" | "destructive" | "flat"',
                                         default: "accent",
                                         description: "Controls the semantic color and rim-shine style of the badge.",
                                     },
                                     {
                                         prop: "size",
-                                        type: "string",
-                                        values: "sm | base",
+                                        type: '"sm" | "base"',
                                         default: "sm",
                                         description: "Adjusts font size and letter spacing.",
                                     },

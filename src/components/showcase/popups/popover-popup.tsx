@@ -180,7 +180,7 @@ export function PopoverPopup({ open, onOpenChange }: PopupProps) {
                                         <PopoverContent side="bottom" align={align} className="w-72">
                                             <PopoverHeader>
                                                 <PopoverTitle className="capitalize">
-                                                    Bottom — {align}
+                                                    Bottom â€” {align}
                                                 </PopoverTitle>
                                                 <PopoverDescription>
                                                     Aligned to {align} along the trigger edge.
@@ -209,13 +209,11 @@ export function PopoverPopup({ open, onOpenChange }: PopupProps) {
                                     {
                                         prop: "open",
                                         type: "boolean",
-                                        values: "true | false",
                                         description: "Controlled open state of the popover.",
                                     },
                                     {
                                         prop: "defaultOpen",
                                         type: "boolean",
-                                        values: "true | false",
                                         default: "false",
                                         description: "Initial open state when uncontrolled.",
                                     },
@@ -227,7 +225,6 @@ export function PopoverPopup({ open, onOpenChange }: PopupProps) {
                                     {
                                         prop: "modal",
                                         type: "boolean",
-                                        values: "true | false",
                                         default: "false",
                                         description: "Locks background interaction while the popover is open.",
                                     },
@@ -244,7 +241,6 @@ export function PopoverPopup({ open, onOpenChange }: PopupProps) {
                                             {
                                                 prop: "openOnHover",
                                                 type: "boolean",
-                                                values: "true | false",
                                                 default: "false",
                                                 description: "Opens the popover on hover in addition to click.",
                                             },
@@ -263,7 +259,6 @@ export function PopoverPopup({ open, onOpenChange }: PopupProps) {
                                             {
                                                 prop: "disabled",
                                                 type: "boolean",
-                                                values: "true | false",
                                                 default: "false",
                                                 description: "Disables opening the popover.",
                                             },
@@ -274,15 +269,13 @@ export function PopoverPopup({ open, onOpenChange }: PopupProps) {
                                         props: [
                                             {
                                                 prop: "side",
-                                                type: "string",
-                                                values: "top | bottom | left | right",
+                                                type: '"top" | "bottom" | "left" | "right"',
                                                 default: "bottom",
                                                 description: "Preferred side of the trigger to render the popover.",
                                             },
                                             {
                                                 prop: "align",
-                                                type: "string",
-                                                values: "start | center | end",
+                                                type: '"start" | "center" | "end"',
                                                 default: "center",
                                                 description: "Alignment of the popover along the trigger edge.",
                                             },
@@ -306,14 +299,12 @@ export function PopoverPopup({ open, onOpenChange }: PopupProps) {
                                             {
                                                 prop: "showCarat",
                                                 type: "boolean",
-                                                values: "true | false",
                                                 default: "false",
                                                 description: "Renders an arrow carat pointing at the trigger.",
                                             },
                                             {
                                                 prop: "finalFocus",
                                                 type: "boolean",
-                                                values: "true | false",
                                                 default: "true",
                                                 description: "Returns focus to the trigger when the popover closes.",
                                             },

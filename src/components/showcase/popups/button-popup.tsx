@@ -107,22 +107,19 @@ export function ButtonPopup({ open, onOpenChange }: PopupProps) {
                                 props: [
                                     {
                                         prop: "variant",
-                                        type: "string",
-                                        values: "primary | secondary | destructive | ghost | link",
+                                        type: '"primary" | "secondary" | "destructive" | "ghost" | "link"',
                                         default: "primary",
                                         description: "Controls the surface gradient, rim shine, and hover treatment.",
                                     },
                                     {
                                         prop: "disabled",
                                         type: "boolean",
-                                        values: "true | false",
                                         default: "false",
                                         description: "Disables pointer interactions and reduces opacity.",
                                     },
                                     {
                                         prop: "type",
-                                        type: "string",
-                                        values: "button | submit | reset",
+                                        type: '"button" | "submit" | "reset"',
                                         default: "button",
                                         description: "Native HTML button type attribute.",
                                     },

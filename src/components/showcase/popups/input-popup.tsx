@@ -27,14 +27,12 @@ const inputProps = [
     {
         prop: "disabled",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Prevents editing and dims the input shell.",
     },
     {
         prop: "aria-invalid",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Announces the invalid state to assistive technologies.",
     },
@@ -108,7 +106,6 @@ export function InputPopup({ open, onOpenChange }: PopupProps) {
                                             {
                                                 prop: "data-invalid",
                                                 type: "boolean",
-                                                values: "true | false",
                                                 default: "false",
                                                 description: "Applies the destructive ring to the input shell.",
                                             },
@@ -142,7 +139,6 @@ export function InputPopup({ open, onOpenChange }: PopupProps) {
                                                     {
                                                         prop: "invalid",
                                                         type: "boolean",
-                                                        values: "true | false",
                                                         default: "false",
                                                         description: "Renders error when truthy, otherwise renders description.",
                                                     },

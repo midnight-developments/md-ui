@@ -84,7 +84,6 @@ const comboboxProps = [
     {
         prop: "open",
         type: "boolean",
-        values: "true | false",
         description: "Controlled open state of the combobox popup.",
     },
     {
@@ -95,14 +94,12 @@ const comboboxProps = [
     {
         prop: "multiple",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Enables multi-selection and checkbox indicators.",
     },
     {
         prop: "disabled",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Disables the combobox, trigger, and input.",
     },
@@ -122,21 +119,18 @@ const comboboxInputProps = [
     {
         prop: "showTrigger",
         type: "boolean",
-        values: "true | false",
         default: "true",
         description: "Shows the chevron trigger inside the input.",
     },
     {
         prop: "disabled",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Disables typing in the input.",
     },
     {
         prop: "aria-invalid",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Announces the invalid state to assistive technologies.",
     },
@@ -145,15 +139,13 @@ const comboboxInputProps = [
 const comboboxContentProps = [
     {
         prop: "side",
-        type: "string",
-        values: "top | bottom | left | right",
+        type: '"top" | "bottom" | "left" | "right"',
         default: "bottom",
         description: "Preferred side to render the popup.",
     },
     {
         prop: "align",
-        type: "string",
-        values: "start | center | end",
+        type: '"start" | "center" | "end"',
         default: "start",
         description: "Alignment along the anchor edge.",
     },
@@ -172,7 +164,6 @@ const comboboxContentProps = [
     {
         prop: "finalFocus",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Returns focus to the trigger when the popup closes.",
     },
@@ -182,7 +173,6 @@ const comboboxLabelProps = [
     {
         prop: "inset",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Adds left padding to align with inset items.",
     },
@@ -206,14 +196,12 @@ const comboboxItemProps = [
     {
         prop: "disabled",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Prevents selecting this option.",
     },
     {
         prop: "inset",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Adds left padding to align with items that have icons.",
     },
@@ -279,7 +267,7 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                 defaultValue={options[0]}
                                 itemToStringValue={(item) => item.value}
                             >
-                                <ComboboxInput id="standard-combobox" placeholder="Search options…" />
+                                <ComboboxInput id="standard-combobox" placeholder="Search optionsâ€¦" />
                                 <ComboboxContent>
                                     <ComboboxList>
                                         {(item) => (
@@ -300,7 +288,7 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                 defaultValue={groupedOptions[0].items[0]}
                                 itemToStringValue={(item) => item.value}
                             >
-                                <ComboboxInput id="grouped-combobox" placeholder="Search options…" />
+                                <ComboboxInput id="grouped-combobox" placeholder="Search optionsâ€¦" />
                                 <ComboboxContent>
                                     <ComboboxList>
                                         {(group, idx) => (
@@ -342,7 +330,7 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                     </ComboboxValue>
                                     <ComboboxChipsInput
                                         id="chips-combobox"
-                                        placeholder="Search options…"
+                                        placeholder="Search optionsâ€¦"
                                     />
                                 </ComboboxChips>
                                 <ComboboxContent>
@@ -366,7 +354,7 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                             >
                                 <ComboboxInput
                                     id="errored-combobox"
-                                    placeholder="Search options…"
+                                    placeholder="Search optionsâ€¦"
                                     aria-invalid
                                 />
                                 <ComboboxContent>
@@ -396,7 +384,7 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                             >
                                 <ComboboxInput
                                     id="disabled-combobox"
-                                    placeholder="Disabled combobox…"
+                                    placeholder="Disabled comboboxâ€¦"
                                     disabled
                                 />
                                 <ComboboxContent>
@@ -441,7 +429,6 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                             {
                                                 prop: "data-invalid",
                                                 type: "boolean",
-                                                values: "true | false",
                                                 default: "false",
                                                 description: "Applies the destructive ring to the combobox input.",
                                             },
@@ -465,7 +452,6 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                                     {
                                                         prop: "invalid",
                                                         type: "boolean",
-                                                        values: "true | false",
                                                         default: "false",
                                                         description: "Renders error when truthy, otherwise renders description.",
                                                     },
@@ -620,7 +606,6 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                                                                     {
                                                                                         prop: "showRemove",
                                                                                         type: "boolean",
-                                                                                        values: "true | false",
                                                                                         default: "true",
                                                                                         description: "Shows the remove button inside the chip.",
                                                                                     },
@@ -650,14 +635,12 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                                             {
                                                                 prop: "disabled",
                                                                 type: "boolean",
-                                                                values: "true | false",
                                                                 default: "false",
                                                                 description: "Disables typing in the chips input.",
                                                             },
                                                             {
                                                                 prop: "aria-invalid",
                                                                 type: "boolean",
-                                                                values: "true | false",
                                                                 default: "false",
                                                                 description: "Announces the invalid state to assistive technologies.",
                                                             },

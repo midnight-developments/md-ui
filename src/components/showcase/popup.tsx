@@ -213,7 +213,6 @@ export interface PropRow {
     value?: string
     required?: boolean
     type: string
-    values?: string | string[]
     default?: string
     description: string
 }
@@ -250,61 +249,35 @@ export interface PopupApiReferenceProps extends React.ComponentProps<"div"> {
 }
 
 const API_CHIP_CLASS =
-    "rounded-md bg-white/[0.05] w-fit border border-white/8 px-1.5 py-1 leading-none font-mono text-xs text-secondary"
-
-function ApiMetaSection({ label, children }: { label: string; children: React.ReactNode }) {
-    return (
-        <div className="flex flex-col gap-1">
-            <span className="text-muted text-xs">{label}</span>
-            {children}
-        </div>
-    )
-}
+    "rounded-md bg-white/[0.05] w-fit border border-white/8 px-1.5 py-0.75   leading-none font-mono  text-secondary"
 
 function ApiPropPopover({ item }: { item: PropRow }) {
-    const values = item.values
-        ? (Array.isArray(item.values) ? item.values : item.values.split("|")).map((v) => v.trim())
-        : null
-
     return (
         <Popover>
             <PopoverTrigger
                 openOnHover
-                delay={120}
-                closeDelay={80}
+                delay={0}
+                closeDelay={0}
                 className="font-mono text-symbol hover:underline underline-offset-4 cursor-pointer outline-none focus-visible:focus-ring rounded-xs"
             >
                 {item.prop}
                 {item.value && <span className="text-muted">={item.value}</span>}
             </PopoverTrigger>
-            <PopoverContent showCarat side="top" className="w-80 gap-3 p-3.5 text-sm">
+            <PopoverContent showCarat side="top" className="w-80 gap-2 p-3.5 text-sm">
                 <div className="flex flex-wrap items-center gap-2">
-                    <code className="font-mono font-medium text-foreground">{item.prop}</code>
+                    <code className="font-mono font-medium text-symbol">{item.prop}</code>
+                    <code className={API_CHIP_CLASS}>{item.type}</code>
                     {item.required && (
                         <Badge variant="warning" size="xs">
                             Required
                         </Badge>
                     )}
                 </div>
-                <p className="text-secondary leading-relaxed -mt-1.5">{item.description}</p>
-                <ApiMetaSection label="Type">
-                    <code className={API_CHIP_CLASS}>{item.type}</code>
-                </ApiMetaSection>
-                {values && (
-                    <ApiMetaSection label="Values">
-                        <div className="flex flex-wrap gap-1">
-                            {values.map((val) => (
-                                <code key={val} className={API_CHIP_CLASS}>
-                                    {val}
-                                </code>
-                            ))}
-                        </div>
-                    </ApiMetaSection>
-                )}
+                <p className="text-secondary leading-relaxed">{item.description}</p>
                 {item.default && (
-                    <ApiMetaSection label="Default">
-                        <code className={API_CHIP_CLASS}>{item.default}</code>
-                    </ApiMetaSection>
+                    <span className="text-muted">
+                        Default: <code className="font-mono text-secondary">{item.default}</code>
+                    </span>
                 )}
             </PopoverContent>
         </Popover>

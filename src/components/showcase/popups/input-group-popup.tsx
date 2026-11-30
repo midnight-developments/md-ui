@@ -27,12 +27,67 @@ import { KbdEnter, KbdGroup, KbdSpace } from "@/components/ui/kbd"
 const addonProps = [
     {
         prop: "align",
-        type: "string",
-        values: "inline-start | inline-end | block-start | block-end",
+        type: '"inline-start" | "inline-end" | "block-start" | "block-end"',
         default: "inline-start",
         description: "Positions the addon relative to the input or textarea.",
     },
 ]
+
+const inputGroupNode = {
+    component: "InputGroup",
+    children: [
+        { comment: "Single-line or multi-line control" },
+        { component: "InputGroupInput" },
+        { component: "InputGroupTextarea" },
+        { space: true as const },
+        { comment: "Icon addon" },
+        {
+            component: "InputGroupAddon",
+            props: addonProps,
+            children: [
+                { component: "SearchIcon" },
+            ],
+        },
+        { space: true as const },
+        { comment: "Text addon" },
+        {
+            component: "InputGroupAddon",
+            props: addonProps,
+            children: [
+                {
+                    component: "InputGroupText",
+                    text: "...",
+                },
+            ],
+        },
+        { space: true as const },
+        { comment: "Button addon" },
+        {
+            component: "InputGroupAddon",
+            props: addonProps,
+            children: [
+                {
+                    component: "InputGroupButton",
+                    text: "...",
+                    props: [
+                        {
+                            prop: "variant",
+                            type: '"primary" | "secondary" | "destructive" | "ghost" | "link"',
+                            default: "ghost",
+                            description: "Controls the visual style of the button.",
+                        },
+                        {
+                            prop: "type",
+                            type: '"button" | "submit" | "reset"',
+                            default: "button",
+                            description: "Native HTML button type.",
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+}
 
 export function InputGroupPopup({ open, onOpenChange }: PopupProps) {
     return (
@@ -46,13 +101,13 @@ export function InputGroupPopup({ open, onOpenChange }: PopupProps) {
                                 <InputGroupAddon align="inline-start">
                                     <Search className="size-4 text-muted" />
                                 </InputGroupAddon>
-                                <InputGroupInput id="search-input-group" placeholder="Search…" />
+                                <InputGroupInput id="search-input-group" placeholder="Searchâ€¦" />
                             </InputGroup>
                         </Field>
 
                         <Field>
                             <FieldLabel htmlFor="password-input-group">Password Input</FieldLabel>
-                            <PasswordInput id="password-input-group" placeholder="Enter password…" />
+                            <PasswordInput id="password-input-group" placeholder="Enter passwordâ€¦" />
                         </Field>
 
                         <Field>
@@ -105,7 +160,7 @@ export function InputGroupPopup({ open, onOpenChange }: PopupProps) {
                                 </InputGroupAddon>
                                 <InputGroupInput
                                     id="errored-input-group"
-                                    placeholder="Search…"
+                                    placeholder="Searchâ€¦"
                                     aria-invalid
                                 />
                             </InputGroup>
@@ -124,7 +179,7 @@ export function InputGroupPopup({ open, onOpenChange }: PopupProps) {
                                 </InputGroupAddon>
                                 <InputGroupInput
                                     id="disabled-input-group"
-                                    placeholder="Disabled input…"
+                                    placeholder="Disabled inputâ€¦"
                                     disabled
                                 />
                             </InputGroup>
@@ -139,57 +194,57 @@ export function InputGroupPopup({ open, onOpenChange }: PopupProps) {
                     </PopupDescription>
 
                     <PopupApiReference
-                        nodes={[
+                        variants={[
                             {
-                                component: "InputGroup",
-                                children: [
-                                    { comment: "Single-line or multi-line control" },
-                                    { component: "InputGroupInput" },
-                                    { component: "InputGroupTextarea" },
-                                    { space: true },
-                                    { comment: "Icon addon" },
+                                value: "basic",
+                                label: "Basic",
+                                nodes: [inputGroupNode],
+                            },
+                            {
+                                value: "field",
+                                label: "With Field",
+                                nodes: [
                                     {
-                                        component: "InputGroupAddon",
-                                        props: addonProps,
-                                        children: [
-                                            { component: "SearchIcon" },
-                                        ],
-                                    },
-                                    { space: true },
-                                    { comment: "Text addon" },
-                                    {
-                                        component: "InputGroupAddon",
-                                        props: addonProps,
-                                        children: [
+                                        component: "Field",
+                                        props: [
                                             {
-                                                component: "InputGroupText",
-                                                text: "...",
+                                                prop: "data-invalid",
+                                                type: "boolean",
+                                                default: "false",
+                                                description: "Applies the destructive ring to the input shell.",
                                             },
                                         ],
-                                    },
-                                    { space: true },
-                                    { comment: "Button addon" },
-                                    {
-                                        component: "InputGroupAddon",
-                                        props: addonProps,
                                         children: [
                                             {
-                                                component: "InputGroupButton",
+                                                component: "FieldLabel",
                                                 text: "...",
                                                 props: [
                                                     {
-                                                        prop: "variant",
+                                                        prop: "htmlFor",
                                                         type: "string",
-                                                        values: "primary | secondary | destructive | ghost | link",
-                                                        default: "ghost",
-                                                        description: "Controls the visual style of the button.",
+                                                        description: "Associates the label with the InputGroupInput id.",
+                                                    },
+                                                ],
+                                            },
+                                            inputGroupNode,
+                                            {
+                                                component: "FieldMessage",
+                                                props: [
+                                                    {
+                                                        prop: "invalid",
+                                                        type: "boolean",
+                                                        default: "false",
+                                                        description: "Renders error when truthy, otherwise renders description.",
                                                     },
                                                     {
-                                                        prop: "type",
-                                                        type: "string",
-                                                        values: "button | submit | reset",
-                                                        default: "button",
-                                                        description: "Native HTML button type.",
+                                                        prop: "description",
+                                                        type: "React.ReactNode",
+                                                        description: "Helper text shown when not invalid.",
+                                                    },
+                                                    {
+                                                        prop: "error",
+                                                        type: "React.ReactNode",
+                                                        description: "Error message shown when invalid is true.",
                                                     },
                                                 ],
                                             },

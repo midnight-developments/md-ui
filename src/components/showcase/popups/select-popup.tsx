@@ -62,7 +62,6 @@ const selectProps = [
     {
         prop: "open",
         type: "boolean",
-        values: "true | false",
         description: "Controlled open state of the select menu.",
     },
     {
@@ -73,21 +72,18 @@ const selectProps = [
     {
         prop: "multiple",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Allows selecting multiple options.",
     },
     {
         prop: "required",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Marks the select as required for form submission.",
     },
     {
         prop: "disabled",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Disables the select trigger and menu.",
     },
@@ -102,14 +98,12 @@ const selectTriggerProps = [
     {
         prop: "disabled",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Disables opening the select menu.",
     },
     {
         prop: "aria-invalid",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Announces the invalid state to assistive technologies.",
     },
@@ -126,15 +120,13 @@ const selectValueProps = [
 const selectContentProps = [
     {
         prop: "side",
-        type: "string",
-        values: "top | bottom | left | right",
+        type: '"top" | "bottom" | "left" | "right"',
         default: "bottom",
         description: "Preferred side of the trigger to open the menu.",
     },
     {
         prop: "align",
-        type: "string",
-        values: "start | center | end",
+        type: '"start" | "center" | "end"',
         default: "start",
         description: "Alignment along the trigger edge.",
     },
@@ -153,14 +145,12 @@ const selectContentProps = [
     {
         prop: "alignItemWithTrigger",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Aligns the active item directly over the trigger.",
     },
     {
         prop: "finalFocus",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Returns focus to the trigger when the menu closes.",
     },
@@ -170,7 +160,6 @@ const selectLabelProps = [
     {
         prop: "inset",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Adds left padding to align with inset items.",
     },
@@ -195,14 +184,12 @@ const selectItemProps = [
         prop: "disabled",
         value: "{item.disabled}",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Prevents selecting this option.",
     },
     {
         prop: "inset",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Adds left padding to align with items that have icons.",
     },
@@ -260,7 +247,7 @@ export function SelectPopup({ open, onOpenChange }: PopupProps) {
                             <FieldLabel htmlFor="standard-select">Standard Select</FieldLabel>
                             <Select defaultValue="option-1" items={selectItems}>
                                 <SelectTrigger id="standard-select">
-                                    <SelectValue placeholder="Select an option…" />
+                                    <SelectValue placeholder="Select an optionâ€¦" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {selectItems.map((item) => (
@@ -277,7 +264,7 @@ export function SelectPopup({ open, onOpenChange }: PopupProps) {
                             <FieldLabel htmlFor="icon-select">Select With Icons</FieldLabel>
                             <Select defaultValue="option-1" items={iconSelectItems}>
                                 <SelectTrigger id="icon-select">
-                                    <SelectValue placeholder="Select an option…" />
+                                    <SelectValue placeholder="Select an optionâ€¦" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {iconSelectItems.map((item) => (
@@ -302,7 +289,7 @@ export function SelectPopup({ open, onOpenChange }: PopupProps) {
                                 }}
                             >
                                 <SelectTrigger id="grouped-select">
-                                    <SelectValue placeholder="Select an option…" />
+                                    <SelectValue placeholder="Select an optionâ€¦" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectGroup>
@@ -324,7 +311,7 @@ export function SelectPopup({ open, onOpenChange }: PopupProps) {
                             <FieldLabel htmlFor="errored-select">Errored State</FieldLabel>
                             <Select>
                                 <SelectTrigger id="errored-select" aria-invalid>
-                                    <SelectValue placeholder="Select an option…" />
+                                    <SelectValue placeholder="Select an optionâ€¦" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="option-1">Option 1</SelectItem>
@@ -343,7 +330,7 @@ export function SelectPopup({ open, onOpenChange }: PopupProps) {
                             <FieldLabel htmlFor="disabled-select">Disabled State</FieldLabel>
                             <Select disabled>
                                 <SelectTrigger id="disabled-select">
-                                    <SelectValue placeholder="Disabled select…" />
+                                    <SelectValue placeholder="Disabled selectâ€¦" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="option-1">Option 1</SelectItem>
@@ -381,7 +368,6 @@ export function SelectPopup({ open, onOpenChange }: PopupProps) {
                                             {
                                                 prop: "data-invalid",
                                                 type: "boolean",
-                                                values: "true | false",
                                                 default: "false",
                                                 description: "Applies the destructive ring to the select trigger.",
                                             },
@@ -405,7 +391,6 @@ export function SelectPopup({ open, onOpenChange }: PopupProps) {
                                                     {
                                                         prop: "invalid",
                                                         type: "boolean",
-                                                        values: "true | false",
                                                         default: "false",
                                                         description: "Renders error when truthy, otherwise renders description.",
                                                     },

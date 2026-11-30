@@ -35,7 +35,6 @@ const dropdownMenuProps = [
     {
         prop: "open",
         type: "boolean",
-        values: "true | false",
         description: "Controlled open state of the menu.",
     },
     {
@@ -46,7 +45,6 @@ const dropdownMenuProps = [
     {
         prop: "modal",
         type: "boolean",
-        values: "true | false",
         default: "true",
         description: "Locks background interaction while the menu is open.",
     },
@@ -61,7 +59,6 @@ const dropdownTriggerProps = [
     {
         prop: "disabled",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Disables opening the menu.",
     },
@@ -70,15 +67,13 @@ const dropdownTriggerProps = [
 const dropdownContentProps = [
     {
         prop: "side",
-        type: "string",
-        values: "top | bottom | left | right",
+        type: '"top" | "bottom" | "left" | "right"',
         default: "bottom",
         description: "Preferred side of the trigger to open the menu.",
     },
     {
         prop: "align",
-        type: "string",
-        values: "start | center | end",
+        type: '"start" | "center" | "end"',
         default: "start",
         description: "Alignment along the trigger edge.",
     },
@@ -97,7 +92,6 @@ const dropdownContentProps = [
     {
         prop: "finalFocus",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Returns focus to the trigger when the menu closes.",
     },
@@ -107,7 +101,6 @@ const dropdownLabelProps = [
     {
         prop: "inset",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Adds left padding to align with inset items.",
     },
@@ -122,28 +115,24 @@ const dropdownItemProps = [
     {
         prop: "closeOnClick",
         type: "boolean",
-        values: "true | false",
         default: "true",
         description: "Closes the menu when the item is activated.",
     },
     {
         prop: "variant",
-        type: "string",
-        values: "default | destructive",
+        type: '"default" | "destructive"',
         default: "default",
         description: "Controls the visual emphasis of the item.",
     },
     {
         prop: "inset",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Adds left padding to align with icon items.",
     },
     {
         prop: "disabled",
         type: "boolean",
-        values: "true | false",
         default: "false",
         description: "Prevents selecting or activating this item.",
     },
@@ -447,7 +436,6 @@ export function DropdownPopup({ open, onOpenChange }: PopupProps) {
                                                             {
                                                                 prop: "checked",
                                                                 type: "boolean",
-                                                                values: "true | false",
                                                                 description: "Controlled checked state of the item.",
                                                             },
                                                             {
@@ -458,21 +446,18 @@ export function DropdownPopup({ open, onOpenChange }: PopupProps) {
                                                             {
                                                                 prop: "closeOnClick",
                                                                 type: "boolean",
-                                                                values: "true | false",
                                                                 default: "false",
                                                                 description: "Closes the menu when the checkbox item is toggled.",
                                                             },
                                                             {
                                                                 prop: "inset",
                                                                 type: "boolean",
-                                                                values: "true | false",
                                                                 default: "false",
                                                                 description: "Adds left padding to align with icon items.",
                                                             },
                                                             {
                                                                 prop: "disabled",
                                                                 type: "boolean",
-                                                                values: "true | false",
                                                                 default: "false",
                                                                 description: "Prevents toggling this item.",
                                                             },
@@ -508,21 +493,18 @@ export function DropdownPopup({ open, onOpenChange }: PopupProps) {
                                                                     {
                                                                         prop: "closeOnClick",
                                                                         type: "boolean",
-                                                                        values: "true | false",
                                                                         default: "true",
                                                                         description: "Closes the menu when the radio item is selected.",
                                                                     },
                                                                     {
                                                                         prop: "inset",
                                                                         type: "boolean",
-                                                                        values: "true | false",
                                                                         default: "false",
                                                                         description: "Adds left padding to align with icon items.",
                                                                     },
                                                                     {
                                                                         prop: "disabled",
                                                                         type: "boolean",
-                                                                        values: "true | false",
                                                                         default: "false",
                                                                         description: "Prevents selecting this radio item.",
                                                                     },
@@ -569,14 +551,12 @@ export function DropdownPopup({ open, onOpenChange }: PopupProps) {
                                                                     {
                                                                         prop: "inset",
                                                                         type: "boolean",
-                                                                        values: "true | false",
                                                                         default: "false",
                                                                         description: "Adds left padding to align with icon items.",
                                                                     },
                                                                     {
                                                                         prop: "disabled",
                                                                         type: "boolean",
-                                                                        values: "true | false",
                                                                         default: "false",
                                                                         description: "Prevents opening this submenu.",
                                                                     },
@@ -587,15 +567,13 @@ export function DropdownPopup({ open, onOpenChange }: PopupProps) {
                                                                 props: [
                                                                     {
                                                                         prop: "side",
-                                                                        type: "string",
-                                                                        values: "top | bottom | left | right",
+                                                                        type: '"top" | "bottom" | "left" | "right"',
                                                                         default: "right",
                                                                         description: "Preferred side of the trigger to open the submenu.",
                                                                     },
                                                                     {
                                                                         prop: "align",
-                                                                        type: "string",
-                                                                        values: "start | center | end",
+                                                                        type: '"start" | "center" | "end"',
                                                                         default: "start",
                                                                         description: "Alignment along the sub-trigger edge.",
                                                                     },
