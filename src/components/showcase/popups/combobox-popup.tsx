@@ -8,6 +8,7 @@ import {
     PopupTitle,
     PopupDescription,
     PopupKeyboardInteractions,
+    PopupApiReference,
     type PopupProps,
 } from "@/components/showcase/popup"
 import {
@@ -172,6 +173,162 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                     <PopupDescription>
                         Searchable option selector built on Base UI Combobox primitives with live filtering and keyboard navigation.
                     </PopupDescription>
+
+                    <PopupApiReference
+                        variants={[
+                            {
+                                value: "basic",
+                                label: "Basic / Grouped",
+                                nodes: [
+                                    {
+                                        component: "Combobox",
+                                        props: [
+                                            {
+                                                prop: "items",
+                                                type: "T[]",
+                                                description: "Array of options or grouped option objects.",
+                                            },
+                                            {
+                                                prop: "disabled",
+                                                type: "boolean",
+                                                values: "true | false",
+                                                default: "false",
+                                                description: "Disables the combobox and its input.",
+                                            },
+                                        ],
+                                        children: [
+                                            {
+                                                component: "ComboboxInput",
+                                                props: [
+                                                    {
+                                                        prop: "showTrigger",
+                                                        type: "boolean",
+                                                        values: "true | false",
+                                                        default: "true",
+                                                        description: "Shows the chevron trigger inside the input.",
+                                                    },
+                                                    {
+                                                        prop: "disabled",
+                                                        type: "boolean",
+                                                        values: "true | false",
+                                                        default: "false",
+                                                        description: "Disables typing in the input.",
+                                                    },
+                                                ],
+                                            },
+                                            {
+                                                component: "ComboboxContent",
+                                                props: [
+                                                    {
+                                                        prop: "side",
+                                                        type: "string",
+                                                        values: "top | bottom | left | right",
+                                                        default: "bottom",
+                                                        description: "Preferred side to render the popup.",
+                                                    },
+                                                    {
+                                                        prop: "sideOffset",
+                                                        type: "number",
+                                                        default: "6",
+                                                        description: "Distance in pixels between input and popup.",
+                                                    },
+                                                ],
+                                                children: [
+                                                    {
+                                                        component: "ComboboxList",
+                                                        children: [
+                                                            {
+                                                                component: "ComboboxGroup",
+                                                                children: [
+                                                                    { component: "ComboboxLabel", text: "Group" },
+                                                                    {
+                                                                        component: "ComboboxItem",
+                                                                        text: "Option",
+                                                                        props: [
+                                                                            {
+                                                                                prop: "variant",
+                                                                                type: "string",
+                                                                                values: "default | destructive",
+                                                                                default: "default",
+                                                                                description: "Controls the visual emphasis of the option.",
+                                                                            },
+                                                                            {
+                                                                                prop: "inset",
+                                                                                type: "boolean",
+                                                                                values: "true | false",
+                                                                                default: "false",
+                                                                                description: "Adds left padding to align with items that have icons.",
+                                                                            },
+                                                                        ],
+                                                                    },
+                                                                ],
+                                                            },
+                                                        ],
+                                                    },
+                                                    { component: "ComboboxEmpty", text: "No results" },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                            {
+                                value: "chips",
+                                label: "Chips",
+                                nodes: [
+                                    {
+                                        component: "Combobox",
+                                        props: [
+                                            {
+                                                prop: "multiple",
+                                                type: "boolean",
+                                                values: "true | false",
+                                                default: "true",
+                                                description: "Enables multi-selection and square checkbox indicators.",
+                                            },
+                                            {
+                                                prop: "items",
+                                                type: "T[]",
+                                                description: "Array of options.",
+                                            },
+                                        ],
+                                        children: [
+                                            {
+                                                component: "ComboboxChips",
+                                                children: [
+                                                    {
+                                                        component: "ComboboxChip",
+                                                        text: "Option",
+                                                        props: [
+                                                            {
+                                                                prop: "showRemove",
+                                                                type: "boolean",
+                                                                values: "true | false",
+                                                                default: "true",
+                                                                description: "Shows the remove button inside the chip.",
+                                                            },
+                                                        ],
+                                                    },
+                                                    { component: "ComboboxChipsInput" },
+                                                ],
+                                            },
+                                            {
+                                                component: "ComboboxContent",
+                                                children: [
+                                                    {
+                                                        component: "ComboboxList",
+                                                        children: [
+                                                            { component: "ComboboxItem", text: "Option" },
+                                                        ],
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                        ]}
+                    />
 
                     <PopupKeyboardInteractions
                         items={[

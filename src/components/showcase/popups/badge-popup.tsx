@@ -7,6 +7,7 @@ import {
     PopupDetails,
     PopupTitle,
     PopupDescription,
+    PopupApiReference,
     type PopupProps,
 } from "@/components/showcase/popup"
 import { Badge } from "@/components/ui/badge"
@@ -85,6 +86,36 @@ export function BadgePopup({ open, onOpenChange }: PopupProps) {
                     <PopupDescription>
                         Compact visual indicators for metadata, labels, and status tags with curated semantic color tokens.
                     </PopupDescription>
+
+                    <PopupApiReference
+                        nodes={[
+                            {
+                                component: "Badge",
+                                text: "Label",
+                                props: [
+                                    {
+                                        prop: "variant",
+                                        type: "string",
+                                        values: "accent | slate | success | warning | destructive | flat",
+                                        default: "accent",
+                                        description: "Controls the semantic color and rim-shine style of the badge.",
+                                    },
+                                    {
+                                        prop: "size",
+                                        type: "string",
+                                        values: "sm | base",
+                                        default: "sm",
+                                        description: "Adjusts font size and letter spacing.",
+                                    },
+                                    {
+                                        prop: "className",
+                                        type: "string",
+                                        description: "Additional CSS classes merged onto the badge element.",
+                                    },
+                                ],
+                            },
+                        ]}
+                    />
                 </PopupDetails>
             </PopupContent>
         </Popup>

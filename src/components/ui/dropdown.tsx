@@ -8,6 +8,7 @@ import {
     PopupShell,
     PopupItem,
     PopupItemText,
+    PopupCheckIcon,
     PopupSeparator,
     PopupLabel,
 } from "@/components/ui/popup-shell"
@@ -211,9 +212,9 @@ function DropdownMenuRadioItem({
             {...props}
         >
             <PopupItemText>{children}</PopupItemText>
-            <Indicator shape="circle" className="ml-auto size-4.25">
-                <MenuPrimitive.RadioItemIndicator render={<IndicatorActive iconClassName="text-white!" />} />
-            </Indicator>
+            <MenuPrimitive.RadioItemIndicator className="ml-auto flex items-center justify-center shrink-0">
+                <PopupCheckIcon />
+            </MenuPrimitive.RadioItemIndicator>
         </MenuPrimitive.RadioItem>
     )
 }

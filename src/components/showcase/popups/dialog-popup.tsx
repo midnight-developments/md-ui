@@ -8,6 +8,7 @@ import {
     PopupTitle,
     PopupDescription,
     PopupKeyboardInteractions,
+    PopupApiReference,
     type PopupProps,
 } from "@/components/showcase/popup"
 import {
@@ -23,7 +24,7 @@ import {
     DialogShell,
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
-import { Kbd, KbdEnter, KbdGroup, KbdShift, KbdSpace, KbdTab } from "@/components/ui/kbd"
+import { Kbd, KbdEnter, KbdGroup, KbdSpace } from "@/components/ui/kbd"
 
 function ExampleDialogBody() {
     return (
@@ -99,19 +100,63 @@ export function DialogPopup({ open, onOpenChange }: PopupProps) {
                         A physics-tuned modal dialog featuring custom rim lighting, backdrop blur, and zero DOM layout shifting.
                     </PopupDescription>
 
+                    <PopupApiReference
+                        nodes={[
+                            {
+                                component: "Dialog",
+                                props: [
+                                    {
+                                        prop: "open",
+                                        type: "boolean",
+                                        values: "true | false",
+                                        description: "Controlled open state of the dialog.",
+                                    },
+                                    {
+                                        prop: "defaultOpen",
+                                        type: "boolean",
+                                        values: "true | false",
+                                        default: "false",
+                                        description: "Initial open state when uncontrolled.",
+                                    },
+                                    {
+                                        prop: "onOpenChange",
+                                        type: "(open: boolean) => void",
+                                        description: "Callback fired when the open state changes.",
+                                    },
+                                ],
+                                children: [
+                                    { component: "DialogTrigger", text: "Open" },
+                                    {
+                                        component: "DialogContent",
+                                        props: [
+                                            {
+                                                prop: "className",
+                                                type: "string",
+                                                description: "Additional CSS classes merged onto the dialog content container.",
+                                            },
+                                        ],
+                                        children: [
+                                            {
+                                                component: "DialogHeader",
+                                                children: [
+                                                    { component: "DialogTitle", text: "Title" },
+                                                    { component: "DialogDescription", text: "…" },
+                                                ],
+                                            },
+                                            { component: "DialogBody", text: "…" },
+                                            { component: "DialogFooter", text: "…" },
+                                        ],
+                                    },
+                                ],
+                            },
+                        ]}
+                    />
+
                     <PopupKeyboardInteractions
                         items={[
                             {
                                 keys: <KbdGroup separator="or"><KbdEnter /><KbdSpace /></KbdGroup>,
                                 description: "Opens the dialog from the trigger.",
-                            },
-                            {
-                                keys: <KbdTab />,
-                                description: "Moves focus to the next focusable element inside the dialog.",
-                            },
-                            {
-                                keys: <KbdGroup separator="+"><KbdShift /><KbdTab /></KbdGroup>,
-                                description: "Moves focus to the previous focusable element inside the dialog.",
                             },
                             {
                                 keys: <Kbd>Escape</Kbd>,

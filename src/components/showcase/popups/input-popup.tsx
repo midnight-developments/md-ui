@@ -7,6 +7,7 @@ import {
     PopupDetails,
     PopupTitle,
     PopupDescription,
+    PopupApiReference,
     type PopupProps,
 } from "@/components/showcase/popup"
 import { Input } from "@/components/ui/input"
@@ -70,6 +71,74 @@ export function InputPopup({ open, onOpenChange }: PopupProps) {
                     <PopupDescription>
                         Single-line and multi-line text controls sharing the unified input shell, rim lighting, and focus states.
                     </PopupDescription>
+
+                    <PopupApiReference
+                        nodes={[
+                            {
+                                component: "Input",
+                                props: [
+                                    {
+                                        prop: "placeholder",
+                                        type: "string",
+                                        description: "Placeholder text displayed when the input is empty.",
+                                    },
+                                    {
+                                        prop: "disabled",
+                                        type: "boolean",
+                                        values: "true | false",
+                                        default: "false",
+                                        description: "Prevents editing and dims the input shell.",
+                                    },
+                                    {
+                                        prop: "aria-invalid",
+                                        type: "boolean",
+                                        values: "true | false",
+                                        default: "false",
+                                        description: "Marks the field invalid and applies the destructive ring.",
+                                    },
+                                    {
+                                        prop: "className",
+                                        type: "string",
+                                        description: "Additional CSS classes merged onto the input shell.",
+                                    },
+                                ],
+                            },
+                            {
+                                component: "InputGroup",
+                                children: [
+                                    {
+                                        component: "InputGroupTextarea",
+                                        props: [
+                                            {
+                                                prop: "placeholder",
+                                                type: "string",
+                                                description: "Placeholder text displayed when the textarea is empty.",
+                                            },
+                                            {
+                                                prop: "disabled",
+                                                type: "boolean",
+                                                values: "true | false",
+                                                default: "false",
+                                                description: "Prevents editing and dims the textarea.",
+                                            },
+                                            {
+                                                prop: "aria-invalid",
+                                                type: "boolean",
+                                                values: "true | false",
+                                                default: "false",
+                                                description: "Marks the textarea invalid inside InputGroup.",
+                                            },
+                                            {
+                                                prop: "className",
+                                                type: "string",
+                                                description: "Additional CSS classes merged onto the textarea.",
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                        ]}
+                    />
                 </PopupDetails>
             </PopupContent>
         </Popup>

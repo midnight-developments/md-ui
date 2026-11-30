@@ -22,6 +22,7 @@ const badgeVariants = cva(
           "bg-white/10 text-foreground",
       },
       size: {
+        xs: "text-xs px-2 py-0.25",
         sm: "text-sm tracking-normal",
         base: "text-base tracking-tight",
       },

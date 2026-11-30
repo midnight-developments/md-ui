@@ -10,6 +10,7 @@ import {
     PopupShell,
     PopupItem,
     PopupItemText,
+    PopupCheckIcon,
     PopupSeparator,
     PopupLabel,
 } from "@/components/ui/popup-shell"
@@ -139,16 +140,26 @@ function ComboboxItemIndicator({
 }: ComboboxPrimitive.ItemIndicator.Props) {
     const isMultiple = React.useContext(ComboboxMultipleContext)
 
+    if (isMultiple && !children) {
+        return (
+            <Indicator shape="square" className={cn("ml-auto size-4.25", className)}>
+                <ComboboxPrimitive.ItemIndicator
+                    data-slot="combobox-item-indicator"
+                    render={<IndicatorActive iconClassName="text-white!" />}
+                    {...props}
+                />
+            </Indicator>
+        )
+    }
+
     return (
-        <Indicator shape={isMultiple ? "square" : "circle"} className={cn("ml-auto size-4.25", className)}>
-            <ComboboxPrimitive.ItemIndicator
-                data-slot="combobox-item-indicator"
-                render={children ? undefined : <IndicatorActive iconClassName="text-white!" />}
-                {...props}
-            >
-                {children}
-            </ComboboxPrimitive.ItemIndicator>
-        </Indicator>
+        <ComboboxPrimitive.ItemIndicator
+            data-slot="combobox-item-indicator"
+            className={cn("ml-auto flex items-center justify-center shrink-0 text-current", className)}
+            {...props}
+        >
+            {children ?? <PopupCheckIcon />}
+        </ComboboxPrimitive.ItemIndicator>
     )
 }
 

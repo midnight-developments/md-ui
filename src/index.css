@@ -33,6 +33,12 @@
     --color-warning: rgb(240, 215, 150);
     --color-slate: rgb(186, 199, 218);
 
+    --color-string: rgb(192, 147, 124);
+    --color-symbol: rgb(177, 219, 250);
+    --color-type: rgb(125, 198, 177);
+    --color-parentheses: rgb(243, 216, 63);
+    --color-syntax: rgb(113, 155, 209);
+
     --color-border: rgba(28, 28, 28);
     --color-border-hover: rgba(255, 255, 255, 0.25);
     --color-border-active: rgba(255, 255, 255, 0.8);

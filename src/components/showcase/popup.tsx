@@ -5,6 +5,9 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { motion } from "framer-motion"
 import { X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Badge } from "@/components/ui/badge"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 const POPUP_EASE = [0.22, 1, 0.36, 1] as const
 
@@ -184,7 +187,7 @@ function PopupKeyboardInteractions({
     return (
         <div
             data-slot="showcase-popup-keyboard-interactions"
-            className={cn("mt-4 flex flex-col gap-3", className)}
+            className={cn(title ? "mt-4" : "mt-1", "flex flex-col gap-3", className)}
             {...props}
         >
             <h3 className="text-2xl font-medium text-foreground">{title}</h3>
@@ -205,6 +208,229 @@ function PopupKeyboardInteractions({
     )
 }
 
+export interface PropRow {
+    prop: string
+    required?: boolean
+    type: string
+    values?: string | string[]
+    default?: string
+    description: string
+}
+
+export type ApiNode =
+    | {
+        component: string
+        props?: PropRow[]
+        children?: ApiNode[]
+        text?: string
+    }
+    | {
+        space: true
+    }
+    | {
+        comment: string
+    }
+
+export interface ApiVariant {
+    value: string
+    label: string
+    nodes: ApiNode[]
+}
+
+export interface PopupApiReferenceProps extends React.ComponentProps<"div"> {
+    title?: string
+    nodes?: ApiNode[]
+    variants?: ApiVariant[]
+}
+
+const API_CHIP_CLASS =
+    "rounded-md bg-white/[0.05] w-fit border border-white/8 px-1.5 py-1 leading-none font-mono text-xs text-secondary"
+
+function ApiMetaSection({ label, children }: { label: string; children: React.ReactNode }) {
+    return (
+        <div className="flex flex-col gap-1">
+            <span className="text-muted text-xs">{label}</span>
+            {children}
+        </div>
+    )
+}
+
+function ApiPropPopover({ item }: { item: PropRow }) {
+    const values = item.values
+        ? (Array.isArray(item.values) ? item.values : item.values.split("|")).map((v) => v.trim())
+        : null
+
+    return (
+        <Popover>
+            <PopoverTrigger
+                openOnHover
+                delay={120}
+                closeDelay={80}
+                className="font-mono text-symbol hover:underline underline-offset-4 cursor-pointer outline-none focus-visible:focus-ring rounded-xs"
+            >
+                {item.prop}
+            </PopoverTrigger>
+            <PopoverContent showCarat side="top" className="w-80 gap-3 p-3.5 text-sm">
+                <div className="flex flex-wrap items-center gap-2">
+                    <code className="font-mono font-medium text-foreground">{item.prop}</code>
+                    {item.required && (
+                        <Badge variant="warning" size="xs">
+                            Required
+                        </Badge>
+                    )}
+                </div>
+                <p className="text-secondary leading-relaxed -mt-1.5">{item.description}</p>
+                <ApiMetaSection label="Type">
+                    <code className={API_CHIP_CLASS}>{item.type}</code>
+                </ApiMetaSection>
+                {values && (
+                    <ApiMetaSection label="Values">
+                        <div className="flex flex-wrap gap-1">
+                            {values.map((val) => (
+                                <code key={val} className={API_CHIP_CLASS}>
+                                    {val}
+                                </code>
+                            ))}
+                        </div>
+                    </ApiMetaSection>
+                )}
+                {item.default && (
+                    <ApiMetaSection label="Default">
+                        <code className={API_CHIP_CLASS}>{item.default}</code>
+                    </ApiMetaSection>
+                )}
+            </PopoverContent>
+        </Popover>
+    )
+}
+
+function ApiTagName({ name }: { name: string }) {
+    return <span className="text-type">{name}</span>
+}
+
+function ApiNodeTree({ node, depth = 0 }: { node: ApiNode; depth?: number }) {
+    const indent = { paddingLeft: `${depth * 18}px` }
+
+    if ("space" in node) {
+        return <div className="h-2.5" aria-hidden="true" />
+    }
+
+    if ("comment" in node) {
+        return (
+            <div style={indent} className="whitespace-nowrap text-muted/75 italic -mb-1.75">
+                // {node.comment}
+            </div>
+        )
+    }
+
+    const hasChildren = Boolean(node.children?.length)
+
+    const openTag = (
+        <>
+            <span className="text-muted">&lt;</span>
+            <ApiTagName name={node.component} />
+            {node.props?.length ? (
+                <span className="inline-flex flex-wrap items-center gap-1.5 ml-1.5 align-baseline">
+                    {node.props.map((item) => (
+                        <ApiPropPopover key={item.prop} item={item} />
+                    ))}
+                </span>
+            ) : null}
+        </>
+    )
+
+    const closeTag = (
+        <>
+            <span className="text-muted">&lt;/</span>
+            <ApiTagName name={node.component} />
+            <span className="text-muted">&gt;</span>
+        </>
+    )
+
+    if (!hasChildren) {
+        return (
+            <div style={indent} className="whitespace-nowrap">
+                {openTag}
+                {node.text ? (
+                    <>
+                        <span className="text-muted">&gt;</span>
+                        <span className="text-secondary mx-1.5">{node.text}</span>
+                        {closeTag}
+                    </>
+                ) : (
+                    <span className="text-muted"> /&gt;</span>
+                )}
+            </div>
+        )
+    }
+
+    return (
+        <>
+            <div style={indent} className="whitespace-nowrap">
+                {openTag}
+                <span className="text-muted">&gt;</span>
+            </div>
+            {node.children!.map((child, idx) => (
+                <ApiNodeTree key={idx} node={child} depth={depth + 1} />
+            ))}
+            <div style={indent} className="whitespace-nowrap">
+                {closeTag}
+            </div>
+        </>
+    )
+}
+
+function ApiCodeBlock({ nodes }: { nodes: ApiNode[] }) {
+    return (
+        <div className="rounded-xl border border-white/8 bg-white/[0.02] p-4 font-mono text-sm leading-7 overflow-x-auto flex flex-col gap-0.5">
+            {nodes.map((node, idx) => (
+                <ApiNodeTree key={idx} node={node} />
+            ))}
+        </div>
+    )
+}
+
+function PopupApiReference({
+    className,
+    title = "API Reference",
+    nodes,
+    variants,
+    ...props
+}: PopupApiReferenceProps) {
+    return (
+        <div
+            data-slot="showcase-popup-api-reference"
+            className={cn("mt-4 flex flex-col gap-3", className)}
+            {...props}
+        >
+            <div className="flex flex-col gap-1">
+                <h3 className="text-2xl font-medium text-foreground">{title}</h3>
+                <p className="text-muted">
+                    Hover or click any prop to inspect its type, values, and default.
+                </p>
+            </div>
+            {variants?.length ? (
+                <Tabs defaultValue={variants[0].value}>
+                    <TabsList>
+                        {variants.map((variant) => (
+                            <TabsTrigger key={variant.value} value={variant.value}>
+                                {variant.label}
+                            </TabsTrigger>
+                        ))}
+                    </TabsList>
+                    {variants.map((variant) => (
+                        <TabsContent key={variant.value} value={variant.value}>
+                            <ApiCodeBlock nodes={variant.nodes} />
+                        </TabsContent>
+                    ))}
+                </Tabs>
+            ) : (
+                nodes && <ApiCodeBlock nodes={nodes} />
+            )}
+        </div>
+    )
+}
+
 export {
     Popup,
     PopupOverlay,
@@ -215,4 +441,5 @@ export {
     PopupTitle,
     PopupDescription,
     PopupKeyboardInteractions,
+    PopupApiReference,
 }

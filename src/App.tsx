@@ -7,7 +7,8 @@ import {
 } from '@/components/showcase/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@/components/ui/input-group'
+import { Kbd, KbdGroup } from '@/components/ui/kbd'
 import { Select, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
     Combobox,
@@ -19,12 +20,12 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Field, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { Badge } from '@/components/ui/badge'
-import { Ban, Copy, InfoIcon, MoreHorizontal, Search, Share2, User, UserMinus } from 'lucide-react'
+import { Ban, Copy, InfoIcon, Mail, MoreHorizontal, Search, Share2, User, UserMinus } from 'lucide-react'
 import JavaIcon from '@/assets/icons/java.svg?react'
 import GoIcon from '@/assets/icons/go.svg?react'
 import JavaScriptIcon from '@/assets/icons/javascript.svg?react'
 import { DialogShell } from '@/components/ui/dialog'
-import { PopupItem, PopupItemText, PopupSeparator, PopupShell } from '@/components/ui/popup-shell'
+import { PopupCheckIcon, PopupItem, PopupItemText, PopupSeparator, PopupShell } from '@/components/ui/popup-shell'
 import { Indicator, IndicatorActive } from '@/components/ui/indicator'
 
 
@@ -169,15 +170,29 @@ export default function App() {
 
                         <Card onClick={() => setActivePopup('input-group')}>
                             <CardPreview>
-                                <Field className="w-full max-w-[210px] pointer-events-none select-none">
-                                    <FieldLabel>Search</FieldLabel>
+                                <div className="w-full max-w-[265px] pointer-events-none select-none flex flex-col gap-2.5">
                                     <InputGroup>
                                         <InputGroupAddon align="inline-start">
                                             <Search className="size-4 text-muted" />
                                         </InputGroupAddon>
                                         <InputGroupInput placeholder="Search…" readOnly />
+                                        <InputGroupAddon align="inline-end">
+                                            <KbdGroup className="gap-1">
+                                                <Kbd>⌘</Kbd>
+                                                <Kbd>K</Kbd>
+                                            </KbdGroup>
+                                        </InputGroupAddon>
                                     </InputGroup>
-                                </Field>
+                                    <InputGroup>
+                                        <InputGroupAddon align="inline-start">
+                                            <Mail className="size-4 text-muted" />
+                                        </InputGroupAddon>
+                                        <InputGroupInput value="danyal" readOnly />
+                                        <InputGroupAddon align="inline-end">
+                                            <InputGroupText>@midnight.dev</InputGroupText>
+                                        </InputGroupAddon>
+                                    </InputGroup>
+                                </div>
                             </CardPreview>
                             <CardContent>
                                 <CardTitle>InputGroup</CardTitle>
@@ -186,14 +201,28 @@ export default function App() {
 
                         <Card onClick={() => setActivePopup('select')}>
                             <CardPreview>
-                                <Field className="w-full max-w-[210px] pointer-events-none select-none">
-                                    <FieldLabel>Select</FieldLabel>
-                                    <Select defaultValue="option-1">
-                                        <SelectTrigger className="h-9">
-                                            <SelectValue placeholder="Select an option…" />
-                                        </SelectTrigger>
-                                    </Select>
-                                </Field>
+                                <div className="w-full max-w-[210px] pointer-events-none select-none flex flex-col gap-1.5">
+                                    <Field>
+                                        <FieldLabel>Role</FieldLabel>
+                                        <Select value="Member" onValueChange={() => { }}>
+                                            <SelectTrigger className="h-9" data-popup-open="">
+                                                <SelectValue />
+                                            </SelectTrigger>
+                                        </Select>
+                                    </Field>
+                                    <PopupShell className="w-full flex flex-col">
+                                        <PopupItem>
+                                            <PopupItemText>Admin</PopupItemText>
+                                        </PopupItem>
+                                        <PopupItem>
+                                            <PopupItemText>Member</PopupItemText>
+                                            <PopupCheckIcon />
+                                        </PopupItem>
+                                        <PopupItem data-highlighted="">
+                                            <PopupItemText>Viewer</PopupItemText>
+                                        </PopupItem>
+                                    </PopupShell>
+                                </div>
                             </CardPreview>
                             <CardContent>
                                 <CardTitle>Select</CardTitle>
@@ -293,7 +322,7 @@ export default function App() {
                                     <PopupShell className="relative flex flex-col w-72 gap-2.5 p-3.5 overflow-visible">
                                         <div
                                             data-slot="popover-carat"
-                                            className="pointer-events-none absolute left-1/2 -translate-x-1/2 -top-[7px] z-10 size-3.5 rotate-45 rounded-tl-[3px] border-t border-l border-white/25 bg-(--dialog-bg)"
+                                            className="pointer-events-none absolute left-1/2 -translate-x-1/2 -top-[7px] z-10 size-3.5 rotate-45 rounded-tl-[3px] border-t border-l border-white/25 bg-[#161616]"
                                         />
                                         <div className="flex flex-col gap-1.5">
                                             <div className="font-medium leading-tight">Additional information</div>

@@ -8,10 +8,11 @@ import {
     PopupTitle,
     PopupDescription,
     PopupKeyboardInteractions,
+    PopupApiReference,
     type PopupProps,
 } from "@/components/showcase/popup"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Kbd, KbdArrowLeft, KbdArrowRight, KbdGroup, KbdShift, KbdTab } from "@/components/ui/kbd"
+import { Kbd, KbdArrowLeft, KbdArrowRight, KbdGroup } from "@/components/ui/kbd"
 
 export function TabsPopup({ open, onOpenChange }: PopupProps) {
     return (
@@ -71,16 +72,71 @@ export function TabsPopup({ open, onOpenChange }: PopupProps) {
                         Accessible tabbed navigation built on Base UI Tabs primitives with pill and underline indicator variants.
                     </PopupDescription>
 
+                    <PopupApiReference
+                        nodes={[
+                            {
+                                component: "Tabs",
+                                props: [
+                                    {
+                                        prop: "defaultValue",
+                                        type: "string",
+                                        description: "Initial active tab value when uncontrolled.",
+                                    },
+                                    {
+                                        prop: "value",
+                                        type: "string",
+                                        description: "Controlled active tab value.",
+                                    },
+                                    {
+                                        prop: "onValueChange",
+                                        type: "(value: string) => void",
+                                        description: "Callback fired when the active tab changes.",
+                                    },
+                                ],
+                                children: [
+                                    {
+                                        component: "TabsList",
+                                        props: [
+                                            {
+                                                prop: "variant",
+                                                type: "string",
+                                                values: "default | line",
+                                                default: "default",
+                                                description: "Switches between pill and underline indicator styles.",
+                                            },
+                                            {
+                                                prop: "activateOnFocus",
+                                                type: "boolean",
+                                                values: "true | false",
+                                                default: "true",
+                                                description: "Activates tabs automatically when focused via arrow keys.",
+                                            },
+                                        ],
+                                        children: [
+                                            {
+                                                component: "TabsTrigger",
+                                                text: "Tab 1",
+                                                props: [
+                                                    {
+                                                        prop: "disabled",
+                                                        type: "boolean",
+                                                        values: "true | false",
+                                                        default: "false",
+                                                        description: "Prevents interaction with the tab trigger.",
+                                                    },
+                                                ],
+                                            },
+                                            { component: "TabsTrigger", text: "Tab 2" },
+                                        ],
+                                    },
+                                    { component: "TabsContent", text: "Content" },
+                                ],
+                            },
+                        ]}
+                    />
+
                     <PopupKeyboardInteractions
                         items={[
-                            {
-                                keys: <KbdTab />,
-                                description: "Moves focus to the next focusable element inside the tab panel.",
-                            },
-                            {
-                                keys: <KbdGroup separator="+"><KbdShift /><KbdTab /></KbdGroup>,
-                                description: "Moves focus to the previous focusable element inside the tab panel, or back to the active tab.",
-                            },
                             {
                                 keys: <KbdGroup separator="or"><KbdArrowRight /><KbdArrowLeft /></KbdGroup>,
                                 description: "Moves focus and activates the next or previous tab.",

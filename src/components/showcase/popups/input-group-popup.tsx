@@ -8,6 +8,7 @@ import {
     PopupTitle,
     PopupDescription,
     PopupKeyboardInteractions,
+    PopupApiReference,
     type PopupProps,
 } from "@/components/showcase/popup"
 import {
@@ -21,7 +22,7 @@ import {
 import { PasswordInput } from "@/components/ui/password-input"
 import { Field, FieldGroup, FieldLabel, FieldMessage } from "@/components/ui/field"
 import { CopyIcon, FileCode, RotateCw, Search, CreditCardIcon } from "lucide-react"
-import { KbdEnter, KbdGroup, KbdShift, KbdSpace, KbdTab } from "@/components/ui/kbd"
+import { KbdEnter, KbdGroup, KbdSpace } from "@/components/ui/kbd"
 
 export function InputGroupPopup({ open, onOpenChange }: PopupProps) {
     return (
@@ -127,16 +128,67 @@ export function InputGroupPopup({ open, onOpenChange }: PopupProps) {
                         Composable input container supporting leading and trailing icon or text addons inside the input shell.
                     </PopupDescription>
 
+                    <PopupApiReference
+                        nodes={[
+                            {
+                                component: "InputGroup",
+                                children: [
+                                    { comment: "single-line or multi-line control" },
+                                    { component: "InputGroupInput" },
+                                    { component: "InputGroupTextarea" },
+                                    { space: true },
+                                    { comment: "icon or text addon" },
+                                    {
+                                        component: "InputGroupAddon",
+                                        props: [
+                                            {
+                                                prop: "align",
+                                                type: "string",
+                                                values: "inline-start | inline-end | block-start | block-end",
+                                                default: "inline-start",
+                                                description: "Positions the addon relative to the input or textarea.",
+                                            },
+                                            {
+                                                prop: "className",
+                                                type: "string",
+                                                description: "Additional CSS classes merged onto the addon.",
+                                            },
+                                        ],
+                                    },
+                                    { space: true },
+                                    { comment: "button addon" },
+                                    {
+                                        component: "InputGroupAddon",
+                                        children: [
+                                            {
+                                                component: "InputGroupButton",
+                                                text: "Action",
+                                                props: [
+                                                    {
+                                                        prop: "variant",
+                                                        type: "string",
+                                                        values: "primary | secondary | destructive | ghost | link",
+                                                        default: "ghost",
+                                                        description: "Controls the visual style of the button.",
+                                                    },
+                                                    {
+                                                        prop: "type",
+                                                        type: "string",
+                                                        values: "button | submit | reset",
+                                                        default: "button",
+                                                        description: "Native HTML button type.",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                        ]}
+                    />
+
                     <PopupKeyboardInteractions
                         items={[
-                            {
-                                keys: <KbdTab />,
-                                description: "Moves focus to the next interactive element in the group.",
-                            },
-                            {
-                                keys: <KbdGroup separator="+"><KbdShift /><KbdTab /></KbdGroup>,
-                                description: "Moves focus to the previous interactive element in the group.",
-                            },
                             {
                                 keys: <KbdGroup separator="or"><KbdEnter /><KbdSpace /></KbdGroup>,
                                 description: "Activates the focused button in the group.",

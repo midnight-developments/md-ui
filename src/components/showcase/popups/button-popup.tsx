@@ -8,9 +8,12 @@ import {
     PopupDetails,
     PopupTitle,
     PopupDescription,
+    PopupKeyboardInteractions,
+    PopupApiReference,
     type PopupProps,
 } from "@/components/showcase/popup"
 import { Button } from "@/components/ui/button"
+import { KbdEnter, KbdGroup, KbdSpace } from "@/components/ui/kbd"
 import { Download, Trash2, Heart, ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -95,6 +98,52 @@ export function ButtonPopup({ open, onOpenChange }: PopupProps) {
                     <PopupDescription>
                         A physical rim light button built with high-fidelity Apple-inspired aesthetics, micro-interactions, and accessible Base UI button primitives.
                     </PopupDescription>
+
+                    <PopupApiReference
+                        nodes={[
+                            {
+                                component: "Button",
+                                text: "Continue",
+                                props: [
+                                    {
+                                        prop: "variant",
+                                        type: "string",
+                                        values: "primary | secondary | destructive | ghost | link",
+                                        default: "primary",
+                                        description: "Controls the surface gradient, rim shine, and hover treatment.",
+                                    },
+                                    {
+                                        prop: "disabled",
+                                        type: "boolean",
+                                        values: "true | false",
+                                        default: "false",
+                                        description: "Disables pointer interactions and reduces opacity.",
+                                    },
+                                    {
+                                        prop: "type",
+                                        type: "string",
+                                        values: "button | submit | reset",
+                                        default: "button",
+                                        description: "Native HTML button type attribute.",
+                                    },
+                                    {
+                                        prop: "className",
+                                        type: "string",
+                                        description: "Additional CSS classes merged onto the button.",
+                                    },
+                                ],
+                            },
+                        ]}
+                    />
+
+                    <PopupKeyboardInteractions
+                        items={[
+                            {
+                                keys: <KbdGroup separator="or"><KbdEnter /><KbdSpace /></KbdGroup>,
+                                description: "Activates the focused button.",
+                            },
+                        ]}
+                    />
                 </PopupDetails>
             </PopupContent>
         </Popup>

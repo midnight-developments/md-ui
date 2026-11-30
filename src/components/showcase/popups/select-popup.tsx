@@ -8,6 +8,7 @@ import {
     PopupTitle,
     PopupDescription,
     PopupKeyboardInteractions,
+    PopupApiReference,
     type PopupProps,
 } from "@/components/showcase/popup"
 import {
@@ -118,6 +119,93 @@ export function SelectPopup({ open, onOpenChange }: PopupProps) {
                     <PopupDescription>
                         Accessible option picker built on Base UI Select primitives with the unified input shell trigger and floating popup shell.
                     </PopupDescription>
+
+                    <PopupApiReference
+                        nodes={[
+                            {
+                                component: "Select",
+                                props: [
+                                    {
+                                        prop: "value",
+                                        type: "string",
+                                        description: "Controlled selected value.",
+                                    },
+                                    {
+                                        prop: "defaultValue",
+                                        type: "string",
+                                        description: "Initial selected value when uncontrolled.",
+                                    },
+                                    {
+                                        prop: "disabled",
+                                        type: "boolean",
+                                        values: "true | false",
+                                        default: "false",
+                                        description: "Disables the select trigger and menu.",
+                                    },
+                                ],
+                                children: [
+                                    {
+                                        component: "SelectTrigger",
+                                        children: [{ component: "SelectValue" }],
+                                    },
+                                    {
+                                        component: "SelectContent",
+                                        props: [
+                                            {
+                                                prop: "side",
+                                                type: "string",
+                                                values: "top | bottom | left | right",
+                                                default: "bottom",
+                                                description: "Preferred side of the trigger to open the menu.",
+                                            },
+                                            {
+                                                prop: "align",
+                                                type: "string",
+                                                values: "start | center | end",
+                                                default: "start",
+                                                description: "Alignment along the trigger edge.",
+                                            },
+                                            {
+                                                prop: "sideOffset",
+                                                type: "number",
+                                                default: "6",
+                                                description: "Distance in pixels between trigger and menu.",
+                                            },
+                                        ],
+                                        children: [
+                                            {
+                                                component: "SelectItem",
+                                                text: "Option 1",
+                                                props: [
+                                                    {
+                                                        prop: "variant",
+                                                        type: "string",
+                                                        values: "default | destructive",
+                                                        default: "default",
+                                                        description: "Controls the visual emphasis of the item.",
+                                                    },
+                                                    {
+                                                        prop: "inset",
+                                                        type: "boolean",
+                                                        values: "true | false",
+                                                        default: "false",
+                                                        description: "Adds left padding to align with items that have icons.",
+                                                    },
+                                                    {
+                                                        prop: "disabled",
+                                                        type: "boolean",
+                                                        values: "true | false",
+                                                        default: "false",
+                                                        description: "Prevents selecting this option.",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                        ]}
+                    />
 
                     <PopupKeyboardInteractions
                         items={[

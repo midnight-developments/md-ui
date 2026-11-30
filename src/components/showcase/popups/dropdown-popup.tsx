@@ -9,6 +9,7 @@ import {
     PopupTitle,
     PopupDescription,
     PopupKeyboardInteractions,
+    PopupApiReference,
     type PopupProps,
 } from "@/components/showcase/popup"
 import {
@@ -231,6 +232,179 @@ export function DropdownPopup({ open, onOpenChange }: PopupProps) {
                     <PopupDescription>
                         Floating action and selection menu built on Base UI Menu primitives inside a glass PopupShell.
                     </PopupDescription>
+
+                    <PopupApiReference
+                        variants={[
+                            {
+                                value: "basic",
+                                label: "Basic / Grouped",
+                                nodes: [
+                                    {
+                                        component: "DropdownMenu",
+                                        children: [
+                                            { component: "DropdownMenuTrigger", text: "Open" },
+                                            {
+                                                component: "DropdownMenuContent",
+                                                props: [
+                                                    {
+                                                        prop: "side",
+                                                        type: "string",
+                                                        values: "top | bottom | left | right",
+                                                        default: "bottom",
+                                                        description: "Preferred side of the trigger to open the menu.",
+                                                    },
+                                                    {
+                                                        prop: "align",
+                                                        type: "string",
+                                                        values: "start | center | end",
+                                                        default: "start",
+                                                        description: "Alignment along the trigger edge.",
+                                                    },
+                                                    {
+                                                        prop: "sideOffset",
+                                                        type: "number",
+                                                        default: "4",
+                                                        description: "Distance in pixels between trigger and menu.",
+                                                    },
+                                                ],
+                                                children: [
+                                                    {
+                                                        component: "DropdownMenuGroup",
+                                                        children: [
+                                                            { component: "DropdownMenuLabel", text: "Group" },
+                                                            {
+                                                                component: "DropdownMenuItem",
+                                                                text: "Option",
+                                                                props: [
+                                                                    {
+                                                                        prop: "variant",
+                                                                        type: "string",
+                                                                        values: "default | destructive",
+                                                                        default: "default",
+                                                                        description: "Controls the visual emphasis of the item.",
+                                                                    },
+                                                                    {
+                                                                        prop: "inset",
+                                                                        type: "boolean",
+                                                                        values: "true | false",
+                                                                        default: "false",
+                                                                        description: "Adds left padding to align with icon items.",
+                                                                    },
+                                                                ],
+                                                            },
+                                                        ],
+                                                    },
+                                                    { component: "DropdownMenuSeparator" },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                            {
+                                value: "selection",
+                                label: "Selection Controls",
+                                nodes: [
+                                    {
+                                        component: "DropdownMenu",
+                                        children: [
+                                            { component: "DropdownMenuTrigger", text: "Open" },
+                                            {
+                                                component: "DropdownMenuContent",
+                                                children: [
+                                                    {
+                                                        component: "DropdownMenuCheckboxItem",
+                                                        text: "Toggle",
+                                                        props: [
+                                                            {
+                                                                prop: "checked",
+                                                                type: "boolean",
+                                                                values: "true | false",
+                                                                description: "Controlled checked state of the item.",
+                                                            },
+                                                            {
+                                                                prop: "inset",
+                                                                type: "boolean",
+                                                                values: "true | false",
+                                                                default: "false",
+                                                                description: "Adds left padding to align with icon items.",
+                                                            },
+                                                        ],
+                                                    },
+                                                    {
+                                                        component: "DropdownMenuRadioGroup",
+                                                        children: [
+                                                            {
+                                                                component: "DropdownMenuRadioItem",
+                                                                text: "Choice",
+                                                                props: [
+                                                                    {
+                                                                        prop: "closeOnClick",
+                                                                        type: "boolean",
+                                                                        values: "true | false",
+                                                                        default: "true",
+                                                                        description: "Closes the menu when the radio item is selected.",
+                                                                    },
+                                                                    {
+                                                                        prop: "inset",
+                                                                        type: "boolean",
+                                                                        values: "true | false",
+                                                                        default: "false",
+                                                                        description: "Adds left padding to align with icon items.",
+                                                                    },
+                                                                ],
+                                                            },
+                                                        ],
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                            {
+                                value: "submenus",
+                                label: "Nested Submenus",
+                                nodes: [
+                                    {
+                                        component: "DropdownMenu",
+                                        children: [
+                                            { component: "DropdownMenuTrigger", text: "Open" },
+                                            {
+                                                component: "DropdownMenuContent",
+                                                children: [
+                                                    {
+                                                        component: "DropdownMenuSub",
+                                                        children: [
+                                                            {
+                                                                component: "DropdownMenuSubTrigger",
+                                                                text: "More",
+                                                                props: [
+                                                                    {
+                                                                        prop: "inset",
+                                                                        type: "boolean",
+                                                                        values: "true | false",
+                                                                        default: "false",
+                                                                        description: "Adds left padding to align with icon items.",
+                                                                    },
+                                                                ],
+                                                            },
+                                                            {
+                                                                component: "DropdownMenuSubContent",
+                                                                children: [
+                                                                    { component: "DropdownMenuItem", text: "Sub Option" },
+                                                                ],
+                                                            },
+                                                        ],
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                        ]}
+                    />
 
                     <PopupKeyboardInteractions
                         items={[

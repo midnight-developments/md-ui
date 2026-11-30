@@ -9,6 +9,7 @@ import {
     PopupTitle,
     PopupDescription,
     PopupKeyboardInteractions,
+    PopupApiReference,
     type PopupProps,
 } from "@/components/showcase/popup"
 import {
@@ -18,7 +19,7 @@ import {
     CardCheckboxGroupItem,
 } from "@/components/ui/checkbox"
 import { Field, FieldGroup, FieldLabel, FieldContent, FieldLegend, FieldDescription, FieldSet } from "@/components/ui/field"
-import { KbdGroup, KbdShift, KbdSpace, KbdTab } from "@/components/ui/kbd"
+import { KbdSpace } from "@/components/ui/kbd"
 
 const cardCheckboxOptions = [
     { value: "card-1", label: "Option 1", description: "Description for option 1" },
@@ -106,16 +107,111 @@ export function CheckboxPopup({ open, onOpenChange }: PopupProps) {
                         Multi-selection checkboxes and rich card-level checkbox groups featuring calibrated tactile states, checkmark glyphs, and accessible group primitives.
                     </PopupDescription>
 
+                    <PopupApiReference
+                        variants={[
+                            {
+                                value: "checkbox-group",
+                                label: "CheckboxGroup",
+                                nodes: [
+                                    {
+                                        component: "CheckboxGroup",
+                                        props: [
+                                            {
+                                                prop: "value",
+                                                type: "string[]",
+                                                description: "Controlled array of checked values.",
+                                            },
+                                            {
+                                                prop: "defaultValue",
+                                                type: "string[]",
+                                                description: "Initial checked values when uncontrolled.",
+                                            },
+                                            {
+                                                prop: "onValueChange",
+                                                type: "(value: string[]) => void",
+                                                description: "Callback fired when checked values change.",
+                                            },
+                                            {
+                                                prop: "disabled",
+                                                type: "boolean",
+                                                values: "true | false",
+                                                default: "false",
+                                                description: "Disables interaction for all checkboxes in the group.",
+                                            },
+                                        ],
+                                        children: [
+                                            { component: "Checkbox" },
+                                        ],
+                                    },
+                                ],
+                            },
+                            {
+                                value: "card-checkbox-group",
+                                label: "CardCheckboxGroup",
+                                nodes: [
+                                    {
+                                        component: "CardCheckboxGroup",
+                                        props: [
+                                            {
+                                                prop: "columns",
+                                                type: "number",
+                                                values: "1 | 2 | 3 | 4",
+                                                default: "2",
+                                                description: "Number of grid columns.",
+                                            },
+                                            {
+                                                prop: "value",
+                                                type: "string[]",
+                                                description: "Controlled array of checked values.",
+                                            },
+                                            {
+                                                prop: "defaultValue",
+                                                type: "string[]",
+                                                description: "Initial checked values when uncontrolled.",
+                                            },
+                                            {
+                                                prop: "onValueChange",
+                                                type: "(value: string[]) => void",
+                                                description: "Callback fired when checked values change.",
+                                            },
+                                        ],
+                                        children: [
+                                            {
+                                                component: "CardCheckboxGroupItem",
+                                                text: "Option",
+                                                props: [
+                                                    {
+                                                        prop: "showIndicator",
+                                                        type: "boolean",
+                                                        values: "true | false",
+                                                        default: "true",
+                                                        description: "Shows the square indicator inside the card.",
+                                                    },
+                                                    {
+                                                        prop: "indicatorPosition",
+                                                        type: "string",
+                                                        values: "top-right | right-center | left-center",
+                                                        default: "right-center",
+                                                        description: "Places the indicator inside the card.",
+                                                    },
+                                                    {
+                                                        prop: "disabled",
+                                                        type: "boolean",
+                                                        values: "true | false",
+                                                        default: "false",
+                                                        description: "Disables toggling this card option.",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                        ]}
+                    />
+
                     <PopupKeyboardInteractions
                         items={[
-                            {
-                                keys: <KbdTab />,
-                                description: "Moves focus to the next checkbox in the group.",
-                            },
-                            {
-                                keys: <KbdGroup separator="+"><KbdShift /><KbdTab /></KbdGroup>,
-                                description: "Moves focus to the previous checkbox in the group.",
-                            },
                             {
                                 keys: <KbdSpace />,
                                 description: "Selects and deselects the focused checkbox.",

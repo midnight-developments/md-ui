@@ -68,7 +68,7 @@ export function PopupItemText({ className, ...props }: React.ComponentProps<"spa
     return (
         <span
             data-slot="popup-item-text"
-            className={cn("flex flex-1 shrink-0 items-center gap-2 whitespace-nowrap mr-5 not-last:mr-10", className)}
+            className={cn("flex flex-1 min-w-0 items-center gap-2 whitespace-nowrap mr-5 not-last:mr-10", className)}
             {...props}
         />
     )

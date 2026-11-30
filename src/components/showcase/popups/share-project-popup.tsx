@@ -228,7 +228,7 @@ export function ShareProjectDialog() {
                                             <span className="flex-1 text-left truncate">{recipient.permission}</span>
                                             <TriggerChevron />
                                         </DropdownMenuTrigger>
-                                        <DropdownMenuContent align="end" className="w-40">
+                                        <DropdownMenuContent align="end">
                                             <DropdownMenuRadioGroup
                                                 value={recipient.permission}
                                                 onValueChange={(val) => {
@@ -275,7 +275,7 @@ export function ShareProjectDialog() {
                                             </p>
                                             <TriggerChevron className="ml-0 mr-0 size-3.5 text-muted group-hover/trigger:text-foreground" />
                                         </DropdownMenuTrigger>
-                                        <DropdownMenuContent align="start" className="w-50">
+                                        <DropdownMenuContent align="start">
                                             <DropdownMenuRadioGroup
                                                 value={accessType}
                                                 onValueChange={(val) => {
@@ -300,7 +300,7 @@ export function ShareProjectDialog() {
                                         <span className="flex-1 text-left truncate">{generalAccessPermission}</span>
                                         <TriggerChevron />
                                     </DropdownMenuTrigger>
-                                    <DropdownMenuContent align="end" className="w-40">
+                                    <DropdownMenuContent align="end">
                                         <DropdownMenuRadioGroup
                                             value={generalAccessPermission}
                                             onValueChange={(val) => {

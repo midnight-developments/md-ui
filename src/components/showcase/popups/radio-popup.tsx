@@ -9,6 +9,7 @@ import {
     PopupTitle,
     PopupDescription,
     PopupKeyboardInteractions,
+    PopupApiReference,
     type PopupProps,
 } from "@/components/showcase/popup"
 import {
@@ -102,6 +103,109 @@ export function RadioPopup({ open, onOpenChange }: PopupProps) {
                     <PopupDescription>
                         Single-choice indicators and card-level radio selections with animated indicators, accessible focus styling, and active state transitions.
                     </PopupDescription>
+
+                    <PopupApiReference
+                        variants={[
+                            {
+                                value: "radio-group",
+                                label: "RadioGroup",
+                                nodes: [
+                                    {
+                                        component: "RadioGroup",
+                                        props: [
+                                            {
+                                                prop: "value",
+                                                type: "string",
+                                                description: "Controlled selected radio value.",
+                                            },
+                                            {
+                                                prop: "defaultValue",
+                                                type: "string",
+                                                description: "Initial selected value when uncontrolled.",
+                                            },
+                                            {
+                                                prop: "onValueChange",
+                                                type: "(value: unknown) => void",
+                                                description: "Callback fired when selection changes.",
+                                            },
+                                            {
+                                                prop: "disabled",
+                                                type: "boolean",
+                                                values: "true | false",
+                                                default: "false",
+                                                description: "Disables interaction for all options in the group.",
+                                            },
+                                        ],
+                                        children: [
+                                            { component: "RadioGroupItem" },
+                                        ],
+                                    },
+                                ],
+                            },
+                            {
+                                value: "card-radio-group",
+                                label: "CardRadioGroup",
+                                nodes: [
+                                    {
+                                        component: "CardRadioGroup",
+                                        props: [
+                                            {
+                                                prop: "columns",
+                                                type: "number",
+                                                values: "1 | 2 | 3 | 4",
+                                                default: "2",
+                                                description: "Number of grid columns.",
+                                            },
+                                            {
+                                                prop: "value",
+                                                type: "string",
+                                                description: "Controlled selected radio value.",
+                                            },
+                                            {
+                                                prop: "defaultValue",
+                                                type: "string",
+                                                description: "Initial selected value when uncontrolled.",
+                                            },
+                                            {
+                                                prop: "onValueChange",
+                                                type: "(value: unknown) => void",
+                                                description: "Callback fired when selection changes.",
+                                            },
+                                        ],
+                                        children: [
+                                            {
+                                                component: "CardRadioGroupItem",
+                                                text: "Option",
+                                                props: [
+                                                    {
+                                                        prop: "showIndicator",
+                                                        type: "boolean",
+                                                        values: "true | false",
+                                                        default: "true",
+                                                        description: "Shows the circle indicator inside the card.",
+                                                    },
+                                                    {
+                                                        prop: "indicatorPosition",
+                                                        type: "string",
+                                                        values: "top-right | right-center | left-center",
+                                                        default: "right-center",
+                                                        description: "Places the indicator inside the card.",
+                                                    },
+                                                    {
+                                                        prop: "disabled",
+                                                        type: "boolean",
+                                                        values: "true | false",
+                                                        default: "false",
+                                                        description: "Disables selecting this card option.",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                        ]}
+                    />
 
                     <PopupKeyboardInteractions
                         items={[

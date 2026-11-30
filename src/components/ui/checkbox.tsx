@@ -110,7 +110,7 @@ function CardCheckboxGroupItem({
                 start={20}
                 end={120}
                 borderWidth={2}
-                className="opacity-0 group-data-checked:opacity-20"
+                className="opacity-0 group-data-checked/card-checkbox:opacity-20"
             />
 
             {isLeft && indicatorElement}

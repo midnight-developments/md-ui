@@ -47,7 +47,7 @@ function PopoverContent({
                     data-slot="popover-content"
                     finalFocus={finalFocus}
                     className={cn(
-                        "flex flex-col w-72 gap-2.5 p-4",
+                        "flex flex-col w-72 gap-2.5 p-4 outline-none",
                         showCarat && "overflow-visible",
                         className
                     )}
@@ -58,7 +58,7 @@ function PopoverContent({
                         <PopoverPrimitive.Arrow
                             data-slot="popover-carat"
                             className={cn(
-                                "pointer-events-none z-10 size-3.5 rotate-45 rounded-tl-[3px] border-t border-l border-(--dialog-border) bg-(--dialog-bg)",
+                                "pointer-events-none z-10 size-3.5 rotate-45 rounded-tl-[3px] border-t border-l border-white/[0.075] bg-[#161616]",
                                 "data-[side=bottom]:-top-[7px] data-[side=top]:rotate-[225deg]",
                                 "data-[side=top]:-bottom-[7px] data-[side=bottom]:border-white/25",
                                 "data-[side=left]:-right-[7px] data-[side=left]:rotate-[135deg]",
