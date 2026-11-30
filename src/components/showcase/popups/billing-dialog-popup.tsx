@@ -18,7 +18,10 @@ export function BillingDialogPopup({ open, onOpenChange }: PopupProps) {
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
-                <PopupPreview>
+                <PopupPreview
+                    sourcePath="src/components/ui/dialog.tsx"
+                    previewPath="src/components/showcase/popups/billing-dialog-popup.tsx"
+                >
                     <div className="flex flex-col items-center gap-6 max-w-xl w-full">
                         <DialogShell className="w-full h-100 p-0">
                             <DialogBody>

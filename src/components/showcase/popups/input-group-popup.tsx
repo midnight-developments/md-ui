@@ -93,7 +93,10 @@ export function InputGroupPopup({ open, onOpenChange }: PopupProps) {
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
-                <PopupPreview>
+                <PopupPreview
+                    sourcePath="src/components/ui/input-group.tsx"
+                    previewPath="src/components/showcase/popups/input-group-popup.tsx"
+                >
                     <FieldGroup className="max-w-md">
                         <Field>
                             <FieldLabel htmlFor="search-input-group">Search Input</FieldLabel>

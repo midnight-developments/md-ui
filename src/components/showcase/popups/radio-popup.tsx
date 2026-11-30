@@ -41,7 +41,10 @@ export function RadioPopup({ open, onOpenChange }: PopupProps) {
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
-                <PopupPreview>
+                <PopupPreview
+                    sourcePath="src/components/ui/radio-group.tsx"
+                    previewPath="src/components/showcase/popups/radio-popup.tsx"
+                >
                     <FieldGroup className="max-w-lg gap-12">
                         <FieldSet>
                             <FieldLegend>Selectable Card Radio Group</FieldLegend>

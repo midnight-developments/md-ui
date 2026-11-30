@@ -50,7 +50,10 @@ export function DialogPopup({ open, onOpenChange }: PopupProps) {
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
-                <PopupPreview>
+                <PopupPreview
+                    sourcePath="src/components/ui/dialog.tsx"
+                    previewPath="src/components/showcase/popups/dialog-popup.tsx"
+                >
                     <div className="flex flex-col gap-20 w-full max-w-md">
                         <div className="flex flex-col gap-5">
                             <h3 className="text-lg text-muted leading-none">

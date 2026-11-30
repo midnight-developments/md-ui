@@ -329,7 +329,10 @@ export function ShareProjectPopup({ open, onOpenChange }: PopupProps) {
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
-                <PopupPreview>
+                <PopupPreview
+                    sourcePath="src/components/ui/dialog.tsx"
+                    previewPath="src/components/showcase/popups/share-project-popup.tsx"
+                >
                     <ShareProjectDialog />
                 </PopupPreview>
 

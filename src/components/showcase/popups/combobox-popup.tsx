@@ -258,7 +258,10 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
-                <PopupPreview>
+                <PopupPreview
+                    sourcePath="src/components/ui/combobox.tsx"
+                    previewPath="src/components/showcase/popups/combobox-popup.tsx"
+                >
                     <FieldGroup className="max-w-md">
                         <Field>
                             <FieldLabel htmlFor="standard-combobox">Standard Combobox</FieldLabel>

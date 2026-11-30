@@ -149,7 +149,10 @@ export function DropdownPopup({ open, onOpenChange }: PopupProps) {
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
-                <PopupPreview>
+                <PopupPreview
+                    sourcePath="src/components/ui/dropdown.tsx"
+                    previewPath="src/components/showcase/popups/dropdown-popup.tsx"
+                >
                     <div className="flex flex-col gap-8 w-full max-w-lg py-2">
                         <div className="flex flex-col gap-3.5">
                             <h3 className="text-lg text-muted leading-none">
@@ -414,7 +417,7 @@ export function DropdownPopup({ open, onOpenChange }: PopupProps) {
                             },
                             {
                                 value: "selection",
-                                label: "Selection Controls",
+                                label: "Selection",
                                 nodes: [
                                     {
                                         component: "DropdownMenu",

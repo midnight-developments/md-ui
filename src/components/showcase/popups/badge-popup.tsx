@@ -16,7 +16,10 @@ export function BadgePopup({ open, onOpenChange }: PopupProps) {
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
-                <PopupPreview>
+                <PopupPreview
+                    sourcePath="src/components/ui/badge.tsx"
+                    previewPath="src/components/showcase/popups/badge-popup.tsx"
+                >
                     <div className="flex flex-col gap-6 w-full max-w-md py-2">
                         <div className="flex flex-col gap-3">
                             <h3 className="text-lg text-muted leading-none">

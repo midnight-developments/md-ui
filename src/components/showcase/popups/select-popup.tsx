@@ -241,7 +241,10 @@ export function SelectPopup({ open, onOpenChange }: PopupProps) {
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
-                <PopupPreview>
+                <PopupPreview
+                    sourcePath="src/components/ui/select.tsx"
+                    previewPath="src/components/showcase/popups/select-popup.tsx"
+                >
                     <FieldGroup className="max-w-md">
                         <Field>
                             <FieldLabel htmlFor="standard-select">Standard Select</FieldLabel>

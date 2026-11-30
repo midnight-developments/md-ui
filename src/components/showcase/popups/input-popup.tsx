@@ -42,7 +42,10 @@ export function InputPopup({ open, onOpenChange }: PopupProps) {
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
-                <PopupPreview>
+                <PopupPreview
+                    sourcePath="src/components/ui/input.tsx"
+                    previewPath="src/components/showcase/popups/input-popup.tsx"
+                >
                     <FieldGroup className="max-w-md">
                         <Field>
                             <FieldLabel htmlFor="standard-input">Standard Input</FieldLabel>

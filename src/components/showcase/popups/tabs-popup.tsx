@@ -18,7 +18,10 @@ export function TabsPopup({ open, onOpenChange }: PopupProps) {
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
-                <PopupPreview>
+                <PopupPreview
+                    sourcePath="src/components/ui/tabs.tsx"
+                    previewPath="src/components/showcase/popups/tabs-popup.tsx"
+                >
                     <div className="flex flex-col gap-12 w-full max-w-md py-2">
                         <div className="flex flex-col gap-4">
                             <h3 className="text-lg text-muted leading-none">

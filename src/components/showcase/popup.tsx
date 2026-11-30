@@ -3,9 +3,12 @@
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { motion } from "framer-motion"
-import { X } from "lucide-react"
+import { Code, X } from "lucide-react"
+import GithubIcon from "@/assets/icons/github.svg?react"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
+import { buttonVariants } from "@/components/ui/button"
+import { ShineEffect } from "@/components/ui/effects/shine-effect"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
@@ -108,7 +111,25 @@ function PopupClose({
     )
 }
 
-function PopupPreview({ className, children, ...props }: React.ComponentProps<"div">) {
+const GITHUB_BLOB_BASE = "https://github.com/midnight-developments/md-ui/blob/main"
+
+export interface PopupPreviewProps extends React.ComponentProps<"div"> {
+    sourcePath?: string
+    previewPath?: string
+}
+
+const floatingLinkClass = cn(
+    buttonVariants({ variant: "secondary" }),
+    "pointer-events-auto"
+)
+
+function PopupPreview({
+    className,
+    children,
+    sourcePath,
+    previewPath,
+    ...props
+}: PopupPreviewProps) {
     return (
         <div
             data-slot="showcase-popup-preview"
@@ -123,6 +144,34 @@ function PopupPreview({ className, children, ...props }: React.ComponentProps<"d
             <div className="w-full flex justify-center my-auto">
                 {children}
             </div>
+            {(sourcePath || previewPath) && (
+                <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-center gap-2 pt-4 pointer-events-none">
+                    {sourcePath && (
+                        <a
+                            href={`${GITHUB_BLOB_BASE}/${sourcePath}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={floatingLinkClass}
+                        >
+                            <ShineEffect start={25} end={100} opacity={0.15} />
+                            <GithubIcon aria-hidden="true" className="size-4 fill-current shrink-0" />
+                            <span>Component Source</span>
+                        </a>
+                    )}
+                    {previewPath && (
+                        <a
+                            href={`${GITHUB_BLOB_BASE}/${previewPath}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={floatingLinkClass}
+                        >
+                            <ShineEffect start={25} end={100} opacity={0.15} />
+                            <Code aria-hidden="true" className="size-4 shrink-0" />
+                            <span>Preview Code</span>
+                        </a>
+                    )}
+                </div>
+            )}
         </div>
     )
 }

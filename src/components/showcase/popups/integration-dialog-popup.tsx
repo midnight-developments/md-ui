@@ -102,7 +102,10 @@ export function IntegrationDialogPopup({ open, onOpenChange }: PopupProps) {
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
-                <PopupPreview>
+                <PopupPreview
+                    sourcePath="src/components/ui/dialog.tsx"
+                    previewPath="src/components/showcase/popups/integration-dialog-popup.tsx"
+                >
                     <div className="flex flex-col items-center gap-6  w-full">
                         <IntegrationDialog />
                     </div>

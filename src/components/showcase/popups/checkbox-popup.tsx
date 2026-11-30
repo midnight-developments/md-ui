@@ -41,7 +41,10 @@ export function CheckboxPopup({ open, onOpenChange }: PopupProps) {
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
-                <PopupPreview>
+                <PopupPreview
+                    sourcePath="src/components/ui/checkbox.tsx"
+                    previewPath="src/components/showcase/popups/checkbox-popup.tsx"
+                >
                     <FieldGroup className="max-w-sm gap-12">
                         <FieldSet>
                             <FieldLegend>Selectable Card Checkbox Group</FieldLegend>
