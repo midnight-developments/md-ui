@@ -9,9 +9,15 @@ import { BlurMirrorEffect } from "@/components/ui/effects/blur-mirror-effect"
 import { ShineEffect } from "@/components/ui/effects/shine-effect"
 
 const Dialog = DialogPrimitive.Root
-const DialogTrigger = DialogPrimitive.Trigger
 const DialogPortal = DialogPrimitive.Portal
-const DialogClose = DialogPrimitive.Close
+
+function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
+    return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
+}
+
+function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
+    return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
+}
 
 const DIALOG_EASE = [0.22, 1, 0.36, 1] as const
 
@@ -149,9 +155,9 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
     )
 }
 
-function DialogTitle({ className, ...props }: React.ComponentProps<"h2">) {
+function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
     return (
-        <h2
+        <DialogPrimitive.Title
             data-slot="dialog-title"
             className={cn("text-[1.5rem] leading-[1.35] tracking-tight font-medium", className)}
             {...props}
@@ -162,9 +168,9 @@ function DialogTitle({ className, ...props }: React.ComponentProps<"h2">) {
 function DialogDescription({
     className,
     ...props
-}: React.ComponentProps<"p">) {
+}: DialogPrimitive.Description.Props) {
     return (
-        <p
+        <DialogPrimitive.Description
             data-slot="dialog-description"
             className={cn(
                 "text-base text-muted *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",

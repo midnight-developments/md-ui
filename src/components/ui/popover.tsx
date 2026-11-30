@@ -77,7 +77,7 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
     return (
         <div
             data-slot="popover-header"
-            className={cn("flex flex-col gap-1.75", className)}
+            className={cn("flex flex-col gap-1.75 ", className)}
             {...props}
         />
     )
@@ -87,7 +87,7 @@ function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
     return (
         <PopoverPrimitive.Title
             data-slot="popover-title"
-            className={cn("font-medium leading-tight", className)}
+            className={cn("font-medium leading-none! text-lg", className)}
             {...props}
         />
     )
@@ -100,7 +100,7 @@ function PopoverDescription({
     return (
         <PopoverPrimitive.Description
             data-slot="popover-description"
-            className={cn("text-muted text-sm", className)}
+            className={cn("text-muted ", className)}
             {...props}
         />
     )

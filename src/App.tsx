@@ -25,7 +25,7 @@ import { Ban, Copy, InfoIcon, Mail, MoreHorizontal, Search, Share2, User, UserMi
 import JavaIcon from '@/assets/icons/java.svg?react'
 import GoIcon from '@/assets/icons/go.svg?react'
 import JavaScriptIcon from '@/assets/icons/javascript.svg?react'
-import { DialogShell } from '@/components/ui/dialog'
+import { Dialog, DialogShell } from '@/components/ui/dialog'
 import { PopupCheckIcon, PopupItem, PopupItemText, PopupSeparator, PopupShell } from '@/components/ui/popup-shell'
 import { Indicator, IndicatorActive } from '@/components/ui/indicator'
 
@@ -98,7 +98,9 @@ export default function App() {
                         <Card onClick={() => setActivePopup('database-creation')}>
                             <CardPreview className="items-start">
                                 <div className="scale-75 -mt-14">
-                                    <ShareProjectDialog />
+                                    <Dialog>
+                                        <ShareProjectDialog />
+                                    </Dialog>
                                 </div>
                             </CardPreview>
                             <CardContent>
@@ -109,7 +111,9 @@ export default function App() {
                         <Card onClick={() => setActivePopup('integration-dialog')}>
                             <CardPreview className="items-start">
                                 <div className="scale-85 -mt-5">
-                                    <IntegrationDialog />
+                                    <Dialog>
+                                        <IntegrationDialog />
+                                    </Dialog>
                                 </div>
                             </CardPreview>
                             <CardContent>
