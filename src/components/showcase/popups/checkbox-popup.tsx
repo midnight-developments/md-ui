@@ -178,7 +178,7 @@ export function CheckboxPopup({ open, onOpenChange }: PopupProps) {
                                         children: [
                                             {
                                                 component: "CardCheckboxGroupItem",
-                                                text: "Option",
+                                                text: "...",
                                                 props: [
                                                     {
                                                         prop: "showIndicator",

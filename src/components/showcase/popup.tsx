@@ -210,6 +210,7 @@ function PopupKeyboardInteractions({
 
 export interface PropRow {
     prop: string
+    value?: string
     required?: boolean
     type: string
     values?: string | string[]
@@ -229,6 +230,11 @@ export type ApiNode =
     }
     | {
         comment: string
+    }
+    | {
+        code: string
+        children?: ApiNode[]
+        close?: string
     }
 
 export interface ApiVariant {
@@ -269,6 +275,7 @@ function ApiPropPopover({ item }: { item: PropRow }) {
                 className="font-mono text-symbol hover:underline underline-offset-4 cursor-pointer outline-none focus-visible:focus-ring rounded-xs"
             >
                 {item.prop}
+                {item.value && <span className="text-muted">={item.value}</span>}
             </PopoverTrigger>
             <PopoverContent showCarat side="top" className="w-80 gap-3 p-3.5 text-sm">
                 <div className="flex flex-wrap items-center gap-2">
@@ -323,6 +330,24 @@ function ApiNodeTree({ node, depth = 0 }: { node: ApiNode; depth?: number }) {
         )
     }
 
+    if ("code" in node) {
+        return (
+            <>
+                <div style={indent} className="whitespace-nowrap text-secondary">
+                    {node.code}
+                </div>
+                {node.children?.map((child, idx) => (
+                    <ApiNodeTree key={idx} node={child} depth={depth + 1} />
+                ))}
+                {node.close && (
+                    <div style={indent} className="whitespace-nowrap text-secondary">
+                        {node.close}
+                    </div>
+                )}
+            </>
+        )
+    }
+
     const hasChildren = Boolean(node.children?.length)
 
     const openTag = (
@@ -330,7 +355,7 @@ function ApiNodeTree({ node, depth = 0 }: { node: ApiNode; depth?: number }) {
             <span className="text-muted">&lt;</span>
             <ApiTagName name={node.component} />
             {node.props?.length ? (
-                <span className="inline-flex flex-wrap items-center gap-1.5 ml-1.5 align-baseline">
+                <span className="inline-flex flex-nowrap items-center gap-1.5 ml-1.5 align-baseline">
                     {node.props.map((item) => (
                         <ApiPropPopover key={item.prop} item={item} />
                     ))}

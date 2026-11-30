@@ -115,7 +115,7 @@ export function TabsPopup({ open, onOpenChange }: PopupProps) {
                                         children: [
                                             {
                                                 component: "TabsTrigger",
-                                                text: "Tab 1",
+                                                text: "...",
                                                 props: [
                                                     {
                                                         prop: "disabled",
@@ -126,10 +126,22 @@ export function TabsPopup({ open, onOpenChange }: PopupProps) {
                                                     },
                                                 ],
                                             },
-                                            { component: "TabsTrigger", text: "Tab 2" },
+                                            {
+                                                component: "TabsTrigger",
+                                                text: "...",
+                                                props: [
+                                                    {
+                                                        prop: "disabled",
+                                                        type: "boolean",
+                                                        values: "true | false",
+                                                        default: "false",
+                                                        description: "Prevents interaction with the tab trigger.",
+                                                    },
+                                                ],
+                                            },
                                         ],
                                     },
-                                    { component: "TabsContent", text: "Content" },
+                                    { component: "TabsContent", text: "..." },
                                 ],
                             },
                         ]}

@@ -119,19 +119,16 @@ function SelectItem({
     className,
     children,
     inset,
-    variant = "default",
     ...props
 }: SelectPrimitive.Item.Props & {
     inset?: boolean
-    variant?: "default" | "destructive"
 }) {
     return (
         <SelectPrimitive.Item
             data-slot="select-item"
             data-inset={inset}
-            data-variant={variant}
             className={className}
-            render={<PopupItem variant={variant} className={cn(inset && "pl-7")} />}
+            render={<PopupItem className={cn(inset && "pl-7")} />}
             {...props}
         >
             <SelectPrimitive.ItemText render={<PopupItemText />}>

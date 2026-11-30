@@ -8,6 +8,7 @@ import {
     PopupTitle,
     PopupDescription,
     PopupApiReference,
+    type ApiNode,
     type PopupProps,
 } from "@/components/showcase/popup"
 import { Input } from "@/components/ui/input"
@@ -18,6 +19,96 @@ import {
     FieldLabel,
     FieldMessage,
 } from "@/components/ui/field"
+
+const inputProps = [
+    {
+        prop: "placeholder",
+        type: "string",
+        description: "Placeholder text displayed when the input is empty.",
+    },
+    {
+        prop: "disabled",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Prevents editing and dims the input shell.",
+    },
+    {
+        prop: "aria-invalid",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Announces the invalid state to assistive technologies.",
+    },
+]
+
+const fieldNodes = (control: "Input" | "Textarea"): ApiNode[] => [
+    { comment: "Raw usage" },
+    {
+        component: control,
+        props: inputProps,
+    },
+    { space: true },
+    { comment: "With Field" },
+    {
+        component: "Field",
+        props: [
+            {
+                prop: "data-invalid",
+                type: "boolean",
+                values: "true | false",
+                default: "false",
+                description: "Applies the destructive ring to the input shell.",
+            },
+        ],
+        children: [
+            {
+                component: "FieldLabel",
+                props: [
+                    {
+                        prop: "htmlFor",
+                        type: "string",
+                        description: "Associates the label with the control's id.",
+                    },
+                ],
+                text: "...",
+            },
+            {
+                component: control,
+                props: [
+                    {
+                        prop: "id",
+                        type: "string",
+                        description: "Matches FieldLabel htmlFor for accessibility.",
+                    },
+                    ...inputProps,
+                ],
+            },
+            {
+                component: "FieldMessage",
+                props: [
+                    {
+                        prop: "invalid",
+                        type: "boolean",
+                        values: "true | false",
+                        default: "false",
+                        description: "Renders error when truthy, otherwise renders description.",
+                    },
+                    {
+                        prop: "description",
+                        type: "React.ReactNode",
+                        description: "Helper text shown when not invalid.",
+                    },
+                    {
+                        prop: "error",
+                        type: "React.ReactNode",
+                        description: "Error message shown when invalid is true.",
+                    },
+                ],
+            },
+        ],
+    },
+]
 
 export function InputPopup({ open, onOpenChange }: PopupProps) {
     return (
@@ -57,85 +148,30 @@ export function InputPopup({ open, onOpenChange }: PopupProps) {
                             <Input id="disabled-input" placeholder="Disabled input…" disabled />
                         </Field>
 
-
                         <Field>
                             <FieldLabel htmlFor="textarea-input">Textarea Input</FieldLabel>
                             <Textarea id="textarea-input" placeholder="Enter message…" />
                         </Field>
-
                     </FieldGroup>
                 </PopupPreview>
 
                 <PopupDetails>
-                    <PopupTitle>Input & Textarea</PopupTitle>
+                    <PopupTitle>Input &amp; Textarea</PopupTitle>
                     <PopupDescription>
                         Single-line and multi-line text controls sharing the unified input shell, rim lighting, and focus states.
                     </PopupDescription>
 
                     <PopupApiReference
-                        nodes={[
+                        variants={[
                             {
-                                component: "Input",
-                                props: [
-                                    {
-                                        prop: "placeholder",
-                                        type: "string",
-                                        description: "Placeholder text displayed when the input is empty.",
-                                    },
-                                    {
-                                        prop: "disabled",
-                                        type: "boolean",
-                                        values: "true | false",
-                                        default: "false",
-                                        description: "Prevents editing and dims the input shell.",
-                                    },
-                                    {
-                                        prop: "aria-invalid",
-                                        type: "boolean",
-                                        values: "true | false",
-                                        default: "false",
-                                        description: "Marks the field invalid and applies the destructive ring.",
-                                    },
-                                    {
-                                        prop: "className",
-                                        type: "string",
-                                        description: "Additional CSS classes merged onto the input shell.",
-                                    },
-                                ],
+                                value: "input",
+                                label: "Input",
+                                nodes: fieldNodes("Input"),
                             },
                             {
-                                component: "InputGroup",
-                                children: [
-                                    {
-                                        component: "InputGroupTextarea",
-                                        props: [
-                                            {
-                                                prop: "placeholder",
-                                                type: "string",
-                                                description: "Placeholder text displayed when the textarea is empty.",
-                                            },
-                                            {
-                                                prop: "disabled",
-                                                type: "boolean",
-                                                values: "true | false",
-                                                default: "false",
-                                                description: "Prevents editing and dims the textarea.",
-                                            },
-                                            {
-                                                prop: "aria-invalid",
-                                                type: "boolean",
-                                                values: "true | false",
-                                                default: "false",
-                                                description: "Marks the textarea invalid inside InputGroup.",
-                                            },
-                                            {
-                                                prop: "className",
-                                                type: "string",
-                                                description: "Additional CSS classes merged onto the textarea.",
-                                            },
-                                        ],
-                                    },
-                                ],
+                                value: "textarea",
+                                label: "Textarea",
+                                nodes: fieldNodes("Textarea"),
                             },
                         ]}
                     />

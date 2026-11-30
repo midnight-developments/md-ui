@@ -31,7 +31,7 @@ export function PopoverPopup({ open, onOpenChange }: PopupProps) {
                             {
                                 component: "Popover",
                                 children: [
-                                    { component: "PopoverTrigger", text: "Open" },
+                                    { component: "PopoverTrigger", text: "..." },
                                     {
                                         component: "PopoverContent",
                                         props: [
@@ -80,8 +80,8 @@ export function PopoverPopup({ open, onOpenChange }: PopupProps) {
                                             {
                                                 component: "PopoverHeader",
                                                 children: [
-                                                    { component: "PopoverTitle", text: "Title" },
-                                                    { component: "PopoverDescription", text: "…" },
+                                                    { component: "PopoverTitle", text: "..." },
+                                                    { component: "PopoverDescription", text: "..." },
                                                 ],
                                             },
                                         ],

@@ -23,6 +23,225 @@ import {
 import { Field, FieldGroup, FieldLabel, FieldMessage } from "@/components/ui/field"
 import { Kbd, KbdArrowDown, KbdArrowUp, KbdEnter, KbdGroup, KbdSpace } from "@/components/ui/kbd"
 
+const selectItems = [
+    { label: "Option 1", value: "option-1" },
+    { label: "Option 2", value: "option-2" },
+    { label: "Option 3", value: "option-3" },
+]
+
+const selectProps = [
+    {
+        prop: "items",
+        value: "{items}",
+        type: "{ label: string; value: string }[] | Record<string, ReactNode>",
+        description: "Maps values to display labels so SelectValue renders before opening.",
+    },
+    {
+        prop: "value",
+        type: "string",
+        description: "Controlled selected value.",
+    },
+    {
+        prop: "defaultValue",
+        type: "string",
+        description: "Initial selected value when uncontrolled.",
+    },
+    {
+        prop: "onValueChange",
+        type: "(value: string) => void",
+        description: "Callback fired when the selected value changes.",
+    },
+    {
+        prop: "open",
+        type: "boolean",
+        values: "true | false",
+        description: "Controlled open state of the select menu.",
+    },
+    {
+        prop: "onOpenChange",
+        type: "(open: boolean) => void",
+        description: "Callback fired when the open state changes.",
+    },
+    {
+        prop: "multiple",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Allows selecting multiple options.",
+    },
+    {
+        prop: "required",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Marks the select as required for form submission.",
+    },
+    {
+        prop: "disabled",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Disables the select trigger and menu.",
+    },
+]
+
+const selectTriggerProps = [
+    {
+        prop: "id",
+        type: "string",
+        description: "Associates the trigger with a FieldLabel htmlFor.",
+    },
+    {
+        prop: "disabled",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Disables opening the select menu.",
+    },
+    {
+        prop: "aria-invalid",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Announces the invalid state to assistive technologies.",
+    },
+]
+
+const selectValueProps = [
+    {
+        prop: "placeholder",
+        type: "string",
+        description: "Text shown in the trigger before an option is selected.",
+    },
+]
+
+const selectContentProps = [
+    {
+        prop: "side",
+        type: "string",
+        values: "top | bottom | left | right",
+        default: "bottom",
+        description: "Preferred side of the trigger to open the menu.",
+    },
+    {
+        prop: "align",
+        type: "string",
+        values: "start | center | end",
+        default: "start",
+        description: "Alignment along the trigger edge.",
+    },
+    {
+        prop: "sideOffset",
+        type: "number",
+        default: "6",
+        description: "Distance in pixels between trigger and menu.",
+    },
+    {
+        prop: "alignOffset",
+        type: "number",
+        default: "0",
+        description: "Offset in pixels along the alignment axis.",
+    },
+    {
+        prop: "alignItemWithTrigger",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Aligns the active item directly over the trigger.",
+    },
+    {
+        prop: "finalFocus",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Returns focus to the trigger when the menu closes.",
+    },
+]
+
+const selectLabelProps = [
+    {
+        prop: "inset",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Adds left padding to align with inset items.",
+    },
+]
+
+const selectItemProps = [
+    {
+        prop: "key",
+        value: "{item.value}",
+        type: "string",
+        required: true,
+        description: "Unique React key for each mapped option.",
+    },
+    {
+        prop: "value",
+        value: "{item.value}",
+        type: "string",
+        required: true,
+        description: "Value submitted and matched against Select's value.",
+    },
+    {
+        prop: "disabled",
+        value: "{item.disabled}",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Prevents selecting this option.",
+    },
+    {
+        prop: "inset",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Adds left padding to align with items that have icons.",
+    },
+]
+
+const basicItemsNodes = [
+    {
+        code: "const items = [",
+        children: [
+            { code: '{ label: "...", value: "..." },' },
+            { code: '{ label: "...", value: "..." },' },
+            { code: '{ label: "...", value: "..." },' },
+        ],
+        close: "]",
+    },
+    { space: true as const },
+]
+
+const basicSelectNode = {
+    component: "Select",
+    props: selectProps,
+    children: [
+        {
+            component: "SelectTrigger",
+            props: selectTriggerProps,
+            children: [{ component: "SelectValue", props: selectValueProps }],
+        },
+        {
+            component: "SelectContent",
+            props: selectContentProps,
+            children: [
+                {
+                    code: "{items.map((item) => (",
+                    children: [
+                        {
+                            component: "SelectItem",
+                            children: [{ code: "{item.label}" }],
+                            props: selectItemProps,
+                        },
+                    ],
+                    close: "))}",
+                },
+            ],
+        },
+    ],
+}
+
 export function SelectPopup({ open, onOpenChange }: PopupProps) {
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
@@ -31,21 +250,16 @@ export function SelectPopup({ open, onOpenChange }: PopupProps) {
                     <FieldGroup className="max-w-md">
                         <Field>
                             <FieldLabel htmlFor="standard-select">Standard Select</FieldLabel>
-                            <Select
-                                defaultValue="option-1"
-                                items={{
-                                    "option-1": "Option 1",
-                                    "option-2": "Option 2",
-                                    "option-3": "Option 3",
-                                }}
-                            >
+                            <Select defaultValue="option-1" items={selectItems}>
                                 <SelectTrigger id="standard-select">
                                     <SelectValue placeholder="Select an option…" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="option-1">Option 1</SelectItem>
-                                    <SelectItem value="option-2">Option 2</SelectItem>
-                                    <SelectItem value="option-3">Option 3</SelectItem>
+                                    {selectItems.map((item) => (
+                                        <SelectItem key={item.value} value={item.value}>
+                                            {item.label}
+                                        </SelectItem>
+                                    ))}
                                 </SelectContent>
                             </Select>
                         </Field>
@@ -121,82 +335,194 @@ export function SelectPopup({ open, onOpenChange }: PopupProps) {
                     </PopupDescription>
 
                     <PopupApiReference
-                        nodes={[
+                        variants={[
                             {
-                                component: "Select",
-                                props: [
-                                    {
-                                        prop: "value",
-                                        type: "string",
-                                        description: "Controlled selected value.",
-                                    },
-                                    {
-                                        prop: "defaultValue",
-                                        type: "string",
-                                        description: "Initial selected value when uncontrolled.",
-                                    },
-                                    {
-                                        prop: "disabled",
-                                        type: "boolean",
-                                        values: "true | false",
-                                        default: "false",
-                                        description: "Disables the select trigger and menu.",
-                                    },
+                                value: "basic",
+                                label: "Basic",
+                                nodes: [
+                                    ...basicItemsNodes,
+                                    basicSelectNode,
                                 ],
-                                children: [
+                            },
+                            {
+                                value: "field",
+                                label: "With Field",
+                                nodes: [
+                                    ...basicItemsNodes,
                                     {
-                                        component: "SelectTrigger",
-                                        children: [{ component: "SelectValue" }],
-                                    },
-                                    {
-                                        component: "SelectContent",
+                                        component: "Field",
                                         props: [
                                             {
-                                                prop: "side",
-                                                type: "string",
-                                                values: "top | bottom | left | right",
-                                                default: "bottom",
-                                                description: "Preferred side of the trigger to open the menu.",
-                                            },
-                                            {
-                                                prop: "align",
-                                                type: "string",
-                                                values: "start | center | end",
-                                                default: "start",
-                                                description: "Alignment along the trigger edge.",
-                                            },
-                                            {
-                                                prop: "sideOffset",
-                                                type: "number",
-                                                default: "6",
-                                                description: "Distance in pixels between trigger and menu.",
+                                                prop: "data-invalid",
+                                                type: "boolean",
+                                                values: "true | false",
+                                                default: "false",
+                                                description: "Applies the destructive ring to the select trigger.",
                                             },
                                         ],
                                         children: [
                                             {
-                                                component: "SelectItem",
-                                                text: "Option 1",
+                                                component: "FieldLabel",
+                                                text: "...",
                                                 props: [
                                                     {
-                                                        prop: "variant",
+                                                        prop: "htmlFor",
                                                         type: "string",
-                                                        values: "default | destructive",
-                                                        default: "default",
-                                                        description: "Controls the visual emphasis of the item.",
+                                                        description: "Associates the label with the SelectTrigger id.",
                                                     },
+                                                ],
+                                            },
+                                            basicSelectNode,
+                                            {
+                                                component: "FieldMessage",
+                                                props: [
                                                     {
-                                                        prop: "inset",
+                                                        prop: "invalid",
                                                         type: "boolean",
                                                         values: "true | false",
                                                         default: "false",
-                                                        description: "Adds left padding to align with items that have icons.",
+                                                        description: "Renders error when truthy, otherwise renders description.",
                                                     },
                                                     {
-                                                        prop: "disabled",
-                                                        type: "boolean",
-                                                        values: "true | false",
-                                                        default: "false",
-                                                        description: "Prevents selecting this option.",
+                                                        prop: "description",
+                                                        type: "React.ReactNode",
+                                                        description: "Helper text shown when not invalid.",
+                                                    },
+                                                    {
+                                                        prop: "error",
+                                                        type: "React.ReactNode",
+                                                        description: "Error message shown when invalid is true.",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                            {
+                                value: "icons",
+                                label: "With Icons",
+                                nodes: [
+                                    {
+                                        code: "const items = [",
+                                        children: [
+                                            { code: '{ label: "...", value: "...", icon: GlobeIcon },' },
+                                            { code: '{ label: "...", value: "..." },' },
+                                        ],
+                                        close: "]",
+                                    },
+                                    { space: true },
+                                    {
+                                        component: "Select",
+                                        props: selectProps,
+                                        children: [
+                                            {
+                                                component: "SelectTrigger",
+                                                props: selectTriggerProps,
+                                                children: [{ component: "SelectValue", props: selectValueProps }],
+                                            },
+                                            {
+                                                component: "SelectContent",
+                                                props: selectContentProps,
+                                                children: [
+                                                    {
+                                                        code: "{items.map((item) => (",
+                                                        children: [
+                                                            {
+                                                                component: "SelectItem",
+                                                                children: [
+                                                                    { code: "{item.icon && <item.icon />}" },
+                                                                    { code: "{item.label}" },
+                                                                ],
+                                                                props: [
+                                                                    ...selectItemProps.slice(0, 2),
+                                                                    { ...selectItemProps[3], value: "{!item.icon}" },
+                                                                    selectItemProps[2],
+                                                                ],
+                                                            },
+                                                        ],
+                                                        close: "))}",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                            {
+                                value: "grouped",
+                                label: "Grouped",
+                                nodes: [
+                                    {
+                                        code: "const groups = [",
+                                        children: [
+                                            {
+                                                code: "{",
+                                                children: [
+                                                    { code: 'label: "...",' },
+                                                    {
+                                                        code: "items: [",
+                                                        children: [
+                                                            { code: '{ label: "...", value: "..." },' },
+                                                        ],
+                                                        close: "],",
+                                                    },
+                                                ],
+                                                close: "},",
+                                            },
+                                        ],
+                                        close: "]",
+                                    },
+                                    { code: "const items = groups.flatMap((g) => g.items)" },
+                                    { space: true },
+                                    {
+                                        component: "Select",
+                                        props: selectProps,
+                                        children: [
+                                            {
+                                                component: "SelectTrigger",
+                                                props: selectTriggerProps,
+                                                children: [{ component: "SelectValue", props: selectValueProps }],
+                                            },
+                                            {
+                                                component: "SelectContent",
+                                                props: selectContentProps,
+                                                children: [
+                                                    {
+                                                        code: "{groups.map((group) => (",
+                                                        children: [
+                                                            {
+                                                                component: "SelectGroup",
+                                                                props: [
+                                                                    {
+                                                                        prop: "key",
+                                                                        value: "{group.label}",
+                                                                        type: "string",
+                                                                        required: true,
+                                                                        description: "Unique React key for each mapped group.",
+                                                                    },
+                                                                ],
+                                                                children: [
+                                                                    {
+                                                                        component: "SelectLabel",
+                                                                        props: selectLabelProps,
+                                                                        children: [{ code: "{group.label}" }],
+                                                                    },
+                                                                    {
+                                                                        code: "{group.items.map((item) => (",
+                                                                        children: [
+                                                                            {
+                                                                                component: "SelectItem",
+                                                                                children: [{ code: "{item.label}" }],
+                                                                                props: selectItemProps,
+                                                                            },
+                                                                        ],
+                                                                        close: "))}",
+                                                                    },
+                                                                ],
+                                                            },
+                                                        ],
+                                                        close: "))}",
                                                     },
                                                 ],
                                             },

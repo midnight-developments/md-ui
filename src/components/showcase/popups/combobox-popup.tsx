@@ -36,6 +36,39 @@ const groupedOptions = [
     { value: "Group 2", items: ["Option 3", "Option 4"] },
 ]
 
+const comboboxContentProps = [
+    {
+        prop: "side",
+        type: "string",
+        values: "top | bottom | left | right",
+        default: "bottom",
+        description: "Preferred side to render the popup.",
+    },
+    {
+        prop: "sideOffset",
+        type: "number",
+        default: "6",
+        description: "Distance in pixels between input and popup.",
+    },
+]
+
+const comboboxItemProps = [
+    {
+        prop: "variant",
+        type: "string",
+        values: "default | destructive",
+        default: "default",
+        description: "Controls the visual emphasis of the option.",
+    },
+    {
+        prop: "inset",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Adds left padding to align with items that have icons.",
+    },
+]
+
 export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
     const chipsAnchor = useComboboxAnchor()
     return (
@@ -218,21 +251,7 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                             },
                                             {
                                                 component: "ComboboxContent",
-                                                props: [
-                                                    {
-                                                        prop: "side",
-                                                        type: "string",
-                                                        values: "top | bottom | left | right",
-                                                        default: "bottom",
-                                                        description: "Preferred side to render the popup.",
-                                                    },
-                                                    {
-                                                        prop: "sideOffset",
-                                                        type: "number",
-                                                        default: "6",
-                                                        description: "Distance in pixels between input and popup.",
-                                                    },
-                                                ],
+                                                props: comboboxContentProps,
                                                 children: [
                                                     {
                                                         component: "ComboboxList",
@@ -240,32 +259,17 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                                             {
                                                                 component: "ComboboxGroup",
                                                                 children: [
-                                                                    { component: "ComboboxLabel", text: "Group" },
+                                                                    { component: "ComboboxLabel", text: "..." },
                                                                     {
                                                                         component: "ComboboxItem",
-                                                                        text: "Option",
-                                                                        props: [
-                                                                            {
-                                                                                prop: "variant",
-                                                                                type: "string",
-                                                                                values: "default | destructive",
-                                                                                default: "default",
-                                                                                description: "Controls the visual emphasis of the option.",
-                                                                            },
-                                                                            {
-                                                                                prop: "inset",
-                                                                                type: "boolean",
-                                                                                values: "true | false",
-                                                                                default: "false",
-                                                                                description: "Adds left padding to align with items that have icons.",
-                                                                            },
-                                                                        ],
+                                                                        text: "...",
+                                                                        props: comboboxItemProps,
                                                                     },
                                                                 ],
                                                             },
                                                         ],
                                                     },
-                                                    { component: "ComboboxEmpty", text: "No results" },
+                                                    { component: "ComboboxEmpty", text: "..." },
                                                 ],
                                             },
                                         ],
@@ -298,7 +302,7 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                                 children: [
                                                     {
                                                         component: "ComboboxChip",
-                                                        text: "Option",
+                                                        text: "...",
                                                         props: [
                                                             {
                                                                 prop: "showRemove",
@@ -314,11 +318,16 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                             },
                                             {
                                                 component: "ComboboxContent",
+                                                props: comboboxContentProps,
                                                 children: [
                                                     {
                                                         component: "ComboboxList",
                                                         children: [
-                                                            { component: "ComboboxItem", text: "Option" },
+                                                            {
+                                                                component: "ComboboxItem",
+                                                                text: "...",
+                                                                props: comboboxItemProps,
+                                                            },
                                                         ],
                                                     },
                                                 ],

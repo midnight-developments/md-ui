@@ -103,7 +103,7 @@ export function ButtonPopup({ open, onOpenChange }: PopupProps) {
                         nodes={[
                             {
                                 component: "Button",
-                                text: "Continue",
+                                text: "...",
                                 props: [
                                     {
                                         prop: "variant",
@@ -125,11 +125,6 @@ export function ButtonPopup({ open, onOpenChange }: PopupProps) {
                                         values: "button | submit | reset",
                                         default: "button",
                                         description: "Native HTML button type attribute.",
-                                    },
-                                    {
-                                        prop: "className",
-                                        type: "string",
-                                        description: "Additional CSS classes merged onto the button.",
                                     },
                                 ],
                             },

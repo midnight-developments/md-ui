@@ -125,26 +125,19 @@ export function DialogPopup({ open, onOpenChange }: PopupProps) {
                                     },
                                 ],
                                 children: [
-                                    { component: "DialogTrigger", text: "Open" },
+                                    { component: "DialogTrigger", text: "..." },
                                     {
                                         component: "DialogContent",
-                                        props: [
-                                            {
-                                                prop: "className",
-                                                type: "string",
-                                                description: "Additional CSS classes merged onto the dialog content container.",
-                                            },
-                                        ],
                                         children: [
                                             {
                                                 component: "DialogHeader",
                                                 children: [
-                                                    { component: "DialogTitle", text: "Title" },
-                                                    { component: "DialogDescription", text: "…" },
+                                                    { component: "DialogTitle", text: "..." },
+                                                    { component: "DialogDescription", text: "..." },
                                                 ],
                                             },
-                                            { component: "DialogBody", text: "…" },
-                                            { component: "DialogFooter", text: "…" },
+                                            { component: "DialogBody", text: "..." },
+                                            { component: "DialogFooter", text: "..." },
                                         ],
                                     },
                                 ],

@@ -24,7 +24,7 @@
     --color-secondary: rgb(165, 165, 165);
     --color-muted: rgb(130, 130, 130);
 
-    --color-accent: rgb(120, 105, 230);
+    --color-accent: rgb(138 105 230);
     --color-accent-border: color-mix(in srgb, var(--color-accent) 80%, white);
     --color-accent-text: rgba(188, 177, 247);
 

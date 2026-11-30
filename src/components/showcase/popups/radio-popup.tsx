@@ -175,7 +175,7 @@ export function RadioPopup({ open, onOpenChange }: PopupProps) {
                                         children: [
                                             {
                                                 component: "CardRadioGroupItem",
-                                                text: "Option",
+                                                text: "...",
                                                 props: [
                                                     {
                                                         prop: "showIndicator",

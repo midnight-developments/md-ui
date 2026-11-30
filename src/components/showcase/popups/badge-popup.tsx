@@ -91,7 +91,7 @@ export function BadgePopup({ open, onOpenChange }: PopupProps) {
                         nodes={[
                             {
                                 component: "Badge",
-                                text: "Label",
+                                text: "...",
                                 props: [
                                     {
                                         prop: "variant",
@@ -106,11 +106,6 @@ export function BadgePopup({ open, onOpenChange }: PopupProps) {
                                         values: "sm | base",
                                         default: "sm",
                                         description: "Adjusts font size and letter spacing.",
-                                    },
-                                    {
-                                        prop: "className",
-                                        type: "string",
-                                        description: "Additional CSS classes merged onto the badge element.",
                                     },
                                 ],
                             },

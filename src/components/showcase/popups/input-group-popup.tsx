@@ -24,6 +24,16 @@ import { Field, FieldGroup, FieldLabel, FieldMessage } from "@/components/ui/fie
 import { CopyIcon, FileCode, RotateCw, Search, CreditCardIcon } from "lucide-react"
 import { KbdEnter, KbdGroup, KbdSpace } from "@/components/ui/kbd"
 
+const addonProps = [
+    {
+        prop: "align",
+        type: "string",
+        values: "inline-start | inline-end | block-start | block-end",
+        default: "inline-start",
+        description: "Positions the addon relative to the input or textarea.",
+    },
+]
+
 export function InputGroupPopup({ open, onOpenChange }: PopupProps) {
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
@@ -133,36 +143,39 @@ export function InputGroupPopup({ open, onOpenChange }: PopupProps) {
                             {
                                 component: "InputGroup",
                                 children: [
-                                    { comment: "single-line or multi-line control" },
+                                    { comment: "Single-line or multi-line control" },
                                     { component: "InputGroupInput" },
                                     { component: "InputGroupTextarea" },
                                     { space: true },
-                                    { comment: "icon or text addon" },
+                                    { comment: "Icon addon" },
                                     {
                                         component: "InputGroupAddon",
-                                        props: [
+                                        props: addonProps,
+                                        children: [
+                                            { component: "SearchIcon" },
+                                        ],
+                                    },
+                                    { space: true },
+                                    { comment: "Text addon" },
+                                    {
+                                        component: "InputGroupAddon",
+                                        props: addonProps,
+                                        children: [
                                             {
-                                                prop: "align",
-                                                type: "string",
-                                                values: "inline-start | inline-end | block-start | block-end",
-                                                default: "inline-start",
-                                                description: "Positions the addon relative to the input or textarea.",
-                                            },
-                                            {
-                                                prop: "className",
-                                                type: "string",
-                                                description: "Additional CSS classes merged onto the addon.",
+                                                component: "InputGroupText",
+                                                text: "...",
                                             },
                                         ],
                                     },
                                     { space: true },
-                                    { comment: "button addon" },
+                                    { comment: "Button addon" },
                                     {
                                         component: "InputGroupAddon",
+                                        props: addonProps,
                                         children: [
                                             {
                                                 component: "InputGroupButton",
-                                                text: "Action",
+                                                text: "...",
                                                 props: [
                                                     {
                                                         prop: "variant",
