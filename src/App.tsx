@@ -7,6 +7,7 @@ import {
 } from '@/components/showcase/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@/components/ui/input-group'
 import { Kbd, KbdGroup } from '@/components/ui/kbd'
 import { Select, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -31,6 +32,7 @@ import { Indicator, IndicatorActive } from '@/components/ui/indicator'
 
 import { ButtonPopup } from '@/components/showcase/popups/button-popup'
 import { InputPopup } from '@/components/showcase/popups/input-popup'
+import { TextareaPopup } from '@/components/showcase/popups/textarea-popup'
 import { InputGroupPopup } from '@/components/showcase/popups/input-group-popup'
 import { SelectPopup } from '@/components/showcase/popups/select-popup'
 import { ComboboxPopup } from '@/components/showcase/popups/combobox-popup'
@@ -50,6 +52,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 type PopupId =
     | 'button'
     | 'input'
+    | 'textarea'
     | 'input-group'
     | 'select'
     | 'combobox'
@@ -164,7 +167,19 @@ export default function App() {
                                 </Field>
                             </CardPreview>
                             <CardContent>
-                                <CardTitle>Input & Textarea</CardTitle>
+                                <CardTitle>Input</CardTitle>
+                            </CardContent>
+                        </Card>
+
+                        <Card onClick={() => setActivePopup('textarea')}>
+                            <CardPreview>
+                                <Field className="w-full max-w-[210px] pointer-events-none select-none">
+                                    <FieldLabel>Textarea</FieldLabel>
+                                    <Textarea placeholder="Enter message…" readOnly />
+                                </Field>
+                            </CardPreview>
+                            <CardContent>
+                                <CardTitle>Textarea</CardTitle>
                             </CardContent>
                         </Card>
 
@@ -454,6 +469,10 @@ export default function App() {
             />
             <InputPopup
                 open={activePopup === 'input'}
+                onOpenChange={(open) => !open && setActivePopup(null)}
+            />
+            <TextareaPopup
+                open={activePopup === 'textarea'}
                 onOpenChange={(open) => !open && setActivePopup(null)}
             />
             <InputGroupPopup

@@ -8,11 +8,9 @@ import {
     PopupTitle,
     PopupDescription,
     PopupApiReference,
-    type ApiNode,
     type PopupProps,
 } from "@/components/showcase/popup"
 import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
 import {
     Field,
     FieldGroup,
@@ -39,74 +37,6 @@ const inputProps = [
         values: "true | false",
         default: "false",
         description: "Announces the invalid state to assistive technologies.",
-    },
-]
-
-const fieldNodes = (control: "Input" | "Textarea"): ApiNode[] => [
-    { comment: "Raw usage" },
-    {
-        component: control,
-        props: inputProps,
-    },
-    { space: true },
-    { comment: "With Field" },
-    {
-        component: "Field",
-        props: [
-            {
-                prop: "data-invalid",
-                type: "boolean",
-                values: "true | false",
-                default: "false",
-                description: "Applies the destructive ring to the input shell.",
-            },
-        ],
-        children: [
-            {
-                component: "FieldLabel",
-                props: [
-                    {
-                        prop: "htmlFor",
-                        type: "string",
-                        description: "Associates the label with the control's id.",
-                    },
-                ],
-                text: "...",
-            },
-            {
-                component: control,
-                props: [
-                    {
-                        prop: "id",
-                        type: "string",
-                        description: "Matches FieldLabel htmlFor for accessibility.",
-                    },
-                    ...inputProps,
-                ],
-            },
-            {
-                component: "FieldMessage",
-                props: [
-                    {
-                        prop: "invalid",
-                        type: "boolean",
-                        values: "true | false",
-                        default: "false",
-                        description: "Renders error when truthy, otherwise renders description.",
-                    },
-                    {
-                        prop: "description",
-                        type: "React.ReactNode",
-                        description: "Helper text shown when not invalid.",
-                    },
-                    {
-                        prop: "error",
-                        type: "React.ReactNode",
-                        description: "Error message shown when invalid is true.",
-                    },
-                ],
-            },
-        ],
     },
 ]
 
@@ -147,31 +77,90 @@ export function InputPopup({ open, onOpenChange }: PopupProps) {
                             <FieldLabel htmlFor="disabled-input">Disabled State</FieldLabel>
                             <Input id="disabled-input" placeholder="Disabled input…" disabled />
                         </Field>
-
-                        <Field>
-                            <FieldLabel htmlFor="textarea-input">Textarea Input</FieldLabel>
-                            <Textarea id="textarea-input" placeholder="Enter message…" />
-                        </Field>
                     </FieldGroup>
                 </PopupPreview>
 
                 <PopupDetails>
-                    <PopupTitle>Input &amp; Textarea</PopupTitle>
+                    <PopupTitle>Input</PopupTitle>
                     <PopupDescription>
-                        Single-line and multi-line text controls sharing the unified input shell, rim lighting, and focus states.
+                        Single-line text control sharing the unified input shell, rim lighting, and focus states.
                     </PopupDescription>
 
                     <PopupApiReference
                         variants={[
                             {
-                                value: "input",
-                                label: "Input",
-                                nodes: fieldNodes("Input"),
+                                value: "basic",
+                                label: "Basic",
+                                nodes: [
+                                    {
+                                        component: "Input",
+                                        props: inputProps,
+                                    },
+                                ],
                             },
                             {
-                                value: "textarea",
-                                label: "Textarea",
-                                nodes: fieldNodes("Textarea"),
+                                value: "field",
+                                label: "With Field",
+                                nodes: [
+                                    {
+                                        component: "Field",
+                                        props: [
+                                            {
+                                                prop: "data-invalid",
+                                                type: "boolean",
+                                                values: "true | false",
+                                                default: "false",
+                                                description: "Applies the destructive ring to the input shell.",
+                                            },
+                                        ],
+                                        children: [
+                                            {
+                                                component: "FieldLabel",
+                                                text: "...",
+                                                props: [
+                                                    {
+                                                        prop: "htmlFor",
+                                                        type: "string",
+                                                        description: "Associates the label with the Input id.",
+                                                    },
+                                                ],
+                                            },
+                                            {
+                                                component: "Input",
+                                                props: [
+                                                    {
+                                                        prop: "id",
+                                                        type: "string",
+                                                        description: "Matches FieldLabel htmlFor for accessibility.",
+                                                    },
+                                                    ...inputProps,
+                                                ],
+                                            },
+                                            {
+                                                component: "FieldMessage",
+                                                props: [
+                                                    {
+                                                        prop: "invalid",
+                                                        type: "boolean",
+                                                        values: "true | false",
+                                                        default: "false",
+                                                        description: "Renders error when truthy, otherwise renders description.",
+                                                    },
+                                                    {
+                                                        prop: "description",
+                                                        type: "React.ReactNode",
+                                                        description: "Helper text shown when not invalid.",
+                                                    },
+                                                    {
+                                                        prop: "error",
+                                                        type: "React.ReactNode",
+                                                        description: "Error message shown when invalid is true.",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                ],
                             },
                         ]}
                     />
