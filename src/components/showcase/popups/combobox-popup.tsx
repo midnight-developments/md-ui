@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import {
     Popup,
     PopupContent,
@@ -24,6 +25,7 @@ import {
     ComboboxLabel,
     ComboboxItem,
     ComboboxEmpty,
+    ComboboxSeparator,
     ComboboxValue,
 } from "@/components/ui/combobox"
 import { Field, FieldGroup, FieldLabel, FieldMessage } from "@/components/ui/field"
@@ -301,17 +303,20 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                 <ComboboxInput id="grouped-combobox" placeholder="Search options…" />
                                 <ComboboxContent>
                                     <ComboboxList>
-                                        {(group) => (
-                                            <ComboboxGroup key={group.value} items={group.items}>
-                                                <ComboboxLabel>{group.value}</ComboboxLabel>
-                                                <ComboboxCollection>
-                                                    {(item) => (
-                                                        <ComboboxItem key={item.value} value={item}>
-                                                            {item.label}
-                                                        </ComboboxItem>
-                                                    )}
-                                                </ComboboxCollection>
-                                            </ComboboxGroup>
+                                        {(group, idx) => (
+                                            <React.Fragment key={group.value}>
+                                                {idx > 0 && <ComboboxSeparator />}
+                                                <ComboboxGroup items={group.items}>
+                                                    <ComboboxLabel>{group.value}</ComboboxLabel>
+                                                    <ComboboxCollection>
+                                                        {(item) => (
+                                                            <ComboboxItem key={item.value} value={item}>
+                                                                {item.label}
+                                                            </ComboboxItem>
+                                                        )}
+                                                    </ComboboxCollection>
+                                                </ComboboxGroup>
+                                            </React.Fragment>
                                         )}
                                     </ComboboxList>
                                     <ComboboxEmpty>No options found</ComboboxEmpty>
@@ -567,6 +572,7 @@ export function ComboboxPopup({ open, onOpenChange }: PopupProps) {
                                                                             },
                                                                         ],
                                                                     },
+                                                                    { component: "ComboboxSeparator" },
                                                                 ],
                                                                 close: ")}",
                                                             },

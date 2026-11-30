@@ -19,14 +19,22 @@ import {
     SelectGroup,
     SelectLabel,
     SelectItem,
+    SelectSeparator,
 } from "@/components/ui/select"
 import { Field, FieldGroup, FieldLabel, FieldMessage } from "@/components/ui/field"
 import { Kbd, KbdArrowDown, KbdArrowUp, KbdEnter, KbdGroup, KbdSpace } from "@/components/ui/kbd"
+import { GlobeIcon, LayersIcon, ShieldIcon } from "lucide-react"
 
 const selectItems = [
     { label: "Option 1", value: "option-1" },
     { label: "Option 2", value: "option-2" },
     { label: "Option 3", value: "option-3" },
+]
+
+const iconSelectItems = [
+    { label: "Option 1", value: "option-1", icon: GlobeIcon },
+    { label: "Option 2", value: "option-2", icon: LayersIcon },
+    { label: "Option 3", value: "option-3", icon: ShieldIcon },
 ]
 
 const selectProps = [
@@ -266,6 +274,23 @@ export function SelectPopup({ open, onOpenChange }: PopupProps) {
 
 
                         <Field>
+                            <FieldLabel htmlFor="icon-select">Select With Icons</FieldLabel>
+                            <Select defaultValue="option-1" items={iconSelectItems}>
+                                <SelectTrigger id="icon-select">
+                                    <SelectValue placeholder="Select an option…" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {iconSelectItems.map((item) => (
+                                        <SelectItem key={item.value} value={item.value}>
+                                            <item.icon />
+                                            {item.label}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </Field>
+
+                        <Field>
                             <FieldLabel htmlFor="grouped-select">Grouped Select</FieldLabel>
                             <Select
                                 defaultValue="option-1"
@@ -285,6 +310,7 @@ export function SelectPopup({ open, onOpenChange }: PopupProps) {
                                         <SelectItem value="option-1">Option 1</SelectItem>
                                         <SelectItem value="option-2">Option 2</SelectItem>
                                     </SelectGroup>
+                                    <SelectSeparator />
                                     <SelectGroup>
                                         <SelectLabel>Group 2</SelectLabel>
                                         <SelectItem value="option-3">Option 3</SelectItem>
@@ -521,6 +547,7 @@ export function SelectPopup({ open, onOpenChange }: PopupProps) {
                                                                     },
                                                                 ],
                                                             },
+                                                            { component: "SelectSeparator" },
                                                         ],
                                                         close: "))}",
                                                     },

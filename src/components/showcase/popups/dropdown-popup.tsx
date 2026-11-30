@@ -31,6 +31,42 @@ import { Button } from "@/components/ui/button"
 import { CircleDot, CornerDownRight, FolderTree, Layers, List, ListChecks } from "lucide-react"
 import { Kbd, KbdArrowDown, KbdArrowUp, KbdEnter, KbdGroup, KbdSpace } from "@/components/ui/kbd"
 
+const dropdownMenuProps = [
+    {
+        prop: "open",
+        type: "boolean",
+        values: "true | false",
+        description: "Controlled open state of the menu.",
+    },
+    {
+        prop: "onOpenChange",
+        type: "(open: boolean) => void",
+        description: "Callback fired when the open state changes.",
+    },
+    {
+        prop: "modal",
+        type: "boolean",
+        values: "true | false",
+        default: "true",
+        description: "Locks background interaction while the menu is open.",
+    },
+]
+
+const dropdownTriggerProps = [
+    {
+        prop: "render",
+        type: "React.ReactElement",
+        description: "Replaces the default trigger element (e.g. Button).",
+    },
+    {
+        prop: "disabled",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Disables opening the menu.",
+    },
+]
+
 const dropdownContentProps = [
     {
         prop: "side",
@@ -49,12 +85,47 @@ const dropdownContentProps = [
     {
         prop: "sideOffset",
         type: "number",
-        default: "4",
+        default: "6",
         description: "Distance in pixels between trigger and menu.",
+    },
+    {
+        prop: "alignOffset",
+        type: "number",
+        default: "0",
+        description: "Offset in pixels along the alignment axis.",
+    },
+    {
+        prop: "finalFocus",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Returns focus to the trigger when the menu closes.",
+    },
+]
+
+const dropdownLabelProps = [
+    {
+        prop: "inset",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Adds left padding to align with inset items.",
     },
 ]
 
 const dropdownItemProps = [
+    {
+        prop: "onClick",
+        type: "(event: MouseEvent) => void",
+        description: "Callback fired when the item is clicked or activated via keyboard.",
+    },
+    {
+        prop: "closeOnClick",
+        type: "boolean",
+        values: "true | false",
+        default: "true",
+        description: "Closes the menu when the item is activated.",
+    },
     {
         prop: "variant",
         type: "string",
@@ -68,6 +139,13 @@ const dropdownItemProps = [
         values: "true | false",
         default: "false",
         description: "Adds left padding to align with icon items.",
+    },
+    {
+        prop: "disabled",
+        type: "boolean",
+        values: "true | false",
+        default: "false",
+        description: "Prevents selecting or activating this item.",
     },
 ]
 
@@ -277,12 +355,48 @@ export function DropdownPopup({ open, onOpenChange }: PopupProps) {
                         variants={[
                             {
                                 value: "basic",
-                                label: "Basic / Grouped",
+                                label: "Basic",
                                 nodes: [
                                     {
                                         component: "DropdownMenu",
+                                        props: dropdownMenuProps,
                                         children: [
-                                            { component: "DropdownMenuTrigger", text: "..." },
+                                            {
+                                                component: "DropdownMenuTrigger",
+                                                props: dropdownTriggerProps,
+                                            },
+                                            {
+                                                component: "DropdownMenuContent",
+                                                props: dropdownContentProps,
+                                                children: [
+                                                    {
+                                                        component: "DropdownMenuItem",
+                                                        text: "...",
+                                                        props: dropdownItemProps,
+                                                    },
+                                                    {
+                                                        component: "DropdownMenuItem",
+                                                        text: "...",
+                                                        props: dropdownItemProps,
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                            {
+                                value: "grouped",
+                                label: "Grouped",
+                                nodes: [
+                                    {
+                                        component: "DropdownMenu",
+                                        props: dropdownMenuProps,
+                                        children: [
+                                            {
+                                                component: "DropdownMenuTrigger",
+                                                props: dropdownTriggerProps,
+                                            },
                                             {
                                                 component: "DropdownMenuContent",
                                                 props: dropdownContentProps,
@@ -290,7 +404,11 @@ export function DropdownPopup({ open, onOpenChange }: PopupProps) {
                                                     {
                                                         component: "DropdownMenuGroup",
                                                         children: [
-                                                            { component: "DropdownMenuLabel", text: "..." },
+                                                            {
+                                                                component: "DropdownMenuLabel",
+                                                                text: "...",
+                                                                props: dropdownLabelProps,
+                                                            },
                                                             {
                                                                 component: "DropdownMenuItem",
                                                                 text: "...",
@@ -311,12 +429,17 @@ export function DropdownPopup({ open, onOpenChange }: PopupProps) {
                                 nodes: [
                                     {
                                         component: "DropdownMenu",
+                                        props: dropdownMenuProps,
                                         children: [
-                                            { component: "DropdownMenuTrigger", text: "..." },
+                                            {
+                                                component: "DropdownMenuTrigger",
+                                                props: dropdownTriggerProps,
+                                            },
                                             {
                                                 component: "DropdownMenuContent",
                                                 props: dropdownContentProps,
                                                 children: [
+                                                    { comment: "Checkbox items" },
                                                     {
                                                         component: "DropdownMenuCheckboxItem",
                                                         text: "...",
@@ -328,21 +451,60 @@ export function DropdownPopup({ open, onOpenChange }: PopupProps) {
                                                                 description: "Controlled checked state of the item.",
                                                             },
                                                             {
+                                                                prop: "onCheckedChange",
+                                                                type: "(checked: boolean) => void",
+                                                                description: "Callback fired when the checked state changes.",
+                                                            },
+                                                            {
+                                                                prop: "closeOnClick",
+                                                                type: "boolean",
+                                                                values: "true | false",
+                                                                default: "false",
+                                                                description: "Closes the menu when the checkbox item is toggled.",
+                                                            },
+                                                            {
                                                                 prop: "inset",
                                                                 type: "boolean",
                                                                 values: "true | false",
                                                                 default: "false",
                                                                 description: "Adds left padding to align with icon items.",
                                                             },
+                                                            {
+                                                                prop: "disabled",
+                                                                type: "boolean",
+                                                                values: "true | false",
+                                                                default: "false",
+                                                                description: "Prevents toggling this item.",
+                                                            },
                                                         ],
                                                     },
+                                                    { space: true },
+                                                    { comment: "Radio group" },
                                                     {
                                                         component: "DropdownMenuRadioGroup",
+                                                        props: [
+                                                            {
+                                                                prop: "value",
+                                                                type: "string",
+                                                                description: "Controlled selected radio value.",
+                                                            },
+                                                            {
+                                                                prop: "onValueChange",
+                                                                type: "(value: string) => void",
+                                                                description: "Callback fired when the selected radio value changes.",
+                                                            },
+                                                        ],
                                                         children: [
                                                             {
                                                                 component: "DropdownMenuRadioItem",
                                                                 text: "...",
                                                                 props: [
+                                                                    {
+                                                                        prop: "value",
+                                                                        type: "string",
+                                                                        required: true,
+                                                                        description: "Value matched against DropdownMenuRadioGroup value.",
+                                                                    },
                                                                     {
                                                                         prop: "closeOnClick",
                                                                         type: "boolean",
@@ -356,6 +518,13 @@ export function DropdownPopup({ open, onOpenChange }: PopupProps) {
                                                                         values: "true | false",
                                                                         default: "false",
                                                                         description: "Adds left padding to align with icon items.",
+                                                                    },
+                                                                    {
+                                                                        prop: "disabled",
+                                                                        type: "boolean",
+                                                                        values: "true | false",
+                                                                        default: "false",
+                                                                        description: "Prevents selecting this radio item.",
                                                                     },
                                                                 ],
                                                             },
@@ -373,12 +542,23 @@ export function DropdownPopup({ open, onOpenChange }: PopupProps) {
                                 nodes: [
                                     {
                                         component: "DropdownMenu",
+                                        props: dropdownMenuProps,
                                         children: [
-                                            { component: "DropdownMenuTrigger", text: "..." },
+                                            {
+                                                component: "DropdownMenuTrigger",
+                                                props: dropdownTriggerProps,
+                                            },
                                             {
                                                 component: "DropdownMenuContent",
                                                 props: dropdownContentProps,
                                                 children: [
+                                                    {
+                                                        component: "DropdownMenuItem",
+                                                        text: "...",
+                                                        props: dropdownItemProps,
+                                                    },
+                                                    { space: true },
+                                                    { comment: "Nested submenu" },
                                                     {
                                                         component: "DropdownMenuSub",
                                                         children: [
@@ -393,10 +573,45 @@ export function DropdownPopup({ open, onOpenChange }: PopupProps) {
                                                                         default: "false",
                                                                         description: "Adds left padding to align with icon items.",
                                                                     },
+                                                                    {
+                                                                        prop: "disabled",
+                                                                        type: "boolean",
+                                                                        values: "true | false",
+                                                                        default: "false",
+                                                                        description: "Prevents opening this submenu.",
+                                                                    },
                                                                 ],
                                                             },
                                                             {
                                                                 component: "DropdownMenuSubContent",
+                                                                props: [
+                                                                    {
+                                                                        prop: "side",
+                                                                        type: "string",
+                                                                        values: "top | bottom | left | right",
+                                                                        default: "right",
+                                                                        description: "Preferred side of the trigger to open the submenu.",
+                                                                    },
+                                                                    {
+                                                                        prop: "align",
+                                                                        type: "string",
+                                                                        values: "start | center | end",
+                                                                        default: "start",
+                                                                        description: "Alignment along the sub-trigger edge.",
+                                                                    },
+                                                                    {
+                                                                        prop: "sideOffset",
+                                                                        type: "number",
+                                                                        default: "5",
+                                                                        description: "Distance in pixels between sub-trigger and submenu.",
+                                                                    },
+                                                                    {
+                                                                        prop: "alignOffset",
+                                                                        type: "number",
+                                                                        default: "-3",
+                                                                        description: "Offset in pixels along the alignment axis.",
+                                                                    },
+                                                                ],
                                                                 children: [
                                                                     {
                                                                         component: "DropdownMenuItem",
