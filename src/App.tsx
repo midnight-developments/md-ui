@@ -5,6 +5,7 @@ import {
     CardTitle,
     CardContent,
 } from '@/components/showcase/card'
+import { ShowcaseBackground } from '@/components/showcase/background'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -73,6 +74,7 @@ export default function App() {
 
     return (
         <div className="min-h-screen font-sans selection:text-white py-16 relative z-1">
+            <ShowcaseBackground />
             <div className="max-w-screen-2xl mx-auto flex flex-col gap-16">
 
                 {/* Header */}
