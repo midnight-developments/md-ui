@@ -100,7 +100,7 @@ function PopupClose({
             aria-label="Close"
             className={cn(
                 "cursor-pointer inline-flex items-center justify-center size-9 rounded-full",
-                "bg-white/5 hover:bg-white/10 text-muted hover:text-foreground border border-white/8 hover:border-white/15",
+                "bg-white/5 hover:bg-white/10 text-muted hover:text-foreground border border-border hover:border-white/15",
                 "backdrop-blur-sm",
                 className
             )}
@@ -135,7 +135,7 @@ function PopupPreview({
             data-slot="showcase-popup-preview"
             className={cn(
                 "flex-1 min-w-0 flex flex-col p-6 md:p-8 lg:p-10",
-                "border-b lg:border-b-0 lg:border-r border-white/8",
+                "border-b lg:border-b-0 lg:border-r border-border",
                 "bg-white/[0.01] overflow-y-auto min-h-[320px] lg:min-h-0",
                 className
             )}
@@ -240,7 +240,7 @@ function PopupKeyboardInteractions({
             {...props}
         >
             <h3 className="text-2xl font-medium text-foreground">{title}</h3>
-            <div className="rounded-xl border border-white/8 bg-white/[0.02] divide-y divide-white/8">
+            <div className="rounded-xl border border-border bg-white/[0.02] divide-y divide-white/8">
                 {items.map((item, idx) => (
                     <div
                         key={idx}
@@ -298,7 +298,7 @@ export interface PopupApiReferenceProps extends React.ComponentProps<"div"> {
 }
 
 const API_CHIP_CLASS =
-    "rounded-md bg-white/[0.05] w-fit border border-white/8 px-1.5 py-0.75   leading-none font-mono  text-secondary"
+    "rounded-md bg-white/[0.05] w-fit border border-border px-1.5 py-0.75   leading-none font-mono  text-secondary"
 
 function ApiPropPopover({ item }: { item: PropRow }) {
     return (
@@ -429,7 +429,7 @@ function ApiNodeTree({ node, depth = 0 }: { node: ApiNode; depth?: number }) {
 
 function ApiCodeBlock({ nodes }: { nodes: ApiNode[] }) {
     return (
-        <div className="rounded-xl border border-white/8 bg-white/[0.02] p-4 font-mono text-sm leading-7 overflow-x-auto flex flex-col gap-0.5">
+        <div className="rounded-xl border border-border bg-white/[0.02] p-4 font-mono text-sm leading-7 overflow-x-auto flex flex-col gap-0.5">
             {nodes.map((node, idx) => (
                 <ApiNodeTree key={idx} node={node} />
             ))}

@@ -22,7 +22,7 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Field, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { Badge } from '@/components/ui/badge'
-import { Ban, Copy, InfoIcon, Mail, MoreHorizontal, Search, Share2, User, UserMinus } from 'lucide-react'
+import { Ban, Copy, InfoIcon, Mail, MoreHorizontal, Search, Share2, User, UserMinus, XIcon } from 'lucide-react'
 import JavaIcon from '@/assets/icons/java.svg?react'
 import GoIcon from '@/assets/icons/go.svg?react'
 import JavaScriptIcon from '@/assets/icons/javascript.svg?react'
@@ -47,8 +47,30 @@ import { ShareProjectPopup, ShareProjectDialog } from '@/components/showcase/pop
 import { IntegrationDialogPopup, IntegrationDialog } from '@/components/showcase/popups/integration-dialog-popup'
 import { BillingDialogPopup } from '@/components/showcase/popups/billing-dialog-popup'
 import { TabsPopup } from '@/components/showcase/popups/tabs-popup'
+import { SeparatorPopup } from '@/components/showcase/popups/separator-popup'
+// import { SpinnerPopup } from '@/components/showcase/popups/spinner-popup'
+import { FileUploadPopup } from '@/components/showcase/popups/file-upload-popup'
 import { CheckboxGroup, Checkbox } from '@/components/ui/checkbox'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Separator } from '@/components/ui/seperator'
+// import { Spinner } from '@/components/ui/spinner'
+import {
+    FileUpload,
+    FileUploadDropzone,
+    FileUploadIcon,
+    FileUploadTitle,
+    FileUploadDescription,
+    FileUploadMeta,
+} from '@/components/ui/file-upload'
+import {
+    Attachment,
+    AttachmentAction,
+    AttachmentActions,
+    AttachmentContent,
+    AttachmentDescription,
+    AttachmentMedia,
+    AttachmentTitle,
+} from '@/components/ui/attatchment'
 
 type PopupId =
     | 'button'
@@ -64,6 +86,9 @@ type PopupId =
     | 'badge'
     | 'dialog'
     | 'tabs'
+    | 'separator'
+    | 'spinner'
+    | 'file-upload'
     | 'database-creation'
     | 'integration-dialog'
     | 'billing-dialog'
@@ -462,6 +487,80 @@ export default function App() {
                                 <CardTitle>Tabs</CardTitle>
                             </CardContent>
                         </Card>
+
+                        <Card onClick={() => setActivePopup('separator')}>
+                            <CardPreview>
+                                <div className="w-full max-w-[220px] pointer-events-none select-none flex flex-col gap-3.5">
+                                    <div className="flex h-7 items-center gap-3">
+                                        <div className="h-full flex-1 rounded-md bg-white/[0.05]" />
+                                        <Separator orientation="vertical" />
+                                        <div className="h-full flex-1 rounded-md bg-white/[0.05]" />
+                                    </div>
+                                    <Separator variant="text" className="text-xs">
+                                        or
+                                    </Separator>
+                                    <div className="h-7 w-full rounded-md bg-white/[0.05]" />
+                                </div>
+                            </CardPreview>
+                            <CardContent>
+                                <CardTitle>Separator</CardTitle>
+                            </CardContent>
+                        </Card>
+
+                        {/* <Card onClick={() => setActivePopup('spinner')}>
+                            <CardPreview>
+                                <div className="flex flex-col items-center gap-3 pointer-events-none select-none">
+                                    <div className="flex items-center gap-4">
+                                        <Spinner className="size-4 text-muted" />
+                                        <Spinner className="size-6 text-foreground" />
+                                        <Spinner className="size-7 text-accent-text" />
+                                    </div>
+                                    <Badge variant="accent" size="sm">
+                                        <Spinner className="size-3" />
+                                        Syncing
+                                    </Badge>
+                                </div>
+                            </CardPreview>
+                            <CardContent>
+                                <CardTitle>Spinner</CardTitle>
+                            </CardContent>
+                        </Card> */}
+
+                        <Card onClick={() => setActivePopup('file-upload')}>
+                            <CardPreview>
+                                <div className="w-full max-w-[230px] pointer-events-none select-none flex flex-col gap-2">
+                                    <FileUpload className="gap-0">
+                                        <FileUploadDropzone className="px-3 py-3.5 rounded-lg">
+                                            <FileUploadIcon className="mb-1.5 size-7 rounded-md [&_svg]:size-3.5" />
+                                            <FileUploadTitle className="text-xs">
+                                                Drop files or browse
+                                            </FileUploadTitle>
+                                            <FileUploadDescription className="text-[11px] mt-0.5">
+                                                PNG, JPG, PDF
+                                            </FileUploadDescription>
+                                            <FileUploadMeta className="text-[10px] mt-0.5">
+                                                Up to 5 files · Max 5 MB
+                                            </FileUploadMeta>
+                                        </FileUploadDropzone>
+                                    </FileUpload>
+                                    <Attachment size="xs" className="w-full">
+                                        <AttachmentMedia fileName="design-tokens.json" />
+                                        <AttachmentContent>
+                                            <AttachmentTitle>design-tokens.json</AttachmentTitle>
+                                            <AttachmentDescription>JSON · 18 KB</AttachmentDescription>
+                                        </AttachmentContent>
+                                        <AttachmentActions>
+                                            <AttachmentAction aria-label="Remove">
+                                                <XIcon />
+                                            </AttachmentAction>
+                                        </AttachmentActions>
+                                    </Attachment>
+                                </div>
+                            </CardPreview>
+                            <CardContent>
+                                <CardTitle>File Upload</CardTitle>
+                            </CardContent>
+                        </Card>
                     </div>
                 </section>
 
@@ -519,6 +618,18 @@ export default function App() {
             />
             <TabsPopup
                 open={activePopup === 'tabs'}
+                onOpenChange={(open) => !open && setActivePopup(null)}
+            />
+            <SeparatorPopup
+                open={activePopup === 'separator'}
+                onOpenChange={(open) => !open && setActivePopup(null)}
+            />
+            {/* <SpinnerPopup
+                open={activePopup === 'spinner'}
+                onOpenChange={(open) => !open && setActivePopup(null)}
+            /> */}
+            <FileUploadPopup
+                open={activePopup === 'file-upload'}
                 onOpenChange={(open) => !open && setActivePopup(null)}
             />
             <ShareProjectPopup
