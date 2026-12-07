@@ -1,12 +1,30 @@
 import * as React from "react"
 import { cn, formatFileSize, getFileExtensionFromName } from "@/lib/utils"
 import { FileIcon } from "@/components/ui/file-icon"
+import { BlurMirrorEffect } from "@/components/ui/effects/blur-mirror-effect"
+import { GrainEffect } from "@/components/ui/effects/grain-effect"
+
+function useFilePreviewUrl(file?: File) {
+    const [src, setSrc] = React.useState<string>()
+    const isImage = Boolean(file?.type.startsWith("image/"))
+
+    React.useEffect(() => {
+        if (!file || !isImage) return
+        const reader = new FileReader()
+        reader.onload = () => setSrc(reader.result as string)
+        reader.readAsDataURL(file)
+        return () => reader.abort()
+    }, [file, isImage])
+
+    return isImage ? src : undefined
+}
 
 function Attachment({
     className,
     state = "done",
     size = "default",
     orientation = "horizontal",
+    children,
     ...props
 }: React.ComponentProps<"div"> & {
     state?: "idle" | "uploading" | "processing" | "error" | "done"
@@ -20,42 +38,65 @@ function Attachment({
             data-size={size}
             data-orientation={orientation}
             className={cn(
-                "p-2.5 flex items-center gap-3 bg-white/5 inset-ring inset-ring-border rounded-lg",
+                "group/attachment relative isolate overflow-hidden min-w-0 max-w-full p-2.5 flex items-center gap-3 bg-[rgb(22,22,22)] inset-ring-2 inset-ring-border/75 rounded-lg",
+                "data-[orientation=vertical]:h-32 data-[orientation=vertical]:aspect-4/3 data-[orientation=vertical]:shrink-0 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-start data-[orientation=vertical]:justify-center data-[orientation=vertical]:gap-3 data-[orientation=vertical]:p-4 data-[orientation=vertical]:snap-start",
                 className
             )}
             {...props}
-        />
+        >
+            <GrainEffect
+                opacity={0.25}
+                grainSize={0.8}
+                blendMode="soft-light"
+                className="-z-1"
+            />
+            {children}
+        </div>
     )
 }
 
 function AttachmentMedia({
     className,
-    variant = "icon",
     file,
-    children,
+    extension,
     ...props
-}: React.ComponentProps<"div"> & {
-    variant?: "icon" | "image"
+}: Omit<React.ComponentProps<"div">, "children"> & {
     file?: File
+    extension?: string
 }) {
-    const content =
-        children ??
-        (variant === "icon" ? (
-            <FileIcon extension={getFileExtensionFromName(file?.name)} />
-        ) : null)
+    const previewUrl = useFilePreviewUrl(file)
+    const content = previewUrl ? (
+        <img src={previewUrl} alt={file?.name ?? ""} />
+    ) : (
+        <FileIcon extension={extension ?? getFileExtensionFromName(file?.name)} className="h-full w-auto" />
+    )
+
+    const mediaClassName = cn(
+        "flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md [&>img]:size-full [&>img]:object-cover",
+        "group-data-[orientation=vertical]/attachment:size-11 group-data-[orientation=vertical]/attachment:justify-start",
+        className
+    )
 
     return (
-        <div
-            data-slot="attachment-media"
-            data-variant={variant}
-            className={cn(
-                "flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md [&>img]:size-full [&>img]:object-cover",
-                className
-            )}
-            {...props}
-        >
-            {content}
-        </div>
+        <>
+            <BlurMirrorEffect
+                className="-z-2 rounded-[inherit]"
+                scale={2.2}
+                blurAmount={20}
+                brightness={2.2}
+                saturate={2.2}
+                contentClassName={cn(
+                    "flex overflow-visible opacity-15",
+                    "items-center justify-start p-2.5 origin-[28px_50%]",
+                    "group-data-[orientation=vertical]/attachment:flex-col group-data-[orientation=vertical]/attachment:items-start group-data-[orientation=vertical]/attachment:justify-start group-data-[orientation=vertical]/attachment:p-4 group-data-[orientation=vertical]/attachment:origin-[34px_38px]"
+                )}
+            >
+                <div className={mediaClassName}>{content}</div>
+            </BlurMirrorEffect>
+            <div data-slot="attachment-media" className={mediaClassName} {...props}>
+                {content}
+            </div>
+        </>
     )
 }
 
@@ -66,7 +107,11 @@ function AttachmentContent({
     return (
         <div
             data-slot="attachment-content"
-            className={cn("mr-auto flex flex-col gap-0.25", className)}
+            className={cn(
+                "min-w-0 flex-1 flex flex-col gap-1.25",
+                "group-data-[orientation=vertical]/attachment:flex-none group-data-[orientation=vertical]/attachment:w-full",
+                className
+            )}
             {...props}
         />
     )
@@ -83,7 +128,11 @@ function AttachmentTitle({
     return (
         <span
             data-slot="attachment-title"
-            className={cn("text-base font-medium", className)}
+            className={cn(
+                "truncate text-base font-medium",
+                "group-data-[orientation=vertical]/attachment:text-base group-data-[orientation=vertical]/attachment:leading-tight",
+                className
+            )}
             {...props}
         >
             {children ?? file?.name}
@@ -102,7 +151,11 @@ function AttachmentDescription({
     return (
         <span
             data-slot="attachment-description"
-            className={cn("text-sm text-muted", className)}
+            className={cn(
+                "truncate text-sm text-muted",
+                "group-data-[orientation=vertical]/attachment:text-sm group-data-[orientation=vertical]/attachment:leading-tight",
+                className
+            )}
             {...props}
         >
             {children ?? (file ? `${getFileExtensionFromName(file.name)} · ${formatFileSize(file.size)}` : null)}
@@ -117,7 +170,11 @@ function AttachmentActions({
     return (
         <div
             data-slot="attachment-actions"
-            className={cn("flex items-center justify-center w-6 h-6", className)}
+            className={cn(
+                "flex shrink-0 items-center justify-center w-6 h-6",
+                "group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-1.5 group-data-[orientation=vertical]/attachment:right-1.5",
+                className
+            )}
             {...props}
         />
     )
@@ -134,6 +191,7 @@ function AttachmentAction({
             type={type}
             className={cn(
                 "inline-flex items-center justify-center cursor-pointer text-muted hover:text-foreground [&_svg]:size-4",
+                "group-data-[orientation=vertical]/attachment:[&_svg]:size-3.5",
                 className
             )}
             {...props}

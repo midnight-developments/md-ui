@@ -48,11 +48,13 @@ const DIALOG_INNER_BLUR_VARIANTS = {
 
 function DialogOverlay({
     className,
+    forceRender = true,
     ...props
 }: DialogPrimitive.Backdrop.Props) {
     return (
         <DialogPrimitive.Backdrop
             data-slot="dialog-overlay"
+            forceRender={forceRender}
             render={(backdropProps, state) => (
                 <motion.div
                     {...(backdropProps as React.ComponentProps<typeof motion.div>)}
@@ -63,7 +65,7 @@ function DialogOverlay({
                 />
             )}
             className={cn(
-                "fixed inset-0 isolate z-50 bg-black/50 data-closed:pointer-events-none",
+                "fixed inset-0 isolate z-50 bg-black/50 backdrop-blur-xs data-closed:pointer-events-none",
                 className
             )}
             {...props}

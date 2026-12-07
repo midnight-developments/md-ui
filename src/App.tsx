@@ -67,7 +67,6 @@ import {
     AttachmentMedia,
     AttachmentTitle,
 } from '@/components/ui/attachment'
-import { FileIcon } from '@/components/ui/file-icon'
 
 type PopupId =
     | 'button'
@@ -543,9 +542,7 @@ export default function App() {
                                         </FileUploadDropzone>
                                     </FileUpload>
                                     <Attachment size="xs" className="w-full">
-                                        <AttachmentMedia>
-                                            <FileIcon extension="json" />
-                                        </AttachmentMedia>
+                                        <AttachmentMedia extension="json" />
                                         <AttachmentContent>
                                             <AttachmentTitle>design-tokens.json</AttachmentTitle>
                                             <AttachmentDescription>JSON · 18 KB</AttachmentDescription>

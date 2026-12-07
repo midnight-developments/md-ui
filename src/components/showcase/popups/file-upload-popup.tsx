@@ -16,9 +16,7 @@ import {
 import {
     FileUpload,
     FileUploadDropzone,
-    FileUploadError,
     FileUploadList,
-    type FileRejection,
 } from "@/components/ui/file-upload"
 import {
     Attachment,
@@ -32,7 +30,7 @@ import {
 import { KbdEnter, KbdGroup, KbdSpace } from "@/components/ui/kbd"
 
 const MAX_FILES = 5
-const MAX_SIZE_BYTES = 5 * 1024 * 1024
+const MAX_SIZE_BYTES = 1 * 1024 * 1024
 const ACCEPTED_TYPES = ".png,.jpg,.webp,.pdf,.txt,.md,.ts,.tsx,.json"
 
 function createInitialFiles(): File[] {
@@ -46,31 +44,11 @@ function createInitialFiles(): File[] {
     ]
 }
 
-function FilePreviewImage({ file }: { file: File }) {
-    const [src, setSrc] = React.useState<string>()
-
-    React.useEffect(() => {
-        const url = URL.createObjectURL(file)
-        setSrc(url)
-        return () => URL.revokeObjectURL(url)
-    }, [file])
-
-    return src ? <img src={src} alt={file.name} /> : null
-}
-
 export function FileUploadPopup({ open, onOpenChange }: PopupProps) {
     const [files, setFiles] = React.useState<File[]>(() => createInitialFiles())
-    const [errorMessage, setErrorMessage] = React.useState<string | null>(null)
 
     const handleFilesChange = React.useCallback((nextFiles: File[]) => {
         setFiles(nextFiles)
-        setErrorMessage(null)
-    }, [])
-
-    const handleFilesRejected = React.useCallback((rejections: FileRejection[]) => {
-        if (rejections.length > 0) {
-            setErrorMessage(rejections[0].message)
-        }
     }, [])
 
     return (
@@ -92,51 +70,37 @@ export function FileUploadPopup({ open, onOpenChange }: PopupProps) {
                                 maxFiles={MAX_FILES}
                                 maxSize={MAX_SIZE_BYTES}
                                 files={files}
-                                invalid={Boolean(errorMessage)}
                                 onFilesChange={handleFilesChange}
-                                onFilesRejected={handleFilesRejected}
                             >
                                 <FileUploadDropzone />
 
-                                <FileUploadError>{errorMessage}</FileUploadError>
-
                                 <FileUploadList>
+                                    {files.map((file, index) => (
+                                        <Attachment
+                                            key={`${file.name}-${file.size}-${index}`}
+                                            orientation="vertical"
+                                        >
+                                            <AttachmentMedia file={file} />
 
-                                    {files.map((file, index) => {
-                                        const isImage = file.type.startsWith("image/")
+                                            <AttachmentContent>
+                                                <AttachmentTitle file={file} />
+                                                <AttachmentDescription file={file} />
+                                            </AttachmentContent>
 
-                                        return (
-                                            <Attachment
-                                                key={`${file.name}-${file.size}-${index}`}
-                                                className="w-full"
-                                            >
-                                                <AttachmentMedia
-                                                    variant={isImage ? "image" : "icon"}
-                                                    file={file}
+                                            <AttachmentActions>
+                                                <AttachmentAction
+                                                    aria-label={`Remove ${file.name}`}
+                                                    onClick={() =>
+                                                        handleFilesChange(
+                                                            files.filter((_, i) => i !== index)
+                                                        )
+                                                    }
                                                 >
-                                                    {isImage ? <FilePreviewImage file={file} /> : null}
-                                                </AttachmentMedia>
-
-                                                <AttachmentContent>
-                                                    <AttachmentTitle file={file} />
-                                                    <AttachmentDescription file={file} />
-                                                </AttachmentContent>
-
-                                                <AttachmentActions>
-                                                    <AttachmentAction
-                                                        aria-label={`Remove ${file.name}`}
-                                                        onClick={() =>
-                                                            handleFilesChange(
-                                                                files.filter((_, i) => i !== index)
-                                                            )
-                                                        }
-                                                    >
-                                                        <XIcon />
-                                                    </AttachmentAction>
-                                                </AttachmentActions>
-                                            </Attachment>
-                                        )
-                                    })}
+                                                    <XIcon />
+                                                </AttachmentAction>
+                                            </AttachmentActions>
+                                        </Attachment>
+                                    ))}
                                 </FileUploadList>
                             </FileUpload>
                         </div>
@@ -308,7 +272,6 @@ export function FileUploadPopup({ open, onOpenChange }: PopupProps) {
                                         ],
                                         children: [
                                             { component: "FileUploadDropzone" },
-                                            { component: "FileUploadError" },
                                             {
                                                 component: "FileUploadList",
                                                 children: [
@@ -339,15 +302,14 @@ export function FileUploadPopup({ open, onOpenChange }: PopupProps) {
                                                                 component: "AttachmentMedia",
                                                                 props: [
                                                                     {
-                                                                        prop: "variant",
-                                                                        type: '"icon" | "image"',
-                                                                        default: '"icon"',
-                                                                        description: "Renders either a file icon container or an image thumbnail.",
-                                                                    },
-                                                                    {
                                                                         prop: "file",
                                                                         type: "File",
-                                                                        description: "Automatically resolves a matching file icon when children are omitted.",
+                                                                        description: "Renders an image thumbnail for image files, or a matching FileIcon.",
+                                                                    },
+                                                                    {
+                                                                        prop: "extension",
+                                                                        type: "string",
+                                                                        description: "Explicit file extension label when no File object is provided.",
                                                                     },
                                                                 ],
                                                             },

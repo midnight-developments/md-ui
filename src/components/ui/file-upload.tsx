@@ -4,6 +4,16 @@ import * as React from "react"
 import { UploadIcon } from "lucide-react"
 import { cn, formatFileSize } from "@/lib/utils"
 import { ShineEffect } from "./effects/shine-effect"
+import {
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog"
+import { Button } from "@/components/ui/button"
 
 export type FileRejectionCode = "file-invalid-type" | "file-too-large" | "too-many-files"
 
@@ -110,6 +120,8 @@ function FileUpload({
 }: FileUploadProps) {
     const inputRef = React.useRef<HTMLInputElement>(null)
     const [uncontrolledFiles, setUncontrolledFiles] = React.useState<File[]>(defaultFiles)
+    const [errorOpen, setErrorOpen] = React.useState(false)
+    const [errorDialog, setErrorDialog] = React.useState({ title: "", description: "" })
     const [isDragging, setIsDragging] = React.useState(false)
 
     const isControlled = controlledFiles !== undefined
@@ -125,34 +137,48 @@ function FileUpload({
         if (!disabled) inputRef.current?.click()
     }
 
+    const showError = (title: string, description: string) => {
+        setErrorDialog({ title, description })
+        setErrorOpen(true)
+    }
+
     const addFiles = (incoming: FileList | File[]) => {
         if (disabled) return
         const candidates = Array.from(incoming)
         if (candidates.length === 0) return
 
+        const baseFiles = multiple ? files : []
+        if (effectiveLimit !== undefined && baseFiles.length + candidates.length > effectiveLimit) {
+            const description =
+                effectiveLimit === 1
+                    ? "You can only upload 1 file at a time."
+                    : `You can only upload up to ${effectiveLimit} files.`
+            showError("Too many uploads", description)
+            onFilesRejected?.(candidates.map((file) => ({ file, code: "too-many-files", message: description })))
+            return
+        }
+
         const accepted: File[] = []
         const rejections: FileRejection[] = []
-        const baseFiles = multiple ? files : []
 
         for (const file of candidates) {
             if (!matchesAccept(file, accept)) {
                 rejections.push({ file, code: "file-invalid-type", message: `${file.name} is not an accepted file type.` })
             } else if (maxSize !== undefined && file.size > maxSize) {
                 rejections.push({ file, code: "file-too-large", message: `${file.name} exceeds the ${formatFileSize(maxSize)} limit.` })
-            } else if (effectiveLimit !== undefined && baseFiles.length + accepted.length >= effectiveLimit) {
-                rejections.push({
-                    file,
-                    code: "too-many-files",
-                    message: effectiveLimit === 1
-                        ? "Only 1 file can be uploaded at a time."
-                        : `You can upload up to ${effectiveLimit} files.`,
-                })
             } else {
                 accepted.push(file)
             }
         }
 
-        if (rejections.length > 0) onFilesRejected?.(rejections)
+        if (rejections.length > 0) {
+            const first = rejections[0]
+            showError(
+                first.code === "file-too-large" ? "File too large" : "Unsupported file type",
+                first.message
+            )
+            onFilesRejected?.(rejections)
+        }
         if (accepted.length > 0) {
             updateFiles(multiple ? [...files, ...accepted] : accepted.slice(0, 1))
             onFilesAccepted?.(accepted)
@@ -211,6 +237,18 @@ function FileUpload({
                 />
                 {children}
             </div>
+
+            <Dialog open={errorOpen} onOpenChange={setErrorOpen}>
+                <DialogContent className="max-w-sm">
+                    <DialogHeader>
+                        <DialogTitle className="text-xl">{errorDialog.title}</DialogTitle>
+                        <DialogDescription className="break-words">{errorDialog.description}</DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter className="pt-2">
+                        <DialogClose render={<Button variant="secondary" className="w-full">Got it</Button>} />
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
         </FileUploadContext.Provider>
     )
 }
@@ -295,7 +333,6 @@ function FileUploadDropzone({
                 "group/dropzone relative flex w-full cursor-pointer select-none flex-col items-center justify-center text-center outline-none",
                 "rounded-xl border-2 border-dashed border-white/15 bg-white/[0.02] px-6 py-8 transition-colors duration-150",
                 "data-dragging:border-accent-border data-dragging:border-solid data-dragging:bg-card-active",
-                "data-invalid:border-destructive/60 data-invalid:border-solid data-invalid:bg-destructive/5",
                 "focus-visible:focus-ring",
                 "data-disabled:pointer-events-none data-disabled:opacity-50",
                 className
@@ -309,7 +346,7 @@ function FileUploadDropzone({
                         aria-hidden="true"
                         className="relative mx-auto size-10 rounded-lg bg-white/10 p-1.75 text-foreground transition-colors [&_svg]:pointer-events-none [&_svg]:size-full"
                     >
-                        <ShineEffect opacity={0.25} end={100} />
+                        <ShineEffect opacity={0.2} end={100} />
                         {icon ?? <UploadIcon />}
                     </div>
                     <p data-slot="file-upload-title" className="text-base font-medium leading-snug text-foreground">
@@ -334,32 +371,44 @@ function FileUploadDropzone({
     )
 }
 
-function FileUploadError({ className, children, ...props }: React.ComponentProps<"p">) {
-    if (!children) return null
-    return (
-        <p role="alert" data-slot="file-upload-error" className={cn("text-sm leading-snug text-destructive", className)} {...props}>
-            {children}
-        </p>
-    )
-}
-
 export interface FileUploadListProps extends React.ComponentProps<"div"> {
     showHeader?: boolean
+    orientation?: "horizontal" | "vertical"
 }
 
-function FileUploadList({ className, showHeader = true, children, ...props }: FileUploadListProps) {
+function FileUploadList({
+    className,
+    showHeader = true,
+    orientation = "horizontal",
+    children,
+    ...props
+}: FileUploadListProps) {
     const { files } = useFileUpload()
     if (files.length === 0) return null
 
     return (
-        <div data-slot="file-upload-list" className={cn("flex flex-col gap-2 pt-1", className)} {...props}>
+        <div
+            data-slot="file-upload-list"
+            data-orientation={orientation}
+            className={cn("flex min-w-0 flex-col gap-2", className)}
+            {...props}
+        >
+            <div
+                data-slot="file-upload-items"
+                className={
+                    orientation === "horizontal"
+                        ? "flex min-w-0 gap-2.5 overflow-x-auto pb-1.5 snap-x snap-mandatory overscroll-x-contain"
+                        : "flex flex-col gap-2"
+                }
+            >
+                {children}
+            </div>
             {showHeader && (
-                <div data-slot="file-upload-list-header" className="flex items-center justify-between px-0.5 text-sm text-secondary">
+                <div data-slot="file-upload-list-footer" className="flex items-center justify-between px-0.5 text-sm text-secondary">
                     <FileUploadCount />
                     <FileUploadClear />
                 </div>
             )}
-            {children}
         </div>
     )
 }
@@ -403,7 +452,6 @@ function FileUploadClear({ className, children, onClick, type = "button", ...pro
 export {
     FileUpload,
     FileUploadDropzone,
-    FileUploadError,
     FileUploadList,
     FileUploadCount,
     FileUploadClear,
