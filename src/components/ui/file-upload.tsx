@@ -3,11 +3,9 @@
 import * as React from "react"
 import { UploadIcon } from "lucide-react"
 import { cn, formatFileSize } from "@/lib/utils"
+import { ShineEffect } from "./effects/shine-effect"
 
-export type FileRejectionCode =
-    | "file-invalid-type"
-    | "file-too-large"
-    | "too-many-files"
+export type FileRejectionCode = "file-invalid-type" | "file-too-large" | "too-many-files"
 
 export interface FileRejection {
     file: File
@@ -17,25 +15,40 @@ export interface FileRejection {
 
 function matchesAccept(file: File, accept?: string): boolean {
     if (!accept) return true
-    const acceptedTypes = accept
-        .split(",")
-        .map((type) => type.trim().toLowerCase())
-        .filter(Boolean)
+    const patterns = accept.split(",").map((t) => t.trim().toLowerCase()).filter(Boolean)
+    if (patterns.length === 0) return true
 
-    if (acceptedTypes.length === 0) return true
+    const name = file.name.toLowerCase()
+    const mime = file.type.toLowerCase()
 
-    const fileName = file.name.toLowerCase()
-    const mimeType = file.type.toLowerCase()
-
-    return acceptedTypes.some((pattern) => {
+    return patterns.some((pattern) => {
         if (pattern === "*" || pattern === "*/*") return true
-        if (pattern.startsWith(".")) return fileName.endsWith(pattern)
-        if (pattern.endsWith("/*")) {
-            const baseType = pattern.slice(0, -1)
-            return mimeType.startsWith(baseType)
-        }
-        return mimeType === pattern
+        if (pattern.startsWith(".")) return name.endsWith(pattern)
+        if (pattern.endsWith("/*")) return mime.startsWith(pattern.slice(0, -1))
+        return mime === pattern
     })
+}
+
+function formatAccept(accept?: string): string | undefined {
+    if (!accept) return undefined
+    const labels = accept
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean)
+        .map((p) => (p.startsWith(".") ? p.slice(1).toUpperCase() : p))
+    return labels.length > 0 ? [...new Set(labels)].join(", ") : undefined
+}
+
+function formatMeta(maxFiles?: number, maxSize?: number): string | undefined {
+    const parts = [
+        maxFiles !== undefined ? `Up to ${maxFiles} ${maxFiles === 1 ? "file" : "files"}` : null,
+        maxSize !== undefined ? `Max ${formatFileSize(maxSize)} each` : null,
+    ].filter(Boolean)
+    return parts.length > 0 ? parts.join(" · ") : undefined
+}
+
+function isSameFile(a: File, b: File): boolean {
+    return a.name === b.name && a.size === b.size && a.lastModified === b.lastModified
 }
 
 interface FileUploadContextValue {
@@ -45,7 +58,6 @@ interface FileUploadContextValue {
     disabled: boolean
     invalid: boolean
     accept?: string
-    multiple: boolean
     maxFiles?: number
     maxSize?: number
     openFileDialog: () => void
@@ -102,154 +114,78 @@ function FileUpload({
 
     const isControlled = controlledFiles !== undefined
     const files = isControlled ? controlledFiles : uncontrolledFiles
+    const effectiveLimit = multiple ? maxFiles : 1
 
-    const updateFiles = React.useCallback(
-        (nextFiles: File[]) => {
-            if (!isControlled) {
-                setUncontrolledFiles(nextFiles)
-            }
-            onFilesChange?.(nextFiles)
-        },
-        [isControlled, onFilesChange]
-    )
+    const updateFiles = (nextFiles: File[]) => {
+        if (!isControlled) setUncontrolledFiles(nextFiles)
+        onFilesChange?.(nextFiles)
+    }
 
-    const openFileDialog = React.useCallback(() => {
+    const openFileDialog = () => {
+        if (!disabled) inputRef.current?.click()
+    }
+
+    const addFiles = (incoming: FileList | File[]) => {
         if (disabled) return
-        inputRef.current?.click()
-    }, [disabled])
+        const candidates = Array.from(incoming)
+        if (candidates.length === 0) return
 
-    const addFiles = React.useCallback(
-        (incoming: FileList | File[]) => {
-            if (disabled) return
+        const accepted: File[] = []
+        const rejections: FileRejection[] = []
+        const baseFiles = multiple ? files : []
 
-            const candidates = Array.from(incoming)
-            if (candidates.length === 0) return
-
-            const accepted: File[] = []
-            const rejections: FileRejection[] = []
-
-            const effectiveLimit = multiple ? maxFiles : 1
-            const baseFiles = multiple ? files : []
-
-            for (const file of candidates) {
-                if (!matchesAccept(file, accept)) {
-                    rejections.push({
-                        file,
-                        code: "file-invalid-type",
-                        message: `${file.name} is not an accepted file type.`,
-                    })
-                    continue
-                }
-
-                if (maxSize !== undefined && file.size > maxSize) {
-                    rejections.push({
-                        file,
-                        code: "file-too-large",
-                        message: `${file.name} exceeds the ${formatFileSize(maxSize)} limit.`,
-                    })
-                    continue
-                }
-
-                if (
-                    effectiveLimit !== undefined &&
-                    baseFiles.length + accepted.length >= effectiveLimit
-                ) {
-                    rejections.push({
-                        file,
-                        code: "too-many-files",
-                        message:
-                            effectiveLimit === 1
-                                ? "Only 1 file can be uploaded at a time."
-                                : `You can upload up to ${effectiveLimit} files.`,
-                    })
-                    continue
-                }
-
+        for (const file of candidates) {
+            if (!matchesAccept(file, accept)) {
+                rejections.push({ file, code: "file-invalid-type", message: `${file.name} is not an accepted file type.` })
+            } else if (maxSize !== undefined && file.size > maxSize) {
+                rejections.push({ file, code: "file-too-large", message: `${file.name} exceeds the ${formatFileSize(maxSize)} limit.` })
+            } else if (effectiveLimit !== undefined && baseFiles.length + accepted.length >= effectiveLimit) {
+                rejections.push({
+                    file,
+                    code: "too-many-files",
+                    message: effectiveLimit === 1
+                        ? "Only 1 file can be uploaded at a time."
+                        : `You can upload up to ${effectiveLimit} files.`,
+                })
+            } else {
                 accepted.push(file)
             }
+        }
 
-            if (rejections.length > 0) {
-                onFilesRejected?.(rejections)
-            }
+        if (rejections.length > 0) onFilesRejected?.(rejections)
+        if (accepted.length > 0) {
+            updateFiles(multiple ? [...files, ...accepted] : accepted.slice(0, 1))
+            onFilesAccepted?.(accepted)
+        }
+    }
 
-            if (accepted.length > 0) {
-                const nextFiles = multiple ? [...files, ...accepted] : accepted.slice(0, 1)
-                updateFiles(nextFiles)
-                onFilesAccepted?.(accepted)
-            }
-        },
-        [
-            accept,
-            disabled,
-            files,
-            maxFiles,
-            maxSize,
-            multiple,
-            onFilesAccepted,
-            onFilesRejected,
-            updateFiles,
-        ]
-    )
+    const removeFile = (fileOrIndex: File | number) => {
+        updateFiles(
+            typeof fileOrIndex === "number"
+                ? files.filter((_, i) => i !== fileOrIndex)
+                : files.filter((item) => !isSameFile(item, fileOrIndex))
+        )
+    }
 
-    const removeFile = React.useCallback(
-        (fileOrIndex: File | number) => {
-            const nextFiles =
-                typeof fileOrIndex === "number"
-                    ? files.filter((_, index) => index !== fileOrIndex)
-                    : files.filter((item) => item !== fileOrIndex)
-            updateFiles(nextFiles)
-        },
-        [files, updateFiles]
-    )
-
-    const clearFiles = React.useCallback(() => {
-        updateFiles([])
-    }, [updateFiles])
-
-    const handleInputChange = React.useCallback(
-        (event: React.ChangeEvent<HTMLInputElement>) => {
-            if (event.target.files) {
-                addFiles(event.target.files)
-            }
-            event.target.value = ""
-        },
-        [addFiles]
-    )
-
-    const contextValue = React.useMemo<FileUploadContextValue>(
-        () => ({
-            files,
-            isDragging,
-            setIsDragging,
-            disabled,
-            invalid,
-            accept,
-            multiple,
-            maxFiles,
-            maxSize,
-            openFileDialog,
-            addFiles,
-            removeFile,
-            clearFiles,
-        }),
-        [
-            files,
-            isDragging,
-            disabled,
-            invalid,
-            accept,
-            multiple,
-            maxFiles,
-            maxSize,
-            openFileDialog,
-            addFiles,
-            removeFile,
-            clearFiles,
-        ]
-    )
+    const clearFiles = () => updateFiles([])
 
     return (
-        <FileUploadContext.Provider value={contextValue}>
+        <FileUploadContext.Provider
+            value={{
+                files,
+                isDragging,
+                setIsDragging,
+                disabled,
+                invalid,
+                accept,
+                maxFiles: effectiveLimit,
+                maxSize,
+                openFileDialog,
+                addFiles,
+                removeFile,
+                clearFiles,
+            }}
+        >
             <div
                 data-slot="file-upload"
                 data-dragging={isDragging ? "" : undefined}
@@ -268,7 +204,10 @@ function FileUpload({
                     tabIndex={-1}
                     aria-hidden="true"
                     className="sr-only"
-                    onChange={handleInputChange}
+                    onChange={(e) => {
+                        if (e.target.files) addFiles(e.target.files)
+                        e.target.value = ""
+                    }}
                 />
                 {children}
             </div>
@@ -276,9 +215,20 @@ function FileUpload({
     )
 }
 
+export interface FileUploadDropzoneProps extends Omit<React.ComponentProps<"div">, "title"> {
+    title?: React.ReactNode
+    description?: React.ReactNode
+    meta?: React.ReactNode
+    icon?: React.ReactNode
+}
+
 function FileUploadDropzone({
     className,
     children,
+    title,
+    description,
+    meta,
+    icon,
     onClick,
     onKeyDown,
     onDragEnter,
@@ -286,177 +236,176 @@ function FileUploadDropzone({
     onDragLeave,
     onDrop,
     ...props
-}: React.ComponentProps<"div">) {
-    const {
-        isDragging,
-        setIsDragging,
-        disabled,
-        invalid,
-        openFileDialog,
-        addFiles,
-    } = useFileUpload()
+}: FileUploadDropzoneProps) {
+    const { isDragging, setIsDragging, disabled, invalid, accept, maxFiles, maxSize, openFileDialog, addFiles } =
+        useFileUpload()
 
-    const dragDepthRef = React.useRef(0)
-
-    const handleClick = (event: React.MouseEvent<HTMLDivElement>) => {
-        onClick?.(event)
-        if (event.defaultPrevented || disabled) return
-        openFileDialog()
-    }
-
-    const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-        onKeyDown?.(event)
-        if (event.defaultPrevented || disabled) return
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault()
-            openFileDialog()
-        }
-    }
-
-    const handleDragEnter = (event: React.DragEvent<HTMLDivElement>) => {
-        onDragEnter?.(event)
-        if (disabled) return
-        event.preventDefault()
-        event.stopPropagation()
-        dragDepthRef.current += 1
-        if (event.dataTransfer.items && event.dataTransfer.items.length > 0) {
-            setIsDragging(true)
-        }
-    }
-
-    const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
-        onDragOver?.(event)
-        if (disabled) return
-        event.preventDefault()
-        event.stopPropagation()
-        event.dataTransfer.dropEffect = "copy"
-        if (!isDragging) {
-            setIsDragging(true)
-        }
-    }
-
-    const handleDragLeave = (event: React.DragEvent<HTMLDivElement>) => {
-        onDragLeave?.(event)
-        if (disabled) return
-        event.preventDefault()
-        event.stopPropagation()
-        dragDepthRef.current = Math.max(0, dragDepthRef.current - 1)
-        if (dragDepthRef.current === 0) {
-            setIsDragging(false)
-        }
-    }
-
-    const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
-        onDrop?.(event)
-        if (disabled) return
-        event.preventDefault()
-        event.stopPropagation()
-        dragDepthRef.current = 0
-        setIsDragging(false)
-        if (event.dataTransfer.files && event.dataTransfer.files.length > 0) {
-            addFiles(event.dataTransfer.files)
-        }
-    }
+    const resolvedTitle = title ?? (disabled ? "Uploads disabled" : "Drop files here or click to browse")
+    const resolvedDescription = description ?? formatAccept(accept)
+    const resolvedMeta = meta ?? formatMeta(maxFiles, maxSize)
 
     return (
         <div
             role="button"
             tabIndex={disabled ? -1 : 0}
             aria-disabled={disabled || undefined}
+            aria-invalid={invalid || undefined}
             data-slot="file-upload-dropzone"
             data-dragging={isDragging ? "" : undefined}
             data-disabled={disabled ? "" : undefined}
             data-invalid={invalid ? "" : undefined}
-            onClick={handleClick}
-            onKeyDown={handleKeyDown}
-            onDragEnter={handleDragEnter}
-            onDragOver={handleDragOver}
-            onDragLeave={handleDragLeave}
-            onDrop={handleDrop}
+            onClick={(e) => {
+                onClick?.(e)
+                if (!e.defaultPrevented) openFileDialog()
+            }}
+            onKeyDown={(e) => {
+                onKeyDown?.(e)
+                if (!e.defaultPrevented && (e.key === "Enter" || e.key === " ")) {
+                    e.preventDefault()
+                    openFileDialog()
+                }
+            }}
+            onDragEnter={(e) => {
+                onDragEnter?.(e)
+                if (disabled) return
+                e.preventDefault()
+                if (e.dataTransfer.items.length > 0) setIsDragging(true)
+            }}
+            onDragOver={(e) => {
+                onDragOver?.(e)
+                if (disabled) return
+                e.preventDefault()
+                e.dataTransfer.dropEffect = "copy"
+                if (!isDragging) setIsDragging(true)
+            }}
+            onDragLeave={(e) => {
+                onDragLeave?.(e)
+                if (!disabled && !e.currentTarget.contains(e.relatedTarget as Node)) {
+                    setIsDragging(false)
+                }
+            }}
+            onDrop={(e) => {
+                onDrop?.(e)
+                if (disabled) return
+                e.preventDefault()
+                setIsDragging(false)
+                if (e.dataTransfer.files.length > 0) addFiles(e.dataTransfer.files)
+            }}
             className={cn(
                 "group/dropzone relative flex w-full cursor-pointer select-none flex-col items-center justify-center text-center outline-none",
-                "rounded-xl border border-dashed border-white/15 bg-white/[0.02] px-6 py-8 transition-colors duration-150",
-                "hover:border-white/25 hover:bg-white/[0.04]",
-                "data-dragging:border-accent-border data-dragging:bg-card-active",
-                "data-invalid:border-destructive/60 data-invalid:bg-destructive/5 group-data-invalid/field:border-destructive/60 group-data-invalid/field:bg-destructive/5",
+                "rounded-xl border-2 border-dashed border-white/15 bg-white/[0.02] px-6 py-8 transition-colors duration-150",
+                "data-dragging:border-accent-border data-dragging:border-solid data-dragging:bg-card-active",
+                "data-invalid:border-destructive/60 data-invalid:border-solid data-invalid:bg-destructive/5",
                 "focus-visible:focus-ring",
                 "data-disabled:pointer-events-none data-disabled:opacity-50",
                 className
             )}
             {...props}
         >
+            {children ?? (
+                <div className="flex flex-col gap-4">
+                    <div
+                        data-slot="file-upload-icon"
+                        aria-hidden="true"
+                        className="relative mx-auto size-10 rounded-lg bg-white/10 p-1.75 text-foreground transition-colors [&_svg]:pointer-events-none [&_svg]:size-full"
+                    >
+                        <ShineEffect opacity={0.25} end={100} />
+                        {icon ?? <UploadIcon />}
+                    </div>
+                    <p data-slot="file-upload-title" className="text-base font-medium leading-snug text-foreground">
+                        {resolvedTitle}
+                    </p>
+                    <div className="flex flex-col gap-1">
+                        {resolvedDescription && (
+                            <p data-slot="file-upload-description" className="text-sm leading-snug text-secondary">
+                                {resolvedDescription}
+                            </p>
+                        )}
+                        {resolvedMeta && (
+                            <p data-slot="file-upload-meta" className="text-sm leading-snug text-muted">
+                                {resolvedMeta}
+                            </p>
+                        )}
+                    </div>
+
+                </div>
+            )}
+        </div>
+    )
+}
+
+function FileUploadError({ className, children, ...props }: React.ComponentProps<"p">) {
+    if (!children) return null
+    return (
+        <p role="alert" data-slot="file-upload-error" className={cn("text-sm leading-snug text-destructive", className)} {...props}>
+            {children}
+        </p>
+    )
+}
+
+export interface FileUploadListProps extends React.ComponentProps<"div"> {
+    showHeader?: boolean
+}
+
+function FileUploadList({ className, showHeader = true, children, ...props }: FileUploadListProps) {
+    const { files } = useFileUpload()
+    if (files.length === 0) return null
+
+    return (
+        <div data-slot="file-upload-list" className={cn("flex flex-col gap-2 pt-1", className)} {...props}>
+            {showHeader && (
+                <div data-slot="file-upload-list-header" className="flex items-center justify-between px-0.5 text-sm text-secondary">
+                    <FileUploadCount />
+                    <FileUploadClear />
+                </div>
+            )}
             {children}
         </div>
     )
 }
 
-function FileUploadIcon({
-    className,
-    children,
-    ...props
-}: React.ComponentProps<"div">) {
+function FileUploadCount({ className, children, ...props }: React.ComponentProps<"span">) {
+    const { files, maxFiles } = useFileUpload()
+    const unit = maxFiles !== undefined ? (maxFiles === 1 ? "file" : "files") : files.length === 1 ? "file" : "files"
+    const defaultLabel = maxFiles !== undefined ? `${files.length} / ${maxFiles} ${unit}` : `${files.length} ${unit}`
+
     return (
-        <div
-            data-slot="file-upload-icon"
-            aria-hidden="true"
+        <span data-slot="file-upload-count" className={cn("tabular-nums", className)} {...props}>
+            {children ?? defaultLabel}
+        </span>
+    )
+}
+
+function FileUploadClear({ className, children, onClick, type = "button", ...props }: React.ComponentProps<"button">) {
+    const { files, disabled, clearFiles } = useFileUpload()
+    if (files.length === 0) return null
+
+    return (
+        <button
+            type={type}
+            disabled={disabled}
+            data-slot="file-upload-clear"
+            onClick={(e) => {
+                onClick?.(e)
+                if (!e.defaultPrevented && !disabled) clearFiles()
+            }}
             className={cn(
-                "mb-3 flex size-10 items-center justify-center rounded-lg bg-white/[0.05] inset-ring inset-ring-white/10 text-secondary transition-colors",
-                "group-hover/dropzone:text-foreground",
-                "group-data-dragging/dropzone:bg-accent/15 group-data-dragging/dropzone:inset-ring-accent/40 group-data-dragging/dropzone:text-accent-text",
-                "[&_svg]:pointer-events-none [&_svg]:size-5",
+                "cursor-pointer text-muted transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-50",
                 className
             )}
             {...props}
         >
-            {children ?? <UploadIcon />}
-        </div>
-    )
-}
-
-function FileUploadTitle({
-    className,
-    ...props
-}: React.ComponentProps<"p">) {
-    return (
-        <p
-            data-slot="file-upload-title"
-            className={cn("text-base font-medium leading-snug text-foreground", className)}
-            {...props}
-        />
-    )
-}
-
-function FileUploadDescription({
-    className,
-    ...props
-}: React.ComponentProps<"p">) {
-    return (
-        <p
-            data-slot="file-upload-description"
-            className={cn("mt-1 text-sm leading-snug text-secondary", className)}
-            {...props}
-        />
-    )
-}
-
-function FileUploadMeta({
-    className,
-    ...props
-}: React.ComponentProps<"p">) {
-    return (
-        <p
-            data-slot="file-upload-meta"
-            className={cn("mt-1 text-xs leading-snug text-muted", className)}
-            {...props}
-        />
+            {children ?? "Clear all"}
+        </button>
     )
 }
 
 export {
     FileUpload,
     FileUploadDropzone,
-    FileUploadIcon,
-    FileUploadTitle,
-    FileUploadDescription,
-    FileUploadMeta,
+    FileUploadError,
+    FileUploadList,
+    FileUploadCount,
+    FileUploadClear,
+    useFileUpload,
 }

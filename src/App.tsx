@@ -22,7 +22,7 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Field, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { Badge } from '@/components/ui/badge'
-import { Ban, Copy, InfoIcon, Mail, MoreHorizontal, Search, Share2, User, UserMinus, XIcon } from 'lucide-react'
+import { Ban, Copy, InfoIcon, Mail, MoreHorizontal, Search, Share2, UploadIcon, User, UserMinus, XIcon } from 'lucide-react'
 import JavaIcon from '@/assets/icons/java.svg?react'
 import GoIcon from '@/assets/icons/go.svg?react'
 import JavaScriptIcon from '@/assets/icons/javascript.svg?react'
@@ -57,10 +57,6 @@ import { Separator } from '@/components/ui/seperator'
 import {
     FileUpload,
     FileUploadDropzone,
-    FileUploadIcon,
-    FileUploadTitle,
-    FileUploadDescription,
-    FileUploadMeta,
 } from '@/components/ui/file-upload'
 import {
     Attachment,
@@ -70,7 +66,8 @@ import {
     AttachmentDescription,
     AttachmentMedia,
     AttachmentTitle,
-} from '@/components/ui/attatchment'
+} from '@/components/ui/attachment'
+import { FileIcon } from '@/components/ui/file-icon'
 
 type PopupId =
     | 'button'
@@ -530,21 +527,25 @@ export default function App() {
                             <CardPreview>
                                 <div className="w-full max-w-[230px] pointer-events-none select-none flex flex-col gap-2">
                                     <FileUpload className="gap-0">
-                                        <FileUploadDropzone className="px-3 py-3.5 rounded-lg">
-                                            <FileUploadIcon className="mb-1.5 size-7 rounded-md [&_svg]:size-3.5" />
-                                            <FileUploadTitle className="text-xs">
+                                        <FileUploadDropzone className="flex-col gap-0 text-center px-3 py-3.5 rounded-lg">
+                                            <div className="mb-1.5 flex size-7 items-center justify-center rounded-md bg-white/10 p-1.5 text-foreground [&_svg]:size-full">
+                                                <UploadIcon />
+                                            </div>
+                                            <p className="text-xs font-medium leading-snug text-foreground">
                                                 Drop files or browse
-                                            </FileUploadTitle>
-                                            <FileUploadDescription className="text-[11px] mt-0.5">
+                                            </p>
+                                            <p className="mt-0.5 text-[11px] leading-snug text-secondary">
                                                 PNG, JPG, PDF
-                                            </FileUploadDescription>
-                                            <FileUploadMeta className="text-[10px] mt-0.5">
+                                            </p>
+                                            <p className="mt-0.5 text-[10px] leading-snug text-muted">
                                                 Up to 5 files · Max 5 MB
-                                            </FileUploadMeta>
+                                            </p>
                                         </FileUploadDropzone>
                                     </FileUpload>
                                     <Attachment size="xs" className="w-full">
-                                        <AttachmentMedia fileName="design-tokens.json" />
+                                        <AttachmentMedia>
+                                            <FileIcon extension="json" />
+                                        </AttachmentMedia>
                                         <AttachmentContent>
                                             <AttachmentTitle>design-tokens.json</AttachmentTitle>
                                             <AttachmentDescription>JSON · 18 KB</AttachmentDescription>
