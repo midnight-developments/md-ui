@@ -96,7 +96,7 @@ export function SeparatorPopup({ open, onOpenChange }: PopupProps) {
                                 nodes: [
                                     {
                                         component: "Separator",
-                                        props: [orientationProp, variantProp],
+                                        props: [orientationProp],
                                     },
                                 ],
                             },
@@ -108,8 +108,8 @@ export function SeparatorPopup({ open, onOpenChange }: PopupProps) {
                                         component: "Separator",
                                         text: "or",
                                         props: [
-                                            { ...variantProp, value: '"text"' },
                                             orientationProp,
+                                            { ...variantProp, value: '"text"' },
                                         ],
                                     },
                                 ],

@@ -21,7 +21,7 @@ export function CardPreview({ className, children, ...props }: React.ComponentPr
         <div
             data-slot="showcase-card-preview"
             className={cn(
-                "aspect-[5/3] flex items-center justify-center overflow-hidden p-2 bg-white/[0.015] border-b border-border pointer-events-none select-none",
+                "aspect-[5/3] flex items-center justify-center overflow-hidden p-2 bg-white/1.5 border-b border-border pointer-events-none select-none",
                 className
             )}
             {...props}

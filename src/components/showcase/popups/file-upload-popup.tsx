@@ -47,10 +47,6 @@ function createInitialFiles(): File[] {
 export function FileUploadPopup({ open, onOpenChange }: PopupProps) {
     const [files, setFiles] = React.useState<File[]>(() => createInitialFiles())
 
-    const handleFilesChange = React.useCallback((nextFiles: File[]) => {
-        setFiles(nextFiles)
-    }, [])
-
     return (
         <Popup open={open} onOpenChange={onOpenChange}>
             <PopupContent>
@@ -70,7 +66,7 @@ export function FileUploadPopup({ open, onOpenChange }: PopupProps) {
                                 maxFiles={MAX_FILES}
                                 maxSize={MAX_SIZE_BYTES}
                                 files={files}
-                                onFilesChange={handleFilesChange}
+                                onFilesChange={setFiles}
                             >
                                 <FileUploadDropzone />
 
@@ -91,9 +87,7 @@ export function FileUploadPopup({ open, onOpenChange }: PopupProps) {
                                                 <AttachmentAction
                                                     aria-label={`Remove ${file.name}`}
                                                     onClick={() =>
-                                                        handleFilesChange(
-                                                            files.filter((_, i) => i !== index)
-                                                        )
+                                                        setFiles(files.filter((_, i) => i !== index))
                                                     }
                                                 >
                                                     <XIcon />

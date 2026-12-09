@@ -55,6 +55,7 @@ function PopupContent({
     className,
     children,
     showCloseButton = true,
+    initialFocus = false,
     ...props
 }: PopupContentProps) {
     return (
@@ -63,6 +64,7 @@ function PopupContent({
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8 lg:p-10 pointer-events-none">
                 <DialogPrimitive.Popup
                     data-slot="showcase-popup-content"
+                    initialFocus={initialFocus}
                     render={(popupProps) => (
                         <motion.div
                             {...(popupProps as React.ComponentProps<typeof motion.div>)}
