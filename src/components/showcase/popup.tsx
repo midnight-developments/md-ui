@@ -8,7 +8,6 @@ import GithubIcon from "@/assets/icons/github.svg?react"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
-import { ShineEffect } from "@/components/ui/effects/shine-effect"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
@@ -136,44 +135,45 @@ function PopupPreview({
         <div
             data-slot="showcase-popup-preview"
             className={cn(
-                "flex-1 min-w-0 flex flex-col p-6 md:p-8 lg:p-10",
+                "relative flex-1 min-w-0 overflow-hidden",
                 "border-b lg:border-b-0 lg:border-r border-border",
-                "bg-white/[0.01] overflow-y-auto min-h-[320px] lg:min-h-0",
+                "min-h-[320px] lg:min-h-0",
                 className
             )}
             {...props}
         >
-            <div className="w-full flex justify-center my-auto">
-                {children}
-            </div>
-            {(sourcePath || previewPath) && (
-                <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-center gap-2 pt-4 pointer-events-none">
-                    {sourcePath && (
-                        <a
-                            href={`${GITHUB_BLOB_BASE}/${sourcePath}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={floatingLinkClass}
-                        >
-                            <ShineEffect start={25} end={100} opacity={0.15} />
-                            <GithubIcon aria-hidden="true" className="size-4 fill-current shrink-0" />
-                            <span>Component Source</span>
-                        </a>
-                    )}
-                    {previewPath && (
-                        <a
-                            href={`${GITHUB_BLOB_BASE}/${previewPath}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={floatingLinkClass}
-                        >
-                            <ShineEffect start={25} end={100} opacity={0.15} />
-                            <Code aria-hidden="true" className="size-4 shrink-0" />
-                            <span>Preview Code</span>
-                        </a>
-                    )}
+
+            <div className="relative z-1 flex h-full w-full flex-col overflow-y-auto p-6 md:p-8 lg:p-10">
+                <div className="w-full flex justify-center my-auto">
+                    {children}
                 </div>
-            )}
+                {(sourcePath || previewPath) && (
+                    <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-center gap-2 pt-4 pointer-events-none">
+                        {sourcePath && (
+                            <a
+                                href={`${GITHUB_BLOB_BASE}/${sourcePath}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={floatingLinkClass}
+                            >
+                                <GithubIcon aria-hidden="true" className="size-4 fill-current shrink-0" />
+                                <span>Component Source</span>
+                            </a>
+                        )}
+                        {previewPath && (
+                            <a
+                                href={`${GITHUB_BLOB_BASE}/${previewPath}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={floatingLinkClass}
+                            >
+                                <Code aria-hidden="true" className="size-4 shrink-0" />
+                                <span>Preview Code</span>
+                            </a>
+                        )}
+                    </div>
+                )}
+            </div>
         </div>
     )
 }
